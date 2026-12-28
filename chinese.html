@@ -2,12 +2,12 @@
 <html lang="zh-Hant" class="light"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>2027 會考國文 A++ 衝刺</title>
+  <title>2027 學測國文 15級分 衝刺</title>
 
   <!-- iOS PWA 主畫面全螢幕設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="會考國文A++">
+  <meta name="apple-mobile-web-app-title" content="學測國文15級分">
   <meta name="theme-color" content="#E0F2FE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B192C" media="(prefers-color-scheme: dark)">
 
@@ -150,13 +150,11 @@
     <header class="sticky top-0 z-30 safe-top bg-sky-100/85 dark:bg-slate-900/85 backdrop-blur-xl border-b-2 border-sky-200/80 dark:border-sky-900/60 px-4 pb-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float">
-            🐼
-          </div>
+          <a href="./index.html" title="回五科總部" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float active:scale-95 transition">🐼</a>
           <div class="min-w-0">
-            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 會考國文小熊貓衝刺 ✨</h1>
+            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 學測國文小熊貓衝刺 ✨</h1>
             <div class="flex items-center gap-1.5 mt-0.5">
-              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離會考倒數 138 天</span>
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離 1/22 學測倒數計算中...</span>
             </div>
           </div>
         </div>
@@ -228,7 +226,7 @@
 
   <script>
     // =========================================================================
-    // 1. 110–115 年會考國文真題資料庫 + 高頻詞彙庫
+    // 1. 110–115 年學測國文真題資料庫 + 高頻詞彙庫
     // =========================================================================
     const QUIZ_DATA = {
       questions: [
@@ -278,7 +276,7 @@
           answer: "D",
           hotspots: [{
             phrase: "安然無恙",
-            tag: "會考必考錯別字",
+            tag: "學測必考錯別字",
             trapAlert: "義無反顧、無名小卒、防不勝防，這三個字超容易寫錯！",
             strategy: "步驟1：用字義檢查成語！道「義」不可反顧、小「卒（兵卒）」、不「勝（盡）」防。步驟2：逐一抓出 A、B、C 錯字後，穩選 (D) 安然無恙！",
             hint: "「恙」指疾病或災禍，「安然無恙」形容平安無事。",
@@ -305,7 +303,7 @@
           }]
         },
         {
-          id: "ZH115_Q16", year: 115, number: 16, category: "修辭文法", difficulty: "A++ 魔王",
+          id: "ZH115_Q16", year: 115, number: 16, category: "修辭文法", difficulty: "15級分 魔王",
           stem: "下列文句中的謙詞與敬詞，何者使用完全恰當？",
           options: {
             A: "請問「令尊」近來身體可好？",
@@ -454,7 +452,7 @@
           }]
         },
         {
-          id: "ZH113_Q17", year: 113, number: 17, category: "文言文", difficulty: "A++ 魔王",
+          id: "ZH113_Q17", year: 113, number: 17, category: "文言文", difficulty: "15級分 魔王",
           stem: "下列文言文句的斷句，何者最符合文意？",
           options: {
             A: "夫學者之欲至／於聖賢猶射者之求中／夫正鵠也",
@@ -579,7 +577,7 @@
           }]
         },
         {
-          id: "ZH111_Q12", year: 111, number: 12, category: "形音義成語", difficulty: "A++ 魔王",
+          id: "ZH111_Q12", year: 111, number: 12, category: "形音義成語", difficulty: "15級分 魔王",
           stem: "下列選項「」中的字，何組讀音相同？",
           options: {
             A: "悲傷哽「咽」 ／ 食不下「咽」",
@@ -590,7 +588,7 @@
           answer: "D",
           hotspots: [{
             phrase: "「撒」謊成習／恃寵「撒」嬌",
-            tag: "一字多音（會考超高頻）",
+            tag: "一字多音（學測超高頻）",
             trapAlert: "咽（ㄧㄝˋ哭泣 / ㄧㄢˋ吞嚥）、吭（ㄎㄥ出聲 / ㄏㄤˊ喉嚨）、禪（ㄔㄢˊ佛教 / ㄕㄢˋ讓位）！",
             strategy: "步驟1：用字義判讀音！哽咽(ㄧㄝˋ)≠下咽(ㄧㄢˋ)、引吭高歌(ㄏㄤˊ)≠悶不吭聲(ㄎㄥ)、禪讓(ㄕㄢˋ)≠禪機(ㄔㄢˊ)。步驟2：撒謊與撒嬌皆讀 ㄙㄚ，秒選 (D)！",
             hint: "「撒」在撒謊、撒嬌、撒野中皆讀作一聲 ㄙㄚ（播撒才讀三聲 ㄙㄚˇ）。",
@@ -714,51 +712,51 @@
         }
       ],
 
-      // 40 組高頻會考國文詞彙庫（每頁 10 組，共 4 頁）
+      // 40 組高頻學測國文詞彙庫（每頁 10 組，共 4 頁）
       vocabulary: {
-        "若即若離": { term: "若即若離", phonetic: "ㄖㄨㄛˋ ㄐㄧˊ ㄖㄨㄛˋ ㄌㄧˊ", category: "形音義成語", pos: "成語", zh: "好像靠近，又好像離開；形容態度不明確或關係不親近也不疏遠", note: "115會考真題！「即」＝靠近，「離」＝遠離，屬反義對稱結構。" },
-        "義無反顧": { term: "義無反顧", phonetic: "ㄧˋ ㄨˊ ㄈㄢˇ ㄍㄨˋ", category: "形音義成語", pos: "成語", zh: "為了道義勇往直前，絕不猶豫回頭", note: "115會考錯別字陷阱：是道「義」的義，絕不可寫成「一」無反顧！" },
-        "無名小卒": { term: "無名小卒", phonetic: "ㄨˊ ㄇㄧㄥˊ ㄒㄧㄠˇ ㄗㄨˊ", category: "形音義成語", pos: "成語", zh: "沒有名氣的小兵，比喻微不足道的小人物", note: "115會考錯別字陷阱：是兵「卒」的卒，不可寫成手「足」！" },
-        "防不勝防": { term: "防不勝防", phonetic: "ㄈㄤˊ ㄅㄨˋ ㄕㄥˋ ㄈㄤˊ", category: "形音義成語", pos: "成語", zh: "防備不完、難以全面防範", note: "115會考錯別字陷阱：是「勝（音ㄕㄥ，盡）」不是謹「慎」！" },
+        "若即若離": { term: "若即若離", phonetic: "ㄖㄨㄛˋ ㄐㄧˊ ㄖㄨㄛˋ ㄌㄧˊ", category: "形音義成語", pos: "成語", zh: "好像靠近，又好像離開；形容態度不明確或關係不親近也不疏遠", note: "115學測真題！「即」＝靠近，「離」＝遠離，屬反義對稱結構。" },
+        "義無反顧": { term: "義無反顧", phonetic: "ㄧˋ ㄨˊ ㄈㄢˇ ㄍㄨˋ", category: "形音義成語", pos: "成語", zh: "為了道義勇往直前，絕不猶豫回頭", note: "115學測錯別字陷阱：是道「義」的義，絕不可寫成「一」無反顧！" },
+        "無名小卒": { term: "無名小卒", phonetic: "ㄨˊ ㄇㄧㄥˊ ㄒㄧㄠˇ ㄗㄨˊ", category: "形音義成語", pos: "成語", zh: "沒有名氣的小兵，比喻微不足道的小人物", note: "115學測錯別字陷阱：是兵「卒」的卒，不可寫成手「足」！" },
+        "防不勝防": { term: "防不勝防", phonetic: "ㄈㄤˊ ㄅㄨˋ ㄕㄥˋ ㄈㄤˊ", category: "形音義成語", pos: "成語", zh: "防備不完、難以全面防範", note: "115學測錯別字陷阱：是「勝（音ㄕㄥ，盡）」不是謹「慎」！" },
         "安然無恙": { term: "安然無恙", phonetic: "ㄢ ㄖㄢˊ ㄨˊ ㄧㄤˋ", category: "形音義成語", pos: "成語", zh: "平安無事，沒有受到任何損傷或災害", note: "「恙」指疾病或憂患，注意心字底寫法。" },
-        "滿目瘡痍": { term: "滿目瘡痍", phonetic: "ㄇㄢˇ ㄇㄨˋ ㄔㄨㄤ ㄧˊ", category: "形音義成語", pos: "成語", zh: "放眼望去盡是創傷，形容災後慘狀", note: "115會考字音：瘡讀 ㄔㄨㄤ（捲舌音），不可誤讀成 ㄘㄤ！" },
-        "不容置喙": { term: "不容置喙", phonetic: "ㄅㄨˋ ㄖㄨㄥˊ ㄓˋ ㄏㄨㄟˋ", category: "形音義成語", pos: "成語", zh: "不允許別人插嘴或表示意見", note: "115會考字音大魔王：「喙」指鳥嘴，讀作 ㄏㄨㄟˋ（不是 ㄓㄨㄛˊ）！" },
-        "偕同": { term: "偕同", phonetic: "ㄒㄧㄝˊ ㄊㄨㄥˊ", category: "形音義成語", pos: "動詞", zh: "一同、陪伴前往", note: "115會考字音：人部「偕」讀 ㄒㄧㄝˊ，如白頭偕老。" },
+        "滿目瘡痍": { term: "滿目瘡痍", phonetic: "ㄇㄢˇ ㄇㄨˋ ㄔㄨㄤ ㄧˊ", category: "形音義成語", pos: "成語", zh: "放眼望去盡是創傷，形容災後慘狀", note: "115學測字音：瘡讀 ㄔㄨㄤ（捲舌音），不可誤讀成 ㄘㄤ！" },
+        "不容置喙": { term: "不容置喙", phonetic: "ㄅㄨˋ ㄖㄨㄥˊ ㄓˋ ㄏㄨㄟˋ", category: "形音義成語", pos: "成語", zh: "不允許別人插嘴或表示意見", note: "115學測字音大魔王：「喙」指鳥嘴，讀作 ㄏㄨㄟˋ（不是 ㄓㄨㄛˊ）！" },
+        "偕同": { term: "偕同", phonetic: "ㄒㄧㄝˊ ㄊㄨㄥˊ", category: "形音義成語", pos: "動詞", zh: "一同、陪伴前往", note: "115學測字音：人部「偕」讀 ㄒㄧㄝˊ，如白頭偕老。" },
         "孰輕孰重": { term: "孰輕孰重", phonetic: "ㄕㄨˊ ㄑㄧㄥ ㄕㄨˊ ㄓㄨㄥˋ", category: "形音義成語", pos: "成語", zh: "哪一個輕、哪一個重；指分清事情的主次利害", note: "「孰」讀 ㄕㄨˊ，在文言文中常作疑問代詞「誰、哪一個」。" },
         "令尊": { term: "令尊", phonetic: "ㄌㄧㄥˋ ㄗㄨㄣ", category: "稱謂題辭", pos: "敬詞", zh: "尊稱對方的父親", note: "口訣：令尊爸、令堂媽、令兄哥、令嬡女兒，全都是稱呼「對方」！" },
 
         "令堂": { term: "令堂", phonetic: "ㄌㄧㄥˋ ㄊㄤˊ", category: "稱謂題辭", pos: "敬詞", zh: "尊稱對方的母親", note: "注意不可用來稱呼自己的母親（稱己母用「家母」）。" },
         "賢喬梓": { term: "賢喬梓", phonetic: "ㄒㄧㄢˊ ㄑㄧㄠˊ ㄗˇ", category: "稱謂題辭", pos: "敬詞", zh: "尊稱對方的父子", note: "喬木高大象父、梓木低俯象子；別和「賢昆仲（兄弟）」搞混！" },
         "賢昆仲": { term: "賢昆仲", phonetic: "ㄒㄧㄢˊ ㄎㄨㄣ ㄓㄨㄥˋ", category: "稱謂題辭", pos: "敬詞", zh: "尊稱對方的兄弟", note: "「昆」指兄、「仲」指弟，專門用來尊稱對方的兄弟。" },
-        "仄起平收": { term: "仄起平收", phonetic: "ㄗㄜˋ ㄑㄧˇ ㄆㄧㄥˊ ㄕㄡ", category: "修辭文法", pos: "格律", zh: "對聯上聯尾字用仄聲（三四聲），下聯尾字用平聲（一二聲）", note: "114會考必考！面對大門時右邊貼上聯、左邊貼下聯。" },
-        "獻醜": { term: "獻醜", phonetic: "ㄒㄧㄢˋ ㄔㄡˇ", category: "稱謂題辭", pos: "謙詞", zh: "謙稱自己展示才藝或作品不夠高明", note: "113會考真題：謙詞只能用在「自己」身上，絕不可用來稱別人！" },
-        "售罄": { term: "售罄", phonetic: "ㄕㄡˋ ㄑㄧㄥˋ", category: "形音義成語", pos: "動詞", zh: "全數賣光、銷售一空", note: "113會考字音：「罄」讀 ㄑㄧㄥˋ，意為器皿空盡，如罄竹難書。" },
-        "鐵畫銀鉤": { term: "鐵畫銀鉤", phonetic: "ㄊㄧㄝˇ ㄏㄨㄚˋ ㄧㄣˊ ㄍㄡ", category: "稱謂題辭", pos: "題辭", zh: "形容書法筆力剛健而線條優美（專用於書法比賽）", note: "113會考真題：看到「畫、鉤」立刻聯想書法筆畫！" },
-        "杏林之光": { term: "杏林之光", phonetic: "ㄒㄧㄥˋ ㄌㄧㄣˊ ㄓ ㄍㄨㄤ", category: "稱謂題辭", pos: "題辭", zh: "祝賀醫院或診所開業的醫界題辭", note: "111會考真題：醫界種「杏林」，教育界上「杏壇」，千萬別搞混！" },
+        "仄起平收": { term: "仄起平收", phonetic: "ㄗㄜˋ ㄑㄧˇ ㄆㄧㄥˊ ㄕㄡ", category: "修辭文法", pos: "格律", zh: "對聯上聯尾字用仄聲（三四聲），下聯尾字用平聲（一二聲）", note: "114學測必考！面對大門時右邊貼上聯、左邊貼下聯。" },
+        "獻醜": { term: "獻醜", phonetic: "ㄒㄧㄢˋ ㄔㄡˇ", category: "稱謂題辭", pos: "謙詞", zh: "謙稱自己展示才藝或作品不夠高明", note: "113學測真題：謙詞只能用在「自己」身上，絕不可用來稱別人！" },
+        "售罄": { term: "售罄", phonetic: "ㄕㄡˋ ㄑㄧㄥˋ", category: "形音義成語", pos: "動詞", zh: "全數賣光、銷售一空", note: "113學測字音：「罄」讀 ㄑㄧㄥˋ，意為器皿空盡，如罄竹難書。" },
+        "鐵畫銀鉤": { term: "鐵畫銀鉤", phonetic: "ㄊㄧㄝˇ ㄏㄨㄚˋ ㄧㄣˊ ㄍㄡ", category: "稱謂題辭", pos: "題辭", zh: "形容書法筆力剛健而線條優美（專用於書法比賽）", note: "113學測真題：看到「畫、鉤」立刻聯想書法筆畫！" },
+        "杏林之光": { term: "杏林之光", phonetic: "ㄒㄧㄥˋ ㄌㄧㄣˊ ㄓ ㄍㄨㄤ", category: "稱謂題辭", pos: "題辭", zh: "祝賀醫院或診所開業的醫界題辭", note: "111學測真題：醫界種「杏林」，教育界上「杏壇」，千萬別搞混！" },
         "杏壇之光": { term: "杏壇之光", phonetic: "ㄒㄧㄥˋ ㄊㄢˊ ㄓ ㄍㄨㄤ", category: "稱謂題辭", pos: "題辭", zh: "讚揚教育界或老師桃李滿門的題辭", note: "典出孔子在杏壇講學，專用於教育界。" },
-        "版築有功": { term: "版築有功", phonetic: "ㄅㄢˇ ㄓㄨˊ ㄧㄡˇ ㄍㄨㄥ", category: "稱謂題辭", pos: "題辭", zh: "祝賀營造建築業開業的題辭", note: "112會考真題：「版築」指築牆蓋房，不可用於家具店！" },
+        "版築有功": { term: "版築有功", phonetic: "ㄅㄢˇ ㄓㄨˊ ㄧㄡˇ ㄍㄨㄥ", category: "稱謂題辭", pos: "題辭", zh: "祝賀營造建築業開業的題辭", note: "112學測真題：「版築」指築牆蓋房，不可用於家具店！" },
 
         "仁心仁術": { term: "仁心仁術", phonetic: "ㄖㄣˊ ㄒㄧㄣ ㄖㄣˊ ㄕㄨˋ", category: "稱謂題辭", pos: "題辭", zh: "讚美醫師醫德仁厚且醫術高明", note: "醫界高頻題辭，同類還有「妙手回春」「懸壺濟世」「華佗再世」。" },
         "桃李滿門": { term: "桃李滿門", phonetic: "ㄊㄠˊ ㄌㄧˇ ㄇㄢˇ ㄇㄣˊ", category: "稱謂題辭", pos: "題辭", zh: "比喻老師栽培的學生眾多且遍布各地", note: "「桃李」代稱學生，專用於教育界。" },
-        "幡然悔悟": { term: "幡然悔悟", phonetic: "ㄈㄢ ㄖㄢˊ ㄏㄨㄟˇ ㄨˋ", category: "形音義成語", pos: "成語", zh: "徹底改變心意、深刻悔改醒悟", note: "112會考真題：「幡然」形容轉變迅速而徹底。" },
-        "急公好義": { term: "急公好義", phonetic: "ㄐㄧˊ ㄍㄨㄥ ㄏㄠˋ ㄧˋ", category: "形音義成語", pos: "成語", zh: "熱心公益、喜愛伸張正義助人", note: "112會考陷阱：是正面褒義詞，不可誤以為是「急性子、莽撞」！" },
-        "庸庸碌碌": { term: "庸庸碌碌", phonetic: "ㄩㄥ ㄩㄥ ㄌㄨˋ ㄌㄨˋ", category: "形音義成語", pos: "成語", zh: "平凡平庸，沒有作為與志向", note: "112會考陷阱：絕不是「非常忙碌」的意思，是貶義詞！" },
-        "千叮萬囑": { term: "千叮萬囑", phonetic: "ㄑㄧㄢ ㄉㄧㄥ ㄨㄢˋ ㄓㄨˇ", category: "形音義成語", pos: "成語", zh: "再三叮嚀囑咐", note: "112會考字音：「囑」與引人「矚」目皆讀 ㄓㄨˇ。" },
-        "哽咽": { term: "哽咽", phonetic: "ㄍㄥˇ ㄧㄝˋ", category: "形音義成語", pos: "動詞", zh: "因悲傷激動而氣塞發不出聲音", note: "111會考一字多音：哽咽讀 ㄧㄝˋ；食不下咽（吞嚥）讀 ㄧㄢˋ！" },
-        "引吭高歌": { term: "引吭高歌", phonetic: "ㄧㄣˇ ㄏㄤˊ ㄍㄠ ㄍㄜ", category: "形音義成語", pos: "成語", zh: "拉開喉嚨大聲歌唱", note: "111會考一字多音：此處「吭」指喉嚨讀 ㄏㄤˊ；悶不吭聲讀 ㄎㄥ！" },
-        "禪讓": { term: "禪讓", phonetic: "ㄕㄢˋ ㄖㄤˋ", category: "形音義成語", pos: "動詞", zh: "古代帝王把王位讓給賢能之人", note: "111會考一字多音：禪讓讀 ㄕㄢˋ；佛教禪機、參禪讀 ㄔㄢˊ！" },
-        "矯世勵俗": { term: "矯世勵俗", phonetic: "ㄐㄧㄠˇ ㄕˋ ㄌㄧˋ ㄙㄨˊ", category: "文言虛實詞", pos: "成語", zh: "糾正頹廢的世風，激勵良善風俗", note: "111會考實詞：「矯」＝糾正、改變（與「矯思以為矢」同義）。" },
+        "幡然悔悟": { term: "幡然悔悟", phonetic: "ㄈㄢ ㄖㄢˊ ㄏㄨㄟˇ ㄨˋ", category: "形音義成語", pos: "成語", zh: "徹底改變心意、深刻悔改醒悟", note: "112學測真題：「幡然」形容轉變迅速而徹底。" },
+        "急公好義": { term: "急公好義", phonetic: "ㄐㄧˊ ㄍㄨㄥ ㄏㄠˋ ㄧˋ", category: "形音義成語", pos: "成語", zh: "熱心公益、喜愛伸張正義助人", note: "112學測陷阱：是正面褒義詞，不可誤以為是「急性子、莽撞」！" },
+        "庸庸碌碌": { term: "庸庸碌碌", phonetic: "ㄩㄥ ㄩㄥ ㄌㄨˋ ㄌㄨˋ", category: "形音義成語", pos: "成語", zh: "平凡平庸，沒有作為與志向", note: "112學測陷阱：絕不是「非常忙碌」的意思，是貶義詞！" },
+        "千叮萬囑": { term: "千叮萬囑", phonetic: "ㄑㄧㄢ ㄉㄧㄥ ㄨㄢˋ ㄓㄨˇ", category: "形音義成語", pos: "成語", zh: "再三叮嚀囑咐", note: "112學測字音：「囑」與引人「矚」目皆讀 ㄓㄨˇ。" },
+        "哽咽": { term: "哽咽", phonetic: "ㄍㄥˇ ㄧㄝˋ", category: "形音義成語", pos: "動詞", zh: "因悲傷激動而氣塞發不出聲音", note: "111學測一字多音：哽咽讀 ㄧㄝˋ；食不下咽（吞嚥）讀 ㄧㄢˋ！" },
+        "引吭高歌": { term: "引吭高歌", phonetic: "ㄧㄣˇ ㄏㄤˊ ㄍㄠ ㄍㄜ", category: "形音義成語", pos: "成語", zh: "拉開喉嚨大聲歌唱", note: "111學測一字多音：此處「吭」指喉嚨讀 ㄏㄤˊ；悶不吭聲讀 ㄎㄥ！" },
+        "禪讓": { term: "禪讓", phonetic: "ㄕㄢˋ ㄖㄤˋ", category: "形音義成語", pos: "動詞", zh: "古代帝王把王位讓給賢能之人", note: "111學測一字多音：禪讓讀 ㄕㄢˋ；佛教禪機、參禪讀 ㄔㄢˊ！" },
+        "矯世勵俗": { term: "矯世勵俗", phonetic: "ㄐㄧㄠˇ ㄕˋ ㄌㄧˋ ㄙㄨˊ", category: "文言虛實詞", pos: "成語", zh: "糾正頹廢的世風，激勵良善風俗", note: "111學測實詞：「矯」＝糾正、改變（與「矯思以為矢」同義）。" },
 
-        "家大舍小": { term: "家大舍小", phonetic: "ㄐㄧㄚ ㄉㄚˋ ㄕㄜˋ ㄒㄧㄠˇ", category: "稱謂題辭", pos: "口訣", zh: "謙稱自己長輩用「家」（家父、家兄），謙稱晚輩用「舍」（舍弟、舍妹）", note: "110會考必考！稱自己女兒可用「小女」，稱自己學校用「敝校」。" },
-        "風馬牛不相及": { term: "風馬牛不相及", phonetic: "ㄈㄥ ㄇㄚˇ ㄋㄧㄡˊ ㄅㄨˋ ㄒㄧㄤ ㄐㄧˊ", category: "形音義成語", pos: "成語", zh: "比喻兩件事物彼此毫無關聯", note: "110會考真題：典出《左傳》，指齊楚兩國相隔遙遠。" },
-        "無妄之災": { term: "無妄之災", phonetic: "ㄨˊ ㄨㄤˋ ㄓ ㄗㄞ", category: "形音義成語", pos: "成語", zh: "平白無故、出乎意料遭受的災禍", note: "110會考字形：與「自大狂妄」同為「妄」字。" },
-        "恪守本分": { term: "恪守本分", phonetic: "ㄎㄜˋ ㄕㄡˇ ㄅㄣˇ ㄈㄣˋ", category: "形音義成語", pos: "成語", zh: "恭敬謹慎地遵守自己的本分", note: "110會考字音大魔王：「恪」讀 ㄎㄜˋ，不可誤讀成 ㄍㄜˊ！" },
+        "家大舍小": { term: "家大舍小", phonetic: "ㄐㄧㄚ ㄉㄚˋ ㄕㄜˋ ㄒㄧㄠˇ", category: "稱謂題辭", pos: "口訣", zh: "謙稱自己長輩用「家」（家父、家兄），謙稱晚輩用「舍」（舍弟、舍妹）", note: "110學測必考！稱自己女兒可用「小女」，稱自己學校用「敝校」。" },
+        "風馬牛不相及": { term: "風馬牛不相及", phonetic: "ㄈㄥ ㄇㄚˇ ㄋㄧㄡˊ ㄅㄨˋ ㄒㄧㄤ ㄐㄧˊ", category: "形音義成語", pos: "成語", zh: "比喻兩件事物彼此毫無關聯", note: "110學測真題：典出《左傳》，指齊楚兩國相隔遙遠。" },
+        "無妄之災": { term: "無妄之災", phonetic: "ㄨˊ ㄨㄤˋ ㄓ ㄗㄞ", category: "形音義成語", pos: "成語", zh: "平白無故、出乎意料遭受的災禍", note: "110學測字形：與「自大狂妄」同為「妄」字。" },
+        "恪守本分": { term: "恪守本分", phonetic: "ㄎㄜˋ ㄕㄡˇ ㄅㄣˇ ㄈㄣˋ", category: "形音義成語", pos: "成語", zh: "恭敬謹慎地遵守自己的本分", note: "110學測字音大魔王：「恪」讀 ㄎㄜˋ，不可誤讀成 ㄍㄜˊ！" },
         "之": { term: "之", phonetic: "ㄓ", category: "文言虛實詞", pos: "虛詞", zh: "①代詞（他/它） ②助詞（的） ③動詞（去、往） ④無義語助詞", note: "文言文第一大魔王虛詞！例：「送孟浩然『之』廣陵」＝去、往。" },
         "其": { term: "其", phonetic: "ㄑㄧˊ", category: "文言虛實詞", pos: "虛詞", zh: "①代詞（他的/它的/那） ②副詞（大概/難道，表推測或反問）", note: "例：「念『其』愧」＝怕他羞愧（代詞）；「『其』如土石何」＝難道（反問）。" },
         "以": { term: "以", phonetic: "ㄧˇ", category: "文言虛實詞", pos: "虛詞", zh: "①介詞（用、拿、憑藉） ②連詞（因為、來、以便） ③動詞（認為）", note: "例：「『以』一金易歸」＝用一兩銀子買回；「有術『以』致人」＝用來招攬人。" },
         "而": { term: "而", phonetic: "ㄦˊ", category: "文言虛實詞", pos: "虛詞", zh: "連詞：①順接（而且、就） ②轉折（卻、但是） ③修飾（地）", note: "看前後語氣判斷順接或轉折！例：「外似『而』中實不然」＝卻（轉折）。" },
         "苟": { term: "苟", phonetic: "ㄍㄡˇ", category: "文言虛實詞", pos: "虛詞", zh: "①連詞（如果、假使） ②副詞（隨便、馬虎，如一絲不苟）", note: "文言假設句常考字，同類假設詞還有「若、使、設、倘」。" },
-        "猶": { term: "猶", phonetic: "ㄧㄡˊ", category: "文言虛實詞", pos: "虛詞", zh: "①動詞（好像、如同） ②副詞（仍然、還是）", note: "113、112會考皆考！例：「猶射者之求中」＝好像；「輦猶不上」＝仍然。" }
+        "猶": { term: "猶", phonetic: "ㄧㄡˊ", category: "文言虛實詞", pos: "虛詞", zh: "①動詞（好像、如同） ②副詞（仍然、還是）", note: "113、112學測皆考！例：「猶射者之求中」＝好像；「輦猶不上」＝仍然。" }
       }
     };
 
@@ -768,7 +766,7 @@
     const CLASSICAL_PASSAGES = [
       {
         id: "cl_115_zichan",
-        year: "115年會考文言",
+        year: "115年學測文言",
         emoji: "📜🏛️",
         title: "子產倚相於門：放下身段的宰相",
         paragraphs: [
@@ -811,7 +809,7 @@
       },
       {
         id: "cl_114_honey",
-        year: "114年會考文言",
+        year: "114年學測文言",
         emoji: "🐝🍯",
         title: "天工開物：天然崖蜜與土穴蜜",
         paragraphs: [
@@ -854,7 +852,7 @@
       },
       {
         id: "cl_113_caiyong",
-        year: "113年會考文言",
+        year: "113年學測文言",
         emoji: "🔥🎵",
         title: "焦尾琴：蔡邕聽火識良材",
         paragraphs: [
@@ -897,7 +895,7 @@
       },
       {
         id: "cl_112_zizheng",
-        year: "112年會考文言",
+        year: "112年學測文言",
         emoji: "🛒🎶",
         title: "茲鄭引輦：用歌聲拉車上高橋",
         paragraphs: [
@@ -940,7 +938,7 @@
       },
       {
         id: "cl_111_inkstone",
-        year: "111年會考文言",
+        year: "111年學測文言",
         emoji: "🖋️🪨",
         title: "古今譚概・硯眼：弄巧成拙的僕人",
         paragraphs: [
@@ -983,7 +981,7 @@
       },
       {
         id: "cl_110_chunyugong",
-        year: "110年會考文言",
+        year: "110年學測文言",
         emoji: "🌾🌿",
         title: "淳于恭伏草：替小偷留顏面的寬厚長者",
         paragraphs: [
@@ -1029,7 +1027,7 @@
     const MODERN_PASSAGES = [
       {
         id: "mod_115_farm",
-        year: "115年會考白話素養",
+        year: "115年學測白話素養",
         emoji: "🌱🐄",
         title: "城市裡的未來農場：垂直農業與漂浮牧場",
         paragraphs: [
@@ -1069,7 +1067,7 @@
       },
       {
         id: "mod_114_tea",
-        year: "114年會考白話素養",
+        year: "114年學測白話素養",
         emoji: "🍵🌼",
         title: "花茶的香氣密碼：為什麼最高級的花茶看不到花？",
         paragraphs: [
@@ -1109,7 +1107,7 @@
       },
       {
         id: "mod_113_deepfake",
-        year: "113年會考白話素養",
+        year: "113年學測白話素養",
         emoji: "🤖🎭",
         title: "眼見不再為憑？深偽技術（Deepfake）的攻防戰",
         paragraphs: [
@@ -1149,7 +1147,7 @@
       },
       {
         id: "mod_112_meals",
-        year: "112年會考白話素養",
+        year: "112年學測白話素養",
         emoji: "🍚🕯️",
         title: "古人原來只吃兩餐？從商代到戰國的飲食革命",
         paragraphs: [
@@ -1189,7 +1187,7 @@
       },
       {
         id: "mod_111_chinese_food",
-        year: "111年會考白話素養",
+        year: "111年學測白話素養",
         emoji: "🥘🔥",
         title: "中菜西吃：失去「鍋氣」的宴席美學",
         paragraphs: [
@@ -1229,11 +1227,11 @@
       },
       {
         id: "mod_110_dopamine",
-        year: "110年會考白話素養",
+        year: "110年學測白話素養",
         emoji: "📱🧠",
         title: "考前為何總忍不住滑手機？大腦的多巴胺陷阱",
         paragraphs: [
-          "明明下週就要會考了，書桌前的課本卻怎麼翻都提不起勁，手總是不自覺伸向手機或漫畫？心理學家研究發現，人類等待報酬的時間越短，採取行動的動力就越強！",
+          "明明下週就要學測了，書桌前的課本卻怎麼翻都提不起勁，手總是不自覺伸向手機或漫畫？心理學家研究發現，人類等待報酬的時間越短，採取行動的動力就越強！",
           "讀書的收穫往往要等到幾個月後的考試放榜才看得到，屬於「延遲報酬」；相反地，滑手機看短影音或看漫畫帶來的快樂卻是「立即見效」的。此外，當我們感到開心時，大腦會分泌一種名為「多巴胺」的物質，它會像獎勵貼紙一樣，促使大腦不斷重複相同的行為。",
           "難怪我們常常滑起手機就停不下來，直到考前最後一夜才驚覺時間不夠，開始熬夜抱佛腳。想要破解這個陷阱，與其光靠意志力硬撐，不如把大目標拆成「每完成 5 題就給自己一個小獎勵」，順著大腦喜歡立即回饋的天性，把讀書也變成一場好玩的闖關遊戲！"
         ],
@@ -1296,7 +1294,7 @@
       },
       {
         id: "zh_re_04",
-        tag: "文句重組・114會考標點邏輯",
+        tag: "文句重組・114學測標點邏輯",
         zh: "請排好這句談「科學與文學」的經典名句：",
         hint: "先說「無論如何我清楚明白：」，再並列「科學需要……，而文學需要……」！",
         answerOrder: ["無論如何我清楚明白：", "科學需要人文的關懷，", "而文學需要", "理性的自覺。"],
@@ -1312,7 +1310,7 @@
       },
       {
         id: "zh_re_06",
-        tag: "文言名句重組・111會考《法言》",
+        tag: "文言名句重組・111學測《法言》",
         zh: "請依「弓 → 箭 → 靶 → 發射」順序排好這句文言文：",
         hint: "先準備弓（修身）➔ 再準備箭（矯思）➔ 立好箭靶（立義）➔ 最後瞄準射出（定而後發）！",
         answerOrder: ["修身以為弓，", "矯思以為矢，", "立義以為的，", "定而後發，發必中矣。"],
@@ -1328,7 +1326,7 @@
         id: "zh_lesson_particles",
         title: "文言文四大魔王虛詞",
         subtitle: "3 分鐘搞懂「之、其、以、而」",
-        tag: "A++ 必考",
+        tag: "15級分 必考",
         color: "from-sky-400 to-cyan-500",
         slides: [
           {
@@ -1360,7 +1358,7 @@
             type: "checkpoint",
             badge: "STEP 3 / 4 ・ 互動暫停闖關",
             title: "換你實戰！這句的「而」是順接還是轉折？",
-            question: "「天下之事，固有外似『而』中實不然者。」（111會考真題）",
+            question: "「天下之事，固有外似『而』中實不然者。」（111學測真題）",
             options: [
               { label: "轉折「卻、但是」（外表像，但裡面其實不是）", isCorrect: true },
               { label: "順接「而且」（外表像，而且裡面也是）", isCorrect: false }
@@ -1377,7 +1375,7 @@
                 <p>1. <strong>之</strong>：的 / 他 / 去　2. <strong>其</strong>：他的 / 難道</p>
                 <p>3. <strong>以</strong>：用 / 因為　4. <strong>而</strong>：而且 / 卻</p>
               </div>`,
-            speechZh: "恭喜破關！下次在會考文言文遇到這四個字，直接用白話代換法就能穩拿分數！"
+            speechZh: "恭喜破關！下次在學測文言文遇到這四個字，直接用白話代換法就能穩拿分數！"
           }
         ]
       },
@@ -1397,7 +1395,7 @@
                 <div class="text-2xl font-black text-amber-700 dark:text-amber-300">「上仄下平，右起左收」</div>
                 <p class="text-xs font-bold text-slate-600 dark:text-slate-300">國語 一、二聲 ＝ 平聲 ｜ 三、四聲 ＝ 仄聲</p>
               </div>`,
-            speechZh: "對聯跟題辭是會考國文的送分題！只要記住八個字：上仄下平，右起左收，就能十秒選出正確答案。"
+            speechZh: "對聯跟題辭是學測國文的送分題！只要記住八個字：上仄下平，右起左收，就能十秒選出正確答案。"
           },
           {
             type: "concept",
@@ -1437,9 +1435,9 @@
       },
       {
         id: "zh_lesson_reading",
-        title: "會考白話閱讀 A++ 刪去法",
+        title: "學測白話閱讀 15級分 刪去法",
         subtitle: "破解長文素養題的 3 大陷阱",
-        tag: "A++ 核心",
+        tag: "15級分 核心",
         color: "from-emerald-400 to-teal-500",
         slides: [
           {
@@ -1451,7 +1449,7 @@
                 <p>🔎 步驟 1：先圈出題目問的是「正確」還是「不恰當 / 最不可能」</p>
                 <p>🔎 步驟 2：找文章裡的轉折詞（<strong>然而、但是、更嚴重的是、因此</strong>）</p>
               </div>`,
-            speechZh: "會考白話閱讀越來越長，秘訣就是先看題目問肯定還是否定，再直接掃描文章裡的轉折詞！"
+            speechZh: "學測白話閱讀越來越長，秘訣就是先看題目問肯定還是否定，再直接掃描文章裡的轉折詞！"
           },
           {
             type: "concept",
@@ -1495,13 +1493,13 @@
     // 4. 狀態管理與獨立 localStorage 存檔（不與英文版衝突）
     // =========================================================================
     const STORAGE_KEYS = {
-      MISTAKES: 'cap2027_zh_mistakes',
-      MISTAKE_META: 'cap2027_zh_mistake_meta',
-      SAVED_VOCAB: 'cap2027_zh_saved_vocab',
-      LEARNED_VOCAB: 'cap2027_zh_learned_vocab',
-      VOCAB_MISTAKES: 'cap2027_zh_vocab_mistakes',
-      DAILY_RECORD: 'cap2027_zh_daily_record',
-      THEME: 'cap2027_zh_theme'
+      MISTAKES: 'gsat2027_ch_mistakes',
+      MISTAKE_META: 'gsat2027_ch_mistake_meta',
+      SAVED_VOCAB: 'gsat2027_ch_saved_vocab',
+      LEARNED_VOCAB: 'gsat2027_ch_learned_vocab',
+      VOCAB_MISTAKES: 'gsat2027_ch_vocab_mistakes',
+      DAILY_RECORD: 'gsat2027_ch_daily_record',
+      THEME: 'gsat2027_ch_theme'
     };
 
     function loadStorage(key, fallback) {
@@ -1588,10 +1586,10 @@
     function updateCountdown() {
       const badge = document.getElementById('countdown-badge');
       if (!badge) return;
-      const target = new Date('2027-05-15T00:00:00+08:00');
+      const target = new Date('2027-01-22T09:00:00+08:00');
       const now = new Date();
       const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-      badge.textContent = diffDays > 0 ? `☁️ 距離會考倒數 ${diffDays} 天` : '🔥 2027 會考國文 A++ 衝刺！';
+      badge.textContent = diffDays > 0 ? `☁️ 距離 1/22 學測倒數 ${diffDays} 天` : '🔥 2027 學測國文 15級分 衝刺！';
     }
 
     function speakText(text, customRate = null) {
@@ -1726,7 +1724,7 @@
 
     function getFilteredQuestions() {
       if (state.quizFilter === 'daily') return state.dailyQuestions;
-      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++'));
+      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分'));
       if (state.quizFilter === 'mistakes') return QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id));
       if (state.quizFilter === 'classical') return QUIZ_DATA.questions.filter(q => q.category === '文言文');
       if (state.quizFilter.startsWith('y')) {
@@ -1748,9 +1746,9 @@
     }
 
     function getDifficultyBadge(diff) {
-      if (diff.includes('A++')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
-      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ A+ 進階</span>`;
-      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ A 精熟</span>`;
+      if (diff.includes('15級分')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
+      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ 頂標進階</span>`;
+      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ 前標精熟</span>`;
       return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">🌱 基礎穩分</span>`;
     }
 
@@ -1758,7 +1756,7 @@
       const list = getFilteredQuestions();
       const doneToday = state.dailyRecord.lastDate === getTodayStr();
       const countByYear = (yr) => QUIZ_DATA.questions.filter(q => q.year === yr).length;
-      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++')).length;
+      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分')).length;
 
       const filterPills = `
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -1794,7 +1792,7 @@
             </div>
             <div>
               <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">每日 5 題快閃結算</span>
-              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 A++ 滿分國文神手！' : accuracy >= 80 ? '✨ A+ 精熟水準！' : '💪 錯題已存檔，複習一次就穩了！'}</h2>
+              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 15級分 滿分國文神手！' : accuracy >= 80 ? '✨ 頂標精熟水準！' : '💪 錯題已存檔，複習一次就穩了！'}</h2>
               <p class="text-xs text-slate-500 mt-1">連續挑戰 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
             </div>
             <div class="grid grid-cols-3 gap-2">
@@ -2483,7 +2481,7 @@
             <p class="text-xs font-bold text-slate-500">${lesson.subtitle}</p>
           </div>
         `).join('');
-        container.innerHTML = `<div class="px-1"><h2 class="text-lg font-black">🐼 國文互動語音微課程</h2><p class="text-xs text-slate-500">60 秒動畫圖卡＋課中暫停闖關，把會考考點一次搞懂</p></div><div class="space-y-3">${cards}</div>`;
+        container.innerHTML = `<div class="px-1"><h2 class="text-lg font-black">🐼 國文互動語音微課程</h2><p class="text-xs text-slate-500">60 秒動畫圖卡＋課中暫停闖關，把學測考點一次搞懂</p></div><div class="space-y-3">${cards}</div>`;
         return;
       }
 
@@ -2659,7 +2657,7 @@
           <span class="text-sm font-black text-[#2D3436] dark:text-slate-100">🔎 關鍵字詞：「${spot.phrase}」</span>
         </div>
         <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800/60 mb-3">
-          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 會考陷阱警報</div>
+          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 學測陷阱警報</div>
           <p class="text-sm font-bold text-rose-800 dark:text-rose-200">${spot.trapAlert}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300/80 dark:border-amber-700/60 mb-3 space-y-1.5">
@@ -2690,12 +2688,12 @@
         </div>
         <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
           <button onclick="downloadAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
-            <span>⬇️</span> 開啟下載與匯出中心（index.html）
+            <span>⬇️</span> 開啟下載與匯出中心（chinese.html）
           </button>
           <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-2 text-xs font-bold text-[#2D3436] dark:text-slate-200">
             <div class="text-sky-700 dark:text-sky-300 font-black">📱 上傳到 GitHub Pages & 加入 iPhone 桌面：</div>
-            <div>1️⃣ 點上方按鈕下載 <code>index.html</code>（若預覽器擋下載，可直接點<strong>「一鍵複製程式碼」</strong>）。</div>
-            <div>2️⃣ 到 GitHub 建立新專案（如 <code>cap2027-chinese</code>）➔ 上傳或新增 <code>index.html</code> 並開啟 Pages。</div>
+            <div>1️⃣ 點上方按鈕下載 <code>chinese.html</code>（若預覽器擋下載，可直接點<strong>「一鍵複製程式碼」</strong>）。</div>
+            <div>2️⃣ 到 GitHub 建立新專案（如 <code>gsat2027</code>）➔ 上傳或新增 <code>chinese.html</code> 並開啟 Pages。</div>
             <div>3️⃣ 用 iPhone <strong>Safari</strong> 打開網址 ➔ 點下方<strong>「分享 ⬆️」</strong>➔ 選<strong>「加入主畫面」</strong>即可！</div>
           </div>
           <p class="text-[11px] text-slate-400">✨ 國文版存檔與英文版完全獨立，詞庫進度、錯題本與連勝紀錄都會自動記憶在手機本機！</p>
@@ -2754,7 +2752,7 @@
         document.body.removeChild(ta);
 
         if (ok) {
-          showToast('✅ 已複製完整 index.html！直接去 GitHub 貼上即可', '📋');
+          showToast('✅ 已複製完整 chinese.html！直接去 GitHub 貼上即可', '📋');
         } else {
           showToast('請長按下方文字框全選並複製', '💡');
           const box = document.getElementById('manual-copy-box');
@@ -2781,7 +2779,7 @@
 
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'index.html';
+        a.download = 'chinese.html';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -2790,15 +2788,15 @@
         const sizeKB = Math.max(1, Math.round(blob.size / 1024));
         openCenterModal(`
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 國文版 index.html 打包完成</h3>
+            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 國文版 chinese.html 打包完成</h3>
             <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
           </div>
           <div class="space-y-3 text-xs">
             <p class="font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
               檔案已打包完成（約 <strong>${sizeKB} KB</strong>）。若瀏覽器預覽沙盒擋住了自動下載，請直接使用下方任一種方式：
             </p>
-            <a href="${url}" download="index.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
-              <span>📥</span> 方式 1：點此直接下載 index.html
+            <a href="${url}" download="chinese.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
+              <span>📥</span> 方式 1：點此直接下載 chinese.html
             </a>
             <button onclick="copyCleanAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
               <span>📋</span> 方式 2：一鍵複製完整程式碼（貼到 GitHub 最快！）
@@ -2806,7 +2804,7 @@
             <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-1.5 font-bold text-[#2D3436] dark:text-slate-200">
               <div class="text-sky-700 dark:text-sky-300 font-black">💡 免傳檔！直接貼上 GitHub 只要 3 步：</div>
               <div>1️⃣ 點上方綠色<strong>「方式 2：一鍵複製」</strong>。</div>
-              <div>2️⃣ 到你的 GitHub 專案 ➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>index.html</code>。</div>
+              <div>2️⃣ 到你的 GitHub 專案 ➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>chinese.html</code>。</div>
               <div>3️⃣ 在編輯框貼上 ➔ 按右上角 <strong>Commit changes</strong> 就完成了！</div>
             </div>
             <textarea id="manual-copy-box" readonly class="hidden w-full h-24 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-sky-200 text-[10px] font-mono"></textarea>

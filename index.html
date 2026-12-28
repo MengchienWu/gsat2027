@@ -234,7 +234,7 @@
     <section id="subjectGrid" class="subject-grid"></section>
 
     <footer class="footer-card">
-      <strong>💡 iPhone 單一入口設定：</strong>用 Safari 開啟此總部網址 → 點「分享 ⬆️」→「加入主畫面」。日後陸續放入國文、數學、社會、自然時，只要上傳對應 HTML 檔並將此頁 <code>ready</code> 改為 <code>true</code> 即可無縫擴充！<br>
+      <strong>💡 iPhone 單一入口設定：</strong>用 Safari 開啟此總部網址 → 點「分享 ⬆️」→「加入主畫面」。五科全制霸！點任一科目卡片進入衝刺，點各科左上角吉祥物圖示即可一鍵返回五科總部！<br>
       <span style="font-size:11px;color:var(--text-muted);">所有單字進度、錯題本與每日連勝紀錄皆儲存於手機本機 (localStorage)，與會考版資料完全隔離。</span>
     </footer>
   </div>
@@ -259,47 +259,47 @@
       },
       {
         id: 'chinese',
-        name: '學測國文（國綜＋國寫）',
-        icon: '📜',
+        name: '學測國文 15 級分衝刺',
+        icon: '🐼',
         file: './chinese.html',
-        ready: false,
+        ready: true,
         theme: 'theme-zh',
         icoClass: 'ico-zh',
         btnColor: '#0d9488',
-        desc: '古文十五篇核心考點、字音字形、閱讀混合題與國寫知性／情意架構（資料建置中）'
+        desc: '110–115 國文精選題庫・6篇文言精讀＋白話翻譯、6篇白話素養、文句重組、40組高頻詞庫與互動動畫'
       },
       {
         id: 'math',
-        name: '學測數學（數A／數B）',
-        icon: '📐',
+        name: '學測數學 15 級分衝刺',
+        icon: '🐰',
         file: './math.html',
-        ready: false,
+        ready: true,
         theme: 'theme-ma',
         icoClass: 'ico-ma',
         btnColor: '#d97706',
-        desc: '歷屆單選、多選與選填題拆解、核心公式卡與錯題重練（資料建置中）'
+        desc: '110–115 數與量／代數／幾何／統計精選・6篇素養題組、6關解題步驟排序、40組必背公式庫與互動動畫'
       },
       {
         id: 'social',
-        name: '學測社會（歷史／地理／公民）',
-        icon: '🌍',
+        name: '學測社會 15 級分衝刺',
+        icon: '🐧',
         file: './social.html',
-        ready: false,
+        ready: true,
         theme: 'theme-so',
         icoClass: 'ico-so',
         btnColor: '#e11d48',
-        desc: '跨科混合題、圖表判讀、時序年表與關鍵名詞卡（資料建置中）'
+        desc: '110–115 地理／歷史／公民精選・6篇跨科素養題組、6關時序流程排序、40組專有名詞庫與互動動畫'
       },
       {
         id: 'science',
-        name: '學測自然（物化生地）',
-        icon: '🔬',
+        name: '學測自然 15 級分衝刺',
+        icon: '🦊',
         file: './science.html',
-        ready: false,
+        ready: true,
         theme: 'theme-sc',
         icoClass: 'ico-sc',
         btnColor: '#7c3aed',
-        desc: '探究與實作實驗圖表、核心定律公式與歷屆素養題（資料建置中）'
+        desc: '110–115 生物／物理／化學／地科精選・6篇實驗題組、6關實驗步驟排序、40組觀念公式庫與互動動畫'
       }
     ];
 
@@ -318,21 +318,27 @@
     }
 
     function getLiveStatText(subjectId) {
-      if (subjectId === 'english') {
-        const learned = safeReadJSON('gsat2027_en_learned_vocab', []);
-        const mistakes = safeReadJSON('gsat2027_en_mistakes', []);
-        const daily = safeReadJSON('gsat2027_en_daily_record', { streak: 0 });
-        if (learned.length > 0 || daily.streak > 0 || mistakes.length > 0) {
-          return `已熟記 ${learned.length} 字 ｜ 錯題 ${mistakes.length} ｜ 🔥 連勝 ${daily.streak || 0} 天`;
-        }
-        return '110–115 六年全題型・120核心字就緒';
+      const map = {
+        english: { code: 'en', unit: '字', fallback: '110–115 六年全題型・120核心字就緒' },
+        chinese: { code: 'ch', unit: '詞', fallback: '40組高頻詞庫・文言白話就緒' },
+        math:    { code: 'ma', unit: '公式', fallback: '40組必背公式・步驟排序就緒' },
+        social:  { code: 'so', unit: '名詞', fallback: '40組專有名詞・跨科時序就緒' },
+        science: { code: 'sc', unit: '觀念', fallback: '40組觀念公式・實驗排序就緒' }
+      };
+      const cfg = map[subjectId];
+      if (!cfg) return '就緒';
+      const learned = safeReadJSON(`gsat2027_${cfg.code}_learned_vocab`, []);
+      const mistakes = safeReadJSON(`gsat2027_${cfg.code}_mistakes`, []);
+      const daily = safeReadJSON(`gsat2027_${cfg.code}_daily_record`, { streak: 0 });
+      if (learned.length > 0 || (daily && daily.streak > 0) || mistakes.length > 0) {
+        return `已熟記 ${learned.length} ${cfg.unit} ｜ 錯題 ${mistakes.length} ｜ 🔥 連勝 ${daily.streak || 0} 天`;
       }
-      return '待放入 NotebookLM 資料後解鎖';
+      return cfg.fallback;
     }
 
     function renderSubjects() {
       const readyCount = SUBJECTS.filter(s => s.ready).length;
-      document.getElementById('readyBadge').textContent = `已上線 ${readyCount} / ${SUBJECTS.length} 科`;
+      document.getElementById('readyBadge').textContent = readyCount === SUBJECTS.length ? `🎉 已上線 ${readyCount} / ${SUBJECTS.length} 科全制霸` : `已上線 ${readyCount} / ${SUBJECTS.length} 科`;
       document.getElementById('subjectGrid').innerHTML = SUBJECTS.map((s, idx) => {
         const statText = getLiveStatText(s.id);
         if (s.ready) {
@@ -422,7 +428,7 @@
         <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.65;">
           <div style="padding:12px;border-radius:14px;background:rgba(79,70,229,0.08);border:1px solid rgba(79,70,229,0.2);">
             <strong>步驟 1：上傳到 GitHub Pages</strong><br/>
-            建立新專案（例如 <code>gsat2027</code>），將 <code>index.html</code> 與 <code>english.html</code> 上傳至根目錄，並在 Settings → Pages 開啟部署。
+            建立新專案（例如 <code>gsat2027</code>），將 <code>index.html</code>、<code>english.html</code>、<code>chinese.html</code>、<code>math.html</code>、<code>social.html</code>、<code>science.html</code> 共 6 個檔案上傳至根目錄，並在 Settings → Pages 開啟部署。
           </div>
           <div style="padding:12px;border-radius:14px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.2);">
             <strong>步驟 2：Safari 加入主畫面</strong><br/>

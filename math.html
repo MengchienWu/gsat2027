@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>2027 學測數學 15級分 衝刺</title>
+
+  <!-- iOS PWA 主畫面全螢幕設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="學測數學15級分">
+  <meta name="theme-color" content="#E0F2FE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B192C" media="(prefers-color-scheme: dark)">
+
+  <!-- 可愛圓體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Nunito"', 'ui-rounded', '"SF Pro Rounded"', '"PingFang TC"', 'sans-serif'],
+          },
+          colors: {
+            iosBg: '#EAF6FF',
+            iosCard: '#FFFFFF',
+            iosDarkBg: '#0B192C',
+            iosDarkCard: '#132742',
+            vocabInk: '#2D3436',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    /* 可愛淺天空藍波點背景 */
+    .cute-sky-bg {
+      background-color: #E0F2FE;
+      background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .dark .cute-sky-bg {
+      background-color: #081322;
+      background-image: radial-gradient(#1E3A5F 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    .safe-top { padding-top: max(12px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(10px, var(--sab)); }
+
+    .sheet-backdrop { transition: opacity 0.25s ease; }
+    .sheet-panel { transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+    .modal-panel { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes floatCute {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    .animate-float { animation: floatCute 2.6s infinite ease-in-out; }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-soft { animation: pulseSoft 2s infinite ease-in-out; }
+
+    /* 可愛立體泡泡按鈕 */
+    .cute-btn {
+      box-shadow: 0 4px 0 rgba(14, 165, 233, 0.32), 0 6px 14px rgba(56, 189, 248, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cute-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(14, 165, 233, 0.32);
+    }
+
+    /* 淺天空藍立體浮雕卡片 */
+    .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(125, 211, 252, 0.55), 0 10px 20px -6px rgba(56, 189, 248, 0.18);
+    }
+    .dark .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(12, 74, 110, 0.6), 0 10px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 數學科重點專有名詞：灰黑色主色 (#2D3436) 搭淺藍虛線 */
+    .word-vocab {
+      color: #2D3436;
+      border-bottom: 2.5px dotted #38BDF8;
+      font-weight: 900;
+      padding: 0 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .word-vocab:hover { background-color: rgba(186, 230, 253, 0.55); }
+    .dark .word-vocab {
+      color: #F1F5F9;
+      border-bottom-color: #7DD3FC;
+    }
+    .dark .word-vocab:hover { background-color: rgba(14, 165, 233, 0.25); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 素養題組解題線索段落 Highlight */
+    .clue-highlight {
+      background: linear-gradient(120deg, rgba(254, 240, 138, 0.92), rgba(253, 224, 71, 0.65));
+      border: 2px solid #F59E0B;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
+      transition: all 0.28s ease;
+    }
+    .dark .clue-highlight {
+      background: rgba(180, 83, 9, 0.35);
+      border-color: #FBBF24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-3{right:0.75rem}.top-0{top:0px}.top-0\.5{top:0.125rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-\[85\%\]{max-height:85%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-8{width:2rem}.w-full{width:100%}.w-7{width:1.75rem}.min-w-0{min-width:0px}.min-w-\[16px\]{min-width:16px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-full{--tw-translate-y:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-\[2\.2rem\]{border-top-left-radius:2.2rem;border-top-right-radius:2.2rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t-2{border-top-width:2px}.border-dotted{border-style:dotted}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.bg-\[\#2D3436\]\/95{background-color:rgb(45 52 54 / 0.95)}.bg-iosBg{--tw-bg-opacity:1;background-color:rgb(234 246 255 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-100\/85{background-color:rgb(224 242 254 / 0.85)}.bg-sky-200{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-950\/35{background-color:rgb(8 47 73 / 0.35)}.bg-sky-950\/40{background-color:rgb(8 47 73 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-100\/90{background-color:rgb(224 242 254 / 0.9)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:rgb(125 211 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sky-400{--tw-gradient-to:rgb(56 189 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #38bdf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-cyan-500{--tw-gradient-to:#06b6d4 var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pb-1{padding-bottom:0.25rem}.pt-1{padding-top:0.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[15\.5px\]{font-size:15.5px}.text-\[16\.5px\]{font-size:16.5px}.font-black{font-weight:900}.font-extrabold{font-weight:800}.font-bold{font-weight:700}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-\[1\.85\]{line-height:1.85}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#2D3436\]{--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-30{opacity:0.3}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sky-300\/60{--tw-shadow-color:rgb(125 211 252 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-40:disabled{opacity:0.4}.dark\:border-sky-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.dark\:border-sky-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(7 89 133 / var(--tw-border-opacity, 1))}.dark\:border-sky-900\/60:is(.dark *){border-color:rgb(12 74 110 / 0.6)}.dark\:border-amber-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.dark\:border-sky-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(12 74 110 / var(--tw-border-opacity, 1))}.dark\:bg-iosDarkBg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(11 25 44 / var(--tw-bg-opacity, 1))}.dark\:bg-iosDarkCard:is(.dark *){--tw-bg-opacity:1;background-color:rgb(19 39 66 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-100:is(.dark *){--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-950\/70:is(.dark *){background-color:rgb(8 47 73 / 0.7)}.dark\:bg-sky-950\/80:is(.dark *){background-color:rgb(8 47 73 / 0.8)}.dark\:bg-slate-900\/85:is(.dark *){background-color:rgb(15 23 42 / 0.85)}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-sky-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-900\/50:is(.dark *){background-color:rgb(12 74 110 / 0.5)}.dark\:bg-sky-900\/70:is(.dark *){background-color:rgb(12 74 110 / 0.7)}.dark\:bg-sky-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(8 47 73 / var(--tw-bg-opacity, 1))}.dark\:text-\[\#2D3436\]:is(.dark *){--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-cyan-300:is(.dark *){--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-rose-300:is(.dark *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.dark\:text-sky-200:is(.dark *){--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:text-violet-300:is(.dark *){--tw-text-opacity:1;color:rgb(196 181 253 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:absolute{position:absolute}.sm\:max-h-\[900px\]{max-height:900px}.sm\:min-h-\[844px\]{min-height:844px}.sm\:rounded-\[2\.75rem\]{border-radius:2.75rem}.sm\:border-2{border-width:2px}.sm\:border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.sm\:shadow-sky-300\/40{--tw-shadow-color:rgb(125 211 252 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.dark\:sm\:border-sky-900\/70:is(.dark *){border-color:rgb(12 74 110 / 0.7)}.dark\:sm\:shadow-black\/60:is(.dark *){--tw-shadow-color:rgb(0 0 0 / 0.6);--tw-shadow:var(--tw-shadow-colored)}}</style></head>
+<body class="cute-sky-bg text-[#2D3436] dark:text-slate-100 min-h-screen flex justify-center items-start sm:py-5 sm:px-4 transition-colors duration-300">
+
+  <!-- 可愛淺藍 iOS App 外殼 -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[844px] sm:max-h-[900px] bg-iosBg dark:bg-iosDarkBg sm:rounded-[2.75rem] sm:shadow-2xl sm:shadow-sky-300/40 dark:sm:shadow-black/60 sm:border-2 sm:border-sky-200 dark:sm:border-sky-900/70 flex flex-col relative overflow-hidden">
+
+    <!-- 頂部淺藍毛玻璃導覽列 -->
+    <header class="sticky top-0 z-30 safe-top bg-sky-100/85 dark:bg-slate-900/85 backdrop-blur-xl border-b-2 border-sky-200/80 dark:border-sky-900/60 px-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="./index.html" title="回五科總部" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float active:scale-95 transition">🐰</a>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 學測數學小兔兔衝刺 ✨</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離 1/22 學測倒數計算中...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="downloadAppHTML()" class="px-2.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition active:scale-95 shadow-sm shadow-sky-300/60">
+            ⬇️ 下載
+          </button>
+          <button onclick="openInstallModal()" class="px-2.5 py-1.5 rounded-full bg-white dark:bg-sky-950/70 hover:bg-sky-50 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-extrabold transition active:scale-95 shadow-2xs">
+            📲 裝手機
+          </button>
+          <button onclick="toggleTheme()" aria-label="切換深淺模式" class="w-8 h-8 rounded-full bg-white dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sm transition active:scale-90">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要內容捲動區 -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-28 space-y-4"></main>
+
+    <!-- 底部可愛淺藍 4 頁籤 Tab Bar -->
+    <nav class="sticky bottom-0 z-30 safe-bottom bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl border-t-2 border-sky-100 dark:border-sky-900/60 px-2 pt-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎯</span>
+        <span class="text-[11px] font-extrabold">刷題闖關</span>
+      </button>
+      <button onclick="switchTab('practice')" id="tab-btn-practice" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">📚</span>
+        <span class="text-[11px] font-extrabold">題組步驟</span>
+      </button>
+      <button onclick="switchTab('notebook')" id="tab-btn-notebook" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🐰</span>
+        <span class="text-[11px] font-extrabold">公式錯題</span>
+        <span id="mistake-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-400 text-white text-[10px] font-black flex items-center justify-center shadow-xs">0</span>
+      </button>
+      <button onclick="switchTab('lessons')" id="tab-btn-lessons" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎬</span>
+        <span class="text-[11px] font-extrabold">數學動畫</span>
+      </button>
+    </nav>
+
+    <!-- 輕量提示條 (Toast) -->
+    <div id="toast" class="fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+      <div class="bg-[#2D3436]/95 dark:bg-sky-100 text-white dark:text-[#2D3436] text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+        <span id="toast-icon">🔊</span>
+        <span id="toast-text">已朗讀</span>
+      </div>
+    </div>
+
+    <!-- iOS Bottom Sheet：數學公式與觀念記憶卡 -->
+    <div id="vocab-sheet-container" class="fixed sm:absolute inset-0 z-40 pointer-events-none hidden">
+      <div id="vocab-backdrop" onclick="closeVocabSheet()" class="sheet-backdrop absolute inset-0 bg-sky-950/35 backdrop-blur-[2px] opacity-0"></div>
+      <div id="vocab-panel" class="sheet-panel absolute bottom-0 left-0 right-0 bg-white dark:bg-iosDarkCard rounded-t-[2.2rem] shadow-2xl border-t-2 border-sky-200 dark:border-sky-800 p-5 safe-bottom translate-y-full max-h-[85%] overflow-y-auto">
+        <div class="w-12 h-1.5 bg-sky-200 dark:bg-sky-800 rounded-full mx-auto mb-4"></div>
+        <div id="vocab-sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- 置中彈窗 (Modal)：小兔兔破案 / 下載與安裝教學 -->
+    <div id="center-modal-container" class="fixed sm:absolute inset-0 z-50 pointer-events-none hidden flex items-center justify-center p-4">
+      <div id="center-backdrop" onclick="closeCenterModal()" class="sheet-backdrop absolute inset-0 bg-sky-950/40 backdrop-blur-[2px] opacity-0"></div>
+      <div id="center-panel" class="modal-panel relative z-10 w-full max-w-sm bg-white dark:bg-iosDarkCard rounded-[2rem] shadow-2xl border-2 border-sky-200 dark:border-sky-800 p-5 opacity-0 scale-95 max-h-[85%] overflow-y-auto">
+        <div id="center-modal-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 110–115 年學測數學精選資料庫（數與量 6 + 代數函數 6 + 幾何 6 + 統計機率 6 = 24 題）
+    // =========================================================================
+    const QUIZ_DATA = {
+      questions: [
+        // --- 115 年精選（數、代、幾、統） ---
+        {
+          id: "MTH115_N01", year: 115, number: 3, subject: "數與量", difficulty: "基礎",
+          stem: "已知某款晶片線寬為 0.000000003 公尺，若以科學記號表示此長度，下列何者正確？",
+          options: {
+            A: "3 × 10⁻⁸ 公尺",
+            B: "3 × 10⁻⁹ 公尺",
+            C: "0.3 × 10⁻⁸ 公尺",
+            D: "3 × 10⁹ 公尺"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "0.000000003 公尺……科學記號",
+            tag: "科學記號（a × 10ⁿ）",
+            trapAlert: "科學記號前面的數字 a 必須滿足 1 ≤ a < 10，所以 0.3 絕對不符合標準格式！",
+            strategy: "步驟1：把小數點往右移到 3 的後面，數一數共移動 9 位！步驟2：因為原數小於 1，指數是負的 ➔ 3 × 10⁻⁹，秒選 (B)！",
+            hint: "口訣：小數點後第幾位出現非零數字，指數就是負幾！第 9 位出現 3 ➔ 10⁻⁹。",
+            explanation: "0.000000003 的 3 位於小數點後第 9 位，故記為 3 × 10⁻⁹，選 (B)。"
+          }]
+        },
+        {
+          id: "MTH115_A01", year: 115, number: 14, subject: "代數函數", difficulty: "A+",
+          stem: "在坐標平面上，二次函數 y = −2(x − 3)² + 5 的圖形開口方向與頂點坐標分別為何？",
+          options: {
+            A: "開口向上，頂點 (3, 5)",
+            B: "開口向下，頂點 (3, 5)",
+            C: "開口向下，頂點 (−3, 5)",
+            D: "開口向上，頂點 (−3, 5)"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "y = −2(x − 3)² + 5",
+            tag: "二次函數頂點式",
+            trapAlert: "大魔王正負號陷阱：括號裡面 (x − 3) 要令它等於 0 ➔ x = +3，千萬別看成 −3！",
+            strategy: "步驟1：看領導係數 a = −2 < 0 ➔ 開口向下（哭臉）！步驟2：令 (x − 3) = 0 得頂點 x = 3，常數項 +5 得 y = 5 ➔ 頂點 (3, 5)，秒選 (B)！",
+            hint: "頂點式 y = a(x − h)² + k：a > 0 開口向上、a < 0 開口向下，頂點為 (h, k)。",
+            explanation: "a = −2 < 0 故開口向下；頂點坐標為 (3, 5)，且在 x = 3 時有最大值 5，選 (B)。"
+          }]
+        },
+        {
+          id: "MTH115_G01", year: 115, number: 21, subject: "幾何", difficulty: "15級分 魔王",
+          stem: "直角三角形 ABC 中，∠C = 90°，兩股長分別為 AC = 6、BC = 8。請問斜邊 AB 上的高 CD 長度為多少？",
+          options: {
+            A: "4.8",
+            B: "5",
+            C: "6.4",
+            D: "10"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "直角三角形……AC = 6、BC = 8……斜邊 AB 上的高",
+            tag: "畢氏定理＋斜邊上的高",
+            trapAlert: "學測必考神公式：斜邊上的高 ＝ 兩股相乘 ÷ 斜邊！千萬別用猜的！",
+            strategy: "步驟1：先用畢氏定理（6-8-10 黃金比例）算出斜邊 AB = 10！步驟2：面積法「兩股相乘 ÷ 斜邊」= (6 × 8) ÷ 10 = 48 ÷ 10 = 4.8，秒選 (A)！",
+            hint: "因為三角形面積 = ½ × 6 × 8 = ½ × 10 × h，所以 h = 48 ÷ 10 = 4.8。",
+            explanation: "由畢氏定理得斜邊 AB = √(6² + 8²) = 10；利用面積相等得斜邊高 = (6 × 8) / 10 = 4.8，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH115_S01", year: 115, number: 12, subject: "統計機率", difficulty: "A",
+          stem: "九年一班共 25 位學生參加數學小考，成績由小到大排列後，第 13 位同學考 78 分。若老師發現改錯考卷，將「全班最後一名」的成績從 30 分加到 65 分，其餘同學分數不變，則全班成績的「中位數」會有何變化？",
+          options: {
+            A: "維持 78 分不變",
+            B: "一定變大",
+            C: "一定變小",
+            D: "無法判斷"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "全班最後一名從 30 分加到 65 分……中位數",
+            tag: "中位數抗極端值特性",
+            trapAlert: "看清楚 65 分還是小於原本的中位數 78 分，所以排在 78 分前面的人數完全沒變！",
+            strategy: "步驟1：25 人的中位數是第 (25+1)÷2 = 13 位（78 分）。步驟2：原本 30 分在 78 分左邊，加到 65 分依然在 78 分左邊 ➔ 第 13 位不動如山仍是 78 分，秒選 (A)！",
+            hint: "只要變動的分數沒有「跨越」原本的中位數，中位數就不會改變。",
+            explanation: "30 分與 65 分皆小於 78 分，由小到大排列後第 13 位數值仍為 78 分，故中位數不變，選 (A)。"
+          }]
+        },
+
+        // --- 114 年精選（數、代、幾、統） ---
+        {
+          id: "MTH114_N01", year: 114, number: 5, subject: "數與量", difficulty: "A",
+          stem: "化簡根式 √48 − √12 + √27 的結果為下列何者？",
+          options: {
+            A: "5√3",
+            B: "6√3",
+            C: "√63",
+            D: "9√3"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "√48 − √12 + √27",
+            tag: "根式加減（先化最簡根式）",
+            trapAlert: "超級大忌：根號裡面的數字絕對不能直接加減（√48 − √12 ≠ √36）！",
+            strategy: "步驟1：全部化成最簡根式！√48 = 4√3、√12 = 2√3、√27 = 3√3！步驟2：同類方根合併係數：(4 − 2 + 3)√3 = 5√3，輕鬆秒選 (A)！",
+            hint: "把每個根號拆成「完全平方數 × 3」：48 = 16×3、12 = 4×3、27 = 9×3。",
+            explanation: "√48 − √12 + √27 = 4√3 − 2√3 + 3√3 = 5√3，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH114_A01", year: 114, number: 15, subject: "代數函數", difficulty: "A+",
+          stem: "利用乘法公式計算 199² − 99² 的值為何？",
+          options: {
+            A: "10,000",
+            B: "29,800",
+            C: "30,000",
+            D: "39,600"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "199² − 99²",
+            tag: "平方差公式 a² − b² = (a+b)(a−b)",
+            trapAlert: "千萬別傻傻把 199 × 199 乘開！看到「兩平方相減」立刻開外掛用平方差公式！",
+            strategy: "步驟1：套用平方差公式 a² − b² = (a + b)(a − b)！步驟2：(199 + 99) × (199 − 99) = 298 × 100 = 29,800，3 秒選出 (B)！",
+            hint: "199 − 99 剛好等於漂亮的整數 100！",
+            explanation: "199² − 99² = (199 + 99)(199 − 99) = 298 × 100 = 29,800，故選 (B)。"
+          }]
+        },
+        {
+          id: "MTH114_G01", year: 114, number: 22, subject: "幾何", difficulty: "15級分 魔王",
+          stem: "在 △ABC 中，D、E 分別在 AB、AC 邊上且 DE ∥ BC。若 AD : DB = 2 : 3，且 DE = 8，請問底邊 BC 的長度為多少？",
+          options: {
+            A: "12",
+            B: "16",
+            C: "20",
+            D: "24"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "DE ∥ BC……AD : DB = 2 : 3……求 BC",
+            tag: "相似三角形（小比全，不是小比下！）",
+            trapAlert: "全臺最容易掉進的幾何大陷阱！求平行底邊 DE : BC 必須用「小邊 AD : 全邊 AB」，絕不是 AD : DB！",
+            strategy: "步驟1：算全邊比例！AD = 2 份、DB = 3 份 ➔ 全邊 AB = 2 + 3 = 5 份！步驟2：套相似比例 DE : BC = AD : AB ➔ 8 : BC = 2 : 5 ➔ BC = 20，避開 12 陷阱選 (C)！",
+            hint: "△ADE ~ △ABC（AA 相似），對應邊比例為 AD : AB = 2 : (2+3) = 2 : 5。",
+            explanation: "因 DE ∥ BC，△ADE ~ △ABC，故 DE : BC = AD : AB = 2 : (2+3) = 2 : 5；8 : BC = 2 : 5 得 BC = 20，選 (C)。"
+          }]
+        },
+        {
+          id: "MTH114_S01", year: 114, number: 11, subject: "統計機率", difficulty: "A",
+          stem: "一個不透明袋子裡有 3 顆紅球、4 顆白球與 5 顆藍球（每顆球大小重量相同）。若從袋中隨機抽出一顆球，抽中「不是藍球」的機率為多少？",
+          options: {
+            A: "5/12",
+            B: "7/12",
+            C: "1/3",
+            D: "1/4"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "抽中「不是藍球」的機率",
+            tag: "古典機率與反面算法",
+            trapAlert: "看清楚題目問「不是藍球」，千萬別衝動選成藍球機率 5/12！",
+            strategy: "步驟1：算總球數 = 3 + 4 + 5 = 12 顆！步驟2：不是藍球＝紅球＋白球 = 3 + 4 = 7 顆 ➔ 機率為 7/12，秒選 (B)！",
+            hint: "也可用反面算法：1 − (藍球機率 5/12) = 7/12。",
+            explanation: "總球數 12 顆，非藍球共 3 + 4 = 7 顆，故機率為 7/12，選 (B)。"
+          }]
+        },
+
+        // --- 113 年精選（數、代、幾、統） ---
+        {
+          id: "MTH113_N01", year: 113, number: 8, subject: "數與量", difficulty: "A",
+          stem: "有一等差數列的首項 a₁ = 5，公差 d = 3。請問此等差數列的第 20 項 a₂₀ 是多少？",
+          options: {
+            A: "60",
+            B: "62",
+            C: "65",
+            D: "68"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "等差數列……a₁ = 5，公差 d = 3……第 20 項",
+            tag: "等差數列第 n 項公式",
+            trapAlert: "公式是 aₙ = a₁ + (n − 1)d，千萬別乘錯成 20 × 3！是 (20 − 1) = 19 個公差！",
+            strategy: "步驟1：寫公式 a₂₀ = a₁ + (20 − 1) × d！步驟2：代入數字 5 + 19 × 3 = 5 + 57 = 62，避開 65 陷阱選 (B)！",
+            hint: "從第 1 項走到第 20 項，中間只跨了 19 個間隔（公差）。",
+            explanation: "a₂₀ = 5 + (20 − 1) × 3 = 5 + 57 = 62，故選 (B)。"
+          }]
+        },
+        {
+          id: "MTH113_A01", year: 113, number: 16, subject: "代數函數", difficulty: "A+",
+          stem: "解一元二次方程式 x² − 5x − 14 = 0，請問其兩根為何？",
+          options: {
+            A: "x = 7 或 x = −2",
+            B: "x = −7 或 x = 2",
+            C: "x = 7 或 x = 2",
+            D: "x = −7 或 x = −2"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "x² − 5x − 14 = 0",
+            tag: "十字交乘法解一元二次方程式",
+            trapAlert: "十字交乘分解出 (x − 7)(x + 2) = 0 後，最後求根記得要「變號」！",
+            strategy: "步驟1：找兩數相乘 = −14、相加 = −5 ➔ 就是 −7 和 +2！步驟2：分解成 (x − 7)(x + 2) = 0 ➔ 令各自等於 0 得 x = 7 或 −2，秒選 (A)！",
+            hint: "把答案代回原式驗算：7² − 5(7) − 14 = 49 − 35 − 14 = 0（正確！）。",
+            explanation: "原式分解為 (x − 7)(x + 2) = 0，故兩根為 x = 7 或 x = −2，選 (A)。"
+          }]
+        },
+        {
+          id: "MTH113_G01", year: 113, number: 23, subject: "幾何", difficulty: "A+",
+          stem: "如圓 O 中，A、B、C 三點皆在圓周上。若圓心角 ∠AOB = 110°，且 C 點位於優弧 AB 上，請問圓周角 ∠ACB 的度數為多少？",
+          options: {
+            A: "55°",
+            B: "70°",
+            C: "110°",
+            D: "220°"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "圓心角 ∠AOB = 110°……圓周角 ∠ACB",
+            tag: "圓周角 ＝ 同弧圓心角的一半",
+            trapAlert: "口訣秒殺：「圓心角＝所對弧度；圓周角＝所對弧度的一半」！",
+            strategy: "步驟1：圓心角 ∠AOB = 110° ➔ 所對劣弧 AB = 110°！步驟2：圓周角 ∠ACB 對到同一段劣弧 AB ➔ 度數為一半 110° ÷ 2 = 55°，1 秒選出 (A)！",
+            hint: "特別記住：半圓（180°）所對的圓周角必為 90°（直角）！",
+            explanation: "同弧所對之圓周角為圓心角的一半，故 ∠ACB = 110° ÷ 2 = 55°，選 (A)。"
+          }]
+        },
+        {
+          id: "MTH113_S01", year: 113, number: 10, subject: "統計機率", difficulty: "A",
+          stem: "某班國文段考成績的盒狀圖顯示：最小值 45 分、第 1 四分位數 Q₁ = 68 分、中位數 Q₂ = 76 分、第 3 四分位數 Q₃ = 88 分、最大值 98 分。請問此班成績的「四分位距（IQR）」為多少分？",
+          options: {
+            A: "20 分",
+            B: "23 分",
+            C: "53 分",
+            D: "76 分"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "Q₁ = 68 分……Q₃ = 88 分……四分位距",
+            tag: "盒狀圖（四分位距 IQR = Q₃ − Q₁）",
+            trapAlert: "別把「全距（最大 − 最小 = 53）」跟「四分位距（Q₃ − Q₁ = 20）」搞混！",
+            strategy: "步驟1：四分位距 IQR 就是盒狀圖中間「盒子的長度」＝ Q₃ − Q₁！步驟2：88 − 68 = 20 分，1 秒拿分選 (A)！",
+            hint: "盒狀圖五數：最小、Q₁(25%)、Q₂(50%)、Q₃(75%)、最大；盒子中間包含全體中間 50% 的資料。",
+            explanation: "四分位距 IQR = Q₃ − Q₁ = 88 − 68 = 20 分，故選 (A)。"
+          }]
+        },
+
+        // --- 112 年精選（數、代、幾、統） ---
+        {
+          id: "MTH112_N01", year: 112, number: 6, subject: "數與量", difficulty: "基礎",
+          stem: "已知甲數 = 2³ × 3² × 5，乙數 = 2² × 3³ × 7。請問甲、乙兩數的「最大公因數」為下列何者？",
+          options: {
+            A: "2² × 3²",
+            B: "2³ × 3³ × 5 × 7",
+            C: "2² × 3² × 5 × 7",
+            D: "2³ × 3³"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "甲數 = 2³ × 3² × 5，乙數 = 2² × 3³ × 7……最大公因數",
+            tag: "標準分解式求公因數／公倍數",
+            trapAlert: "口訣秒殺：「最大公因數＝共同質因數，取『小』次方」；「最小公倍數＝全部質因數，取『大』次方」！",
+            strategy: "步驟1：找甲、乙「共同都有」的質因數 ➔ 只有 2 和 3（5 跟 7 刪掉）！步驟2：取比較小的次方 ➔ 2² × 3²，秒選 (A)！",
+            hint: "口訣反著記超好記：公因數反而取「小」次方，公倍數反而取「大」次方！",
+            explanation: "共同質因數為 2 與 3，取較小次方得最大公因數為 2² × 3²，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH112_A01", year: 112, number: 13, subject: "代數函數", difficulty: "A",
+          stem: "解一元一次不等式 −3x + 5 ≤ 17，請問 x 的解範圍為下列何者？",
+          options: {
+            A: "x ≥ −4",
+            B: "x ≤ −4",
+            C: "x ≥ 4",
+            D: "x ≤ 4"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "−3x + 5 ≤ 17",
+            tag: "一元一次不等式（同除負數要變號！）",
+            trapAlert: "全學測最常粗心扣分點：不等式兩邊同乘或同除以「負數」時，大於小於開口一定要轉向！",
+            strategy: "步驟1：移項得 −3x ≤ 17 − 5 ➔ −3x ≤ 12！步驟2：兩邊同除以「−3」（負數！開口立刻反轉！）➔ x ≥ −4，避開 (B) 陷阱選 (A)！",
+            hint: "代一個數字驗算最保險：把 x = 0 代回原式 −3(0)+5 = 5 ≤ 17 成立，所以 0 必須在範圍內（x ≥ −4）！",
+            explanation: "−3x ≤ 12，兩邊同除 −3 不等號轉向得 x ≥ −4，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH112_G01", year: 112, number: 19, subject: "幾何", difficulty: "A+",
+          stem: "已知兩條直線 L₁ ∥ L₂，被一條截線 L 所截。若其中一組「同側內角」分別為 (2x + 10)° 與 (3x − 30)°，請問 x 的值為多少？",
+          options: {
+            A: "36",
+            B: "40",
+            C: "44",
+            D: "50"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "L₁ ∥ L₂……同側內角",
+            tag: "平行線截角性質",
+            trapAlert: "口訣：「同位角相等、內錯角相等、同側內角『互補（相加 180°）』」！別誤寫成相等！",
+            strategy: "步驟1：看到「同側內角」立刻列式相加等於 180°：(2x + 10) + (3x − 30) = 180！步驟2：化簡 5x − 20 = 180 ➔ 5x = 200 ➔ x = 40，秒選 (B)！",
+            hint: "同側內角看起來一鈍一銳，兩角相加剛好 180°。",
+            explanation: "兩平行線之同側內角互補：(2x + 10) + (3x − 30) = 180，得 5x = 200，x = 40，選 (B)。"
+          }]
+        },
+        {
+          id: "MTH112_S01", year: 112, number: 11, subject: "統計機率", difficulty: "A",
+          stem: "同時投擲兩枚公正的六面骰子（點數 1 到 6），請問兩枚骰子點數和「剛好等於 7」的機率為多少？",
+          options: {
+            A: "1/6",
+            B: "1/9",
+            C: "1/12",
+            D: "7/36"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "同時投擲兩枚公正的六面骰子……點數和剛好等於 7",
+            tag: "兩顆骰子機率（總樣本數 36）",
+            trapAlert: "兩顆骰子總共有 6 × 6 = 36 種等機率結果，(1,6) 跟 (6,1) 要分開算成兩種！",
+            strategy: "步驟1：列出和為 7 的所有組合：(1,6)、(2,5)、(3,4)、(4,3)、(5,2)、(6,1)，剛好 6 種！步驟2：機率 = 6 / 36 = 1/6，秒選 (A)！",
+            hint: "兩顆骰子點數和中，7 是出現次數最多（6 次）的數字！",
+            explanation: "總共有 6 × 6 = 36 種可能，和為 7 有 6 種，故機率 = 6/36 = 1/6，選 (A)。"
+          }]
+        },
+
+        // --- 111 年精選（數、代、幾、統） ---
+        {
+          id: "MTH111_N01", year: 111, number: 4, subject: "數與量", difficulty: "基礎",
+          stem: "計算 (−3)² − |−7| + 2 × (−4) 的值為何？",
+          options: {
+            A: "−6",
+            B: "−24",
+            C: "8",
+            D: "10"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "(−3)² − |−7| + 2 × (−4)",
+            tag: "整數四則運算與乘方正負",
+            trapAlert: "區分清楚：(−3)² = +9（有括號變正）；−3² = −9（沒括號還是負）！",
+            strategy: "步驟1：先算乘方與絕對值：(−3)² = 9，|−7| = 7！步驟2：先乘除後加減：9 − 7 + (−8) = 2 − 8 = −6，穩拿基本分選 (A)！",
+            hint: "絕對值出來的數字永遠 ≥ 0，所以 |−7| = 7，前面有減號變成 −7。",
+            explanation: "原式 = 9 − 7 + (−8) = −6，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH111_A01", year: 111, number: 17, subject: "代數函數", difficulty: "A",
+          stem: "已知二元一次聯立方程式：x + y = 10，2x − y = 8。請問 x × y 的值為多少？",
+          options: {
+            A: "16",
+            B: "21",
+            C: "24",
+            D: "25"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "x + y = 10，2x − y = 8",
+            tag: "加減消去法解聯立方程式",
+            trapAlert: "算出 x = 6、y = 4 後，看清楚題目問的是「x × y」，不是只問 x！",
+            strategy: "步驟1：看到 +y 和 −y，直接兩式相加消掉 y ➔ 3x = 18 ➔ x = 6！步驟2：代回第一式得 y = 4 ➔ x × y = 6 × 4 = 24，秒選 (C)！",
+            hint: "兩式相加：(x + 2x) + (y − y) = 10 + 8 ➔ 3x = 18。",
+            explanation: "兩式相加得 3x = 18，x = 6；代入得 y = 4，故 x × y = 24，選 (C)。"
+          }]
+        },
+        {
+          id: "MTH111_G01", year: 111, number: 24, subject: "幾何", difficulty: "15級分 魔王",
+          stem: "在 △ABC 中，G 為重心，已知三條中線之一的 AD 長度為 12 公分。請問頂點 A 到重心 G 的距離 AG 為多少公分？",
+          options: {
+            A: "4 公分",
+            B: "6 公分",
+            C: "8 公分",
+            D: "9 公分"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "G 為重心……中線 AD = 12……求 AG",
+            tag: "三角形重心性質（頂點到重心 2 : 1）",
+            trapAlert: "黃金口訣：「重心分中線為 2 : 1（長的那段靠頂點、短的那段靠底邊）」！",
+            strategy: "步驟1：把中線 AD = 12 分成 2 + 1 = 3 等分，每份 = 4 公分！步驟2：AG 靠近頂點占 2 份 ➔ 4 × 2 = 8 公分，秒選 (C)！",
+            hint: "順便複習三心口訣：外心（到三頂點等距）、內心（到三邊等距）、重心（中線 2:1、面積六等分）。",
+            explanation: "重心將中線分成 AG : GD = 2 : 1，故 AG = 12 × (2/3) = 8 公分，選 (C)。"
+          }]
+        },
+        {
+          id: "MTH111_S01", year: 111, number: 9, subject: "統計機率", difficulty: "基礎",
+          stem: "某超商連續 7 天的霜淇淋每日銷售支數分別為：18、25、20、25、30、15、25。請問這組資料的「眾數」與「全距」分別為多少？",
+          options: {
+            A: "眾數 25、全距 15",
+            B: "眾數 20、全距 15",
+            C: "眾數 25、全距 30",
+            D: "眾數 30、全距 10"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "眾數……全距",
+            tag: "統計量（眾數＋全距）",
+            trapAlert: "全距是「最大值 − 最小值」，不是直接寫最大值 30！",
+            strategy: "步驟1：找出現最多次的數字（眾數）➔ 25 出現 3 次！步驟2：找最大 30、最小 15 ➔ 全距 = 30 − 15 = 15，輕鬆秒選 (A)！",
+            hint: "眾數＝最熱門的數；全距＝最大減最小。",
+            explanation: "25 出現 3 次為眾數；最大值 30 減最小值 15 得全距 15，故選 (A)。"
+          }]
+        },
+
+        // --- 110 年精選（數、代、幾、統） ---
+        {
+          id: "MTH110_N01", year: 110, number: 7, subject: "數與量", difficulty: "A",
+          stem: "已知某等比數列的首項為 3，公比為 −2。請問此等比數列的第 4 項是多少？",
+          options: {
+            A: "−24",
+            B: "24",
+            C: "−48",
+            D: "48"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "等比數列……首項 3，公比 −2……第 4 項",
+            tag: "等比數列第 n 項（負公比正負交替）",
+            trapAlert: "公比是負數時，項數正負會「一正一負」交替，千萬別算錯正負號！",
+            strategy: "步驟1：直接乘三次最穩最快：a₁ = 3 ➔ a₂ = −6 ➔ a₃ = 12 ➔ a₄ = −24！步驟2：套公式驗算 3 × (−2)³ = 3 × (−8) = −24，穩選 (A)！",
+            hint: "等比數列第 n 項公式：aₙ = a₁ × rⁿ⁻¹。",
+            explanation: "a₄ = 3 × (−2)⁴⁻¹ = 3 × (−8) = −24，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH110_A01", year: 110, number: 14, subject: "代數函數", difficulty: "A+",
+          stem: "已知 y 與 x 成反比，且當 x = 4 時，y = 9。請問當 x = 6 時，y 的值為多少？",
+          options: {
+            A: "6",
+            B: "13.5",
+            C: "11",
+            D: "3"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "y 與 x 成反比",
+            tag: "正比 (y=kx) vs. 反比 (xy=k)",
+            trapAlert: "口訣秒殺：「正比相除是定值，反比相乘是定值（x × y = k）」！",
+            strategy: "步驟1：看到「反比」立刻列式 x × y = 定值！步驟2：4 × 9 = 36 ➔ 6 × y = 36 ➔ y = 6，3 秒選出 (A)！",
+            hint: "若題目改成「正比」，則是 y/x = k（x 變大 y 跟著按比例變大）。",
+            explanation: "成反比表示 xy = k；k = 4 × 9 = 36，故當 x = 6 時，y = 36 ÷ 6 = 6，選 (A)。"
+          }]
+        },
+        {
+          id: "MTH110_G01", year: 110, number: 20, subject: "幾何", difficulty: "A",
+          stem: "一個正六邊形的每一個「內角」與每一個「外角」度數分別是多少？",
+          options: {
+            A: "內角 120°、外角 60°",
+            B: "內角 108°、外角 72°",
+            C: "內角 135°、外角 45°",
+            D: "內角 60°、外角 120°"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "正六邊形……內角……外角",
+            tag: "正多邊形外角和必為 360°",
+            trapAlert: "先算外角超級快！任何凸多邊形的外角和永遠是 360°！",
+            strategy: "步驟1：正六邊形每個外角 = 360° ÷ 6 = 60°！步驟2：內角＋外角 = 180° ➔ 內角 = 180° − 60° = 120°，秒選 (A)！",
+            hint: "正五邊形內角 108°、正六邊形 120°、正八邊形 135°，這三個超常考！",
+            explanation: "正六邊形一外角 = 360° ÷ 6 = 60°，一內角 = 180° − 60° = 120°，故選 (A)。"
+          }]
+        },
+        {
+          id: "MTH110_S01", year: 110, number: 12, subject: "統計機率", difficulty: "A+",
+          stem: "一組 5 個正整數資料的算術平均數是 12，若再加入第 6 個數字 18，請問這 6 個數字新的算術平均數是多少？",
+          options: {
+            A: "13",
+            B: "14",
+            C: "15",
+            D: "16"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "5 個正整數平均數是 12……加入第 6 個數字 18",
+            tag: "算術平均數（先還原總和！）",
+            trapAlert: "千萬不要直接拿 (12 + 18) ÷ 2 = 15！因為 12 代表 5 個數字，權重不同！",
+            strategy: "步驟1：先還原原本 5 數總和 = 12 × 5 = 60！步驟2：加上新數字 18 得新總和 = 78 ➔ 新平均 = 78 ÷ 6 = 13，避開 (C) 陷阱選 (A)！",
+            hint: "口訣：看到平均數變動題，第一步永遠是「平均 × 個數 ＝ 還原總和」！",
+            explanation: "原總和 = 5 × 12 = 60，加入 18 後新總和 = 78，除以 6 得新平均 13，故選 (A)。"
+          }]
+        }
+      ],
+
+      // 40 組 110–115 學測數學必背公式與觀念庫（每頁 10 組，共 4 頁）
+      vocabulary: {
+        // 第 1 頁：數與量核心公式 (10組)
+        "科學記號": { term: "科學記號", subject: "數與量", formula: "a × 10ⁿ（其中 1 ≤ a < 10，n 為整數）", zh: "用來簡潔表示極大或極小數字的標準寫法", note: "小數點後第 k 位出現首個非零數字，指數就是 −k！" },
+        "指數律": { term: "指數律", subject: "數與量", formula: "aᵐ × aⁿ = aᵐ⁺ⁿ ｜ (aᵐ)ⁿ = aᵐⁿ ｜ a⁰ = 1 (a≠0)", zh: "同底數相乘指數相加、相除指數相減；負指數代表倒數（a⁻ⁿ = 1/aⁿ）", note: "切記：(−3)² = 9，但 −3² = −9，括號位置決定正負！" },
+        "最大公因數": { term: "最大公因數與最小公倍數", subject: "數與量", formula: "公因數：共同質因數取小次方 ｜ 公倍數：全部質因數取大次方", zh: "利用標準分解式快速求出兩數的最大公因數 (a, b) 與最小公倍數 [a, b]", note: "進階神公式：兩正整數乘積 a × b = (a, b) × [a, b]！" },
+        "根式化簡": { term: "最簡根式與有理化", subject: "數與量", formula: "√(a²b) = a√b ｜ 1/√a = √a / a", zh: "根號內不含平方因數與分母，加減時只能合併同類方根", note: "必背近似值：√2 ≈ 1.414、√3 ≈ 1.732、√5 ≈ 2.236！" },
+        "等差數列": { term: "等差數列", subject: "數與量", formula: "第 n 項：aₙ = a₁ + (n − 1)d ｜ 等差中項：b = (a + c) / 2", zh: "相鄰兩項之差為固定常數（公差 d）的數列", note: "從第 m 項到第 n 項差了 (n − m) 個公差：aₙ = aₘ + (n − m)d！" },
+        "等差級數": { term: "等差級數和", subject: "數與量", formula: "Sₙ = n(a₁ + aₙ) / 2 = n[2a₁ + (n − 1)d] / 2", zh: "等差數列前 n 項的總和（就像梯形面積：上底加下底乘高除二）", note: "當項數 n 為奇數時，總和 ＝ 中間項 × 項數，超快！" },
+        "等比數列": { term: "等比數列", subject: "數與量", formula: "第 n 項：aₙ = a₁ × rⁿ⁻¹ ｜ 等比中項：b² = ac (b = ±√ac)", zh: "相鄰兩項之比為固定常數（公比 r）的數列", note: "等比中項有正負兩個解（±），考題若沒說全為正數要小心！" },
+        "絕對值": { term: "絕對值", subject: "數與量", formula: "|a| ≥ 0 ｜ |a − b| = 數線上 a 與 b 兩點距離", zh: "數線上某數到原點的距離，結果必為非負數", note: "若 |x − 3| + |y + 2| = 0，則必同時 x = 3 且 y = −2！" },
+        "正比與反比": { term: "正比與反比", subject: "數與量", formula: "正比：y = kx (y/x = k) ｜ 反比：xy = k (k ≠ 0)", zh: "正比圖形為過原點的直線；反比兩變數乘積固定為定值", note: "小心陷阱：y = 2x + 3 因為有常數 +3，所以 y 與 x「不成正比」！" },
+        "連比": { term: "比例式與連比", subject: "數與量", formula: "a : b = c : d ➔ ad = bc（內項積＝外項積）", zh: "將兩組比透過共同項的最小公倍數合併為 a : b : c", note: "若 a : b : c = 2 : 3 : 5，可直接設 a = 2r, b = 3r, c = 5r 代入解題！" },
+
+        // 第 2 頁：代數與函數核心公式 (10組)
+        "乘法公式": { term: "三大乘法公式", subject: "代數函數", formula: "(a±b)² = a² ± 2ab + b² ｜ a² − b² = (a+b)(a−b)", zh: "快速展開與因式分解的核心工具，學測速算題必備", note: "千萬別寫錯：(a + b)² 不等於 a² + b²，一定要記得中間的 +2ab！" },
+        "因式分解": { term: "因式分解（十字交乘）", subject: "代數函數", formula: "x² + (p+q)x + pq = (x + p)(x + q)", zh: "將多項式寫成幾個因式相乘的形式，常用提公因式、乘法公式與十字交乘", note: "解一元二次方程式時，務必先移項讓右邊等於 0 再分解！" },
+        "一元二次方程式公式解": { term: "公式解與判別式", subject: "代數函數", formula: "x = (−b ± √(b²−4ac)) / 2a ｜ 判別式 D = b² − 4ac", zh: "無法十字交乘時的萬能解法；D > 0 兩相異實根、D = 0 重根、D < 0 無實數解", note: "看到「重根（完全平方式）」立刻聯想判別式 b² − 4ac = 0！" },
+        "一元一次不等式": { term: "一元一次不等式", subject: "代數函數", formula: "若 a > b 且 c < 0 ➔ ac < bc（同乘除負數要變號！）", zh: "表示未知數大小範圍的式子，解可在數線上以實心/空心點表示", note: "「至少」用 ≥、「至多/不超過」用 ≤、「超過」用 >、「未滿」用 <！" },
+        "直線方程式": { term: "坐標平面直線方程式", subject: "代數函數", formula: "y = ax + b（與 y 軸交點 (0, b)，水平線 y = k，鉛直線 x = h）", zh: "二元一次方程式在坐標平面上的圖形為一條直線", note: "常數函數 y = k 是水平線；注意鉛直線 x = h「不是」x 的函數！" },
+        "線型函數": { term: "線型函數", subject: "代數函數", formula: "f(x) = ax + b（a ≠ 0 為一次函數；a = 0 為常數函數）", zh: "每一個 x 值恰好對應到唯一一個 y 值的對應關係", note: "若直線過兩點，直接把兩點坐標代入 y = ax + b 解聯立即可！" },
+        "二次函數頂點式": { term: "二次函數頂點式", subject: "代數函數", formula: "y = a(x − h)² + k ➔ 頂點 (h, k)，對稱軸 x = h", zh: "圖形為拋物線；a > 0 開口向上有最小值 k；a < 0 開口向下有最大值 k", note: "|a| 越大開口越小（越窄）；平移圖形「左加右減、上加下減」！" },
+        "二次函數配方法": { term: "配方法求頂點與極值", subject: "代數函數", formula: "x² + bx + (b/2)² = (x + b/2)²", zh: "將一般式 y = ax² + bx + c 配方成頂點式以求最大值或最小值", note: "當 a ≠ 1 時，記得先把前兩項提出 a，括號內配完方要乘回 a 再扣除！" },
+        "兩點距離與中點": { term: "坐標距離與中點公式", subject: "代數函數", formula: "距離 = √[(x₁−x₂)² + (y₁−y₂)²] ｜ 中點 = ((x₁+x₂)/2, (y₁+y₂)/2)", zh: "在坐標平面上利用畢氏定理求兩點距離，兩坐標相加除二求中點", note: "中點公式常用於求線段垂直平分線通過的點或平行四邊形第四頂點！" },
+        "一元一次方程式應用": { term: "應用題列式技巧", subject: "代數函數", formula: "售價 = 定價 × 折扣 ｜ 速率 = 距離 ÷ 時間 ｜ 濃度 = 溶質 ÷ 溶液", zh: "將文字條件轉換為數學等式，特別注意單位統一與未知數設定", note: "買 x 送 y（如買三送一）相當於付 3 份錢拿 4 份 ➔ 相當於打 75 折！" },
+
+        // 第 3 頁：平面與立體幾何核心公式 (10組)
+        "畢氏定理": { term: "畢氏定理（商高定理）", subject: "幾何", formula: "a² + b² = c²（兩股平方和 ＝ 斜邊平方）｜ 斜邊高 h = ab / c", zh: "直角三角形三邊長關係，學測必背直角組：3-4-5、5-12-13、7-24-25、8-15-17", note: "特角直角三角形必背：30-60-90 邊比 1:√3:2；45-45-90 邊比 1:1:√2！" },
+        "平行線截角": { term: "平行線截角性質", subject: "幾何", formula: "同位角相等 ｜ 內錯角相等 ｜ 同側內角互補 (180°)", zh: "兩平行線被一直線所截時形成的角度關係，常搭配輔助平行線解鋸齒角", note: "遇到閃電形/鋸齒形折線，立刻在每個轉折點畫「平行輔助線」就秒解！" },
+        "多邊形內外角": { term: "多邊形內角和與外角和", subject: "幾何", formula: "n 邊形內角和 = (n − 2) × 180° ｜ 外角和永遠 = 360°", zh: "正多邊形求一內角最快方法：先算一外角 360°÷n，再用 180° 減之", note: "外角定理超好用：三角形的「任一外角 ＝ 兩內對角之和」！" },
+        "三角形全等": { term: "三角形五大全等性質", subject: "幾何", formula: "SSS、SAS、ASA、AAS、RHS（直角三角形專用）", zh: "兩個三角形形狀大小完全相同，對應邊與對應角皆相等", note: "超級陷阱：AAA（只能證相似）與 SSA（不一定全等）都不能證全等！" },
+        "相似三角形": { term: "相似三角形性質", subject: "幾何", formula: "AA、SAS、SSS 相似 ｜ 對應邊成比例 ｜ 面積比 ＝ 邊長平方比", zh: "形狀相同、比例縮放的三角形；平行截線常形成 A 字型或 X(沙漏)型相似", note: "A 字型求平行底邊一定要用「小邊比全邊」，面積比別忘記平方！" },
+        "圓周角與圓心角": { term: "圓心角、圓周角與弦切角", subject: "幾何", formula: "圓心角 = 所對弧度 ｜ 圓周角 = ½ 所對弧度 ｜ 半圓圓周角 = 90°", zh: "圓中各類角度與所夾弧度的換算關係", note: "圓內接四邊形「對角互補（相加 180°）」；切線垂直過切點的半徑！" },
+        "圓切線長性質": { term: "圓外一點切線長相等", subject: "幾何", formula: "PA = PB（圓外一點到圓的兩條切線段等長）｜ 圓外切四邊形對邊和相等", zh: "由圓外一點向圓作兩切線，切線段等長且 OP 平分夾角", note: "結合畢氏定理：OP² = r² + PA²，是學測幾何計算常客！" },
+        "三角形外心": { term: "三角形外心（O）", subject: "幾何", formula: "三邊「中垂線」交點 ➔ 到三頂點等距 (OA = OB = OC = 外接圓半徑)", zh: "銳角三角形外心在內部、直角在「斜邊中點」、鈍角在外部", note: "直角三角形斜邊中點到三頂點等距 ＝ 斜邊的一半，超級愛考！" },
+        "三角形內心": { term: "三角形內心（I）", subject: "幾何", formula: "三內角「角平分線」交點 ➔ 到三邊等距 (內切圓半徑 r) ｜ 面積 = ½ × 周長 × r", zh: "內心永遠在三角形內部，且 ∠BIC = 90° + ½∠A", note: "直角三角形內切圓半徑神公式：r = (兩股和 − 斜邊) ÷ 2！" },
+        "三角形重心": { term: "三角形重心（G）", subject: "幾何", formula: "三「中線」交點 ➔ 頂點到重心 : 重心到底邊 = 2 : 1 ｜ 三中線把面積六等分", zh: "三角形的物理平衡中心，永遠位於三角形內部", note: "GA : GD = 2 : 1，且 △GAB = △GBC = △GCA = ⅓ △ABC！" },
+
+        // 第 4 頁：幾何延伸與統計機率核心公式 (10組)
+        "平行四邊形": { term: "特殊四邊形對角線性質", subject: "幾何", formula: "平行四邊形(互相平分) ｜ 矩形(等長平分) ｜ 菱形(垂直平分，面積 = ½ d₁d₂)", zh: "依對角線是否「平分、等長、垂直」快速區分矩形、菱形與正方形", note: "任何對角線互相垂直的四邊形（菱形、箏形、正方形），面積皆為對角線乘積 ÷ 2！" },
+        "梯形中線": { term: "梯形中線性質", subject: "幾何", formula: "梯形兩腰中點連線（中線）= (上底 + 下底) ÷ 2 ｜ 梯形面積 = 中線 × 高", zh: "連接梯形兩腰中點的線段平行上下底，且長度為兩底平均", note: "三角形兩邊中點連線也是特例：平行底邊且等於底邊的一半！" },
+        "柱體與錐體": { term: "立體圖形體積與表面積", subject: "幾何", formula: "柱體體積 = 底面積 × 高 ｜ 圓錐側展開圖為扇形（弧長 = 底圓周長 2πr）", zh: "計算角柱、圓柱的表面積與體積，以及圓錐展開後的扇形半徑與圓心角", note: "圓錐側面扇形圓心角公式：θ = 360° × (底半徑 r ÷ 側面母線長 R)！" },
+        "扇形面積與弧長": { term: "扇形弧長與面積", subject: "幾何", formula: "弧長 = 2πr × (θ/360) ｜ 面積 = πr² × (θ/360) = ½ × 弧長 × r", zh: "將完整圓周長與圓面積乘以圓心角所占比例（θ/360）", note: "周長題小心陷阱：扇形「周長」＝ 弧長 ＋ 兩條半徑 (2r)，別忘記加 2r！" },
+        "算術平均數": { term: "算術平均數", subject: "統計機率", formula: "平均數 = 資料總和 ÷ 總個數", zh: "代表整體資料的集中趨勢，但容易受到極端值（超大或超小數字）影響", note: "遇到人數合併或加分題，第一步永遠先算「總和 ＝ 平均 × 人數」！" },
+        "中位數": { term: "中位數（Q₂）", subject: "統計機率", formula: "由小到大排列：奇數個取正中間；偶數個取中間兩數平均", zh: "將資料平分為前後各 50% 的數值，不易受極端值影響", note: "未排序的資料「一定要先由小到大排好」才能找中位數！" },
+        "眾數與全距": { term: "眾數與全距", subject: "統計機率", formula: "眾數 = 出現次數最多的值 ｜ 全距 = 最大值 − 最小值", zh: "眾數反映最常見數值（可能不只一個）；全距衡量資料總分散範圍", note: "若每個數字出現次數都一樣（各 1 次），則該組資料「沒有眾數」！" },
+        "盒狀圖": { term: "盒狀圖與四分位距 (IQR)", subject: "統計機率", formula: "五數：最小、Q₁(25%)、Q₂(50%)、Q₃(75%)、最大 ｜ IQR = Q₃ − Q₁", zh: "將資料四等分（每段各占 25% 人數），盒子寬度即中間 50% 資料的分散程度", note: "必考陷阱：盒狀圖「看不出」算術平均數，也看不出總人數，只看得出比例！" },
+        "古典機率": { term: "古典機率", subject: "統計機率", formula: "機率 P = (符合條件結果數) ÷ (所有等機率總結果數)，0 ≤ P ≤ 1", zh: "所有可能發生的結果機率均等時，事件發生的可能性大小", note: "「至少有一個」超好用反面算法：P(至少一個) = 1 − P(全部都沒有)！" },
+        "樹狀圖": { term: "樹狀圖與列表法", subject: "統計機率", formula: "兩步驟事件（擲兩骰、抽兩球）➔ 用 6×6 表格或樹狀圖不重不漏列出", zh: "有系統列舉多階段實驗所有等機率樣本空間的工具", note: "抽球題務必看清楚「取後放回（分母不變）」還是「取後不放回（分母減 1）」！" }
+      }
+    };
+
+    // =========================================================================
+    // 2. 6 篇 110–115 年數學非選與生活素養題組（每篇 3 題，含文字＋語音＋段落高亮）
+    // =========================================================================
+    const MATH_PASSAGES = [
+      {
+        id: "mth_set_115_discount",
+        year: "115年素養非選題組",
+        emoji: "🧋🏷️",
+        title: "手搖飲團購大對決：哪種折扣方案最省錢？（不等式＋代數）",
+        paragraphs: [
+          "園遊會結束後，小兔兔打算幫全班買每杯原價 50 元的珍珠奶茶。校門口兩家飲料店剛好推出不同優惠：『甲店』推出「全部八折，但需另加外送袋費 30 元」；『乙店』則是「滿 10 杯起，每杯直接現折 8 元（免袋費）」。",
+          "設小兔兔預計購買 x 杯珍珠奶茶（且 x ≥ 10）。我們可以分別列出兩家店的總花費：甲店總價為 50 × 0.8 × x + 30 = 40x + 30 元；乙店每杯 50 − 8 = 42 元，總價為 42x 元。",
+          "如果小兔兔希望「選擇甲店比乙店便宜（花費較少）」，只要列出不等式 40x + 30 < 42x 並解出 x 的範圍，就能精準找出最划算的團購門檻杯數！"
+        ],
+        questions: [
+          {
+            id: "MP115_1",
+            stem: "1. 【代數列式】如果全班剛好要買 12 杯珍珠奶茶，請問在甲店與乙店購買分別要花多少元？",
+            options: { A: "甲店 510 元、乙店 504 元（乙店較便宜）", B: "甲店 480 元、乙店 504 元（甲店較便宜）", C: "甲店 510 元、乙店 600 元", D: "兩家店剛好一樣 500 元" },
+            answer: "A",
+            clueParaIdx: 1,
+            tip: "【直接代入第 2 段算式！】把 x = 12 代入第 2 段：甲店 = 40×12 + 30 = 510 元；乙店 = 42×12 = 504 元！504 < 510，乙店比較便宜，秒選 (A)！",
+            explanation: "x = 12 時，甲店 40(12)+30 = 510 元，乙店 42(12) = 504 元，故乙店較便宜，選 (A)。"
+          },
+          {
+            id: "MP115_2",
+            stem: "2. 【非選核心】至少要買幾杯（正整數），選擇「甲店」才會真的比乙店便宜？",
+            options: { A: "14 杯", B: "15 杯", C: "16 杯", D: "20 杯" },
+            answer: "C",
+            clueParaIdx: 2,
+            tip: "【不等式嚴格大於陷阱！】解第 3 段不等式 40x + 30 < 42x ➔ 30 < 2x ➔ x > 15！注意 15 杯是「剛好平手（都是 630 元）」，要「更便宜」至少要 16 杯，秒選 (C)！",
+            explanation: "解 40x + 30 < 42x 得 x > 15，因杯數為整數且 15 杯平手，故至少買 16 杯甲店才更便宜，選 (C)。"
+          },
+          {
+            id: "MP115_3",
+            stem: "3. 【生活應用】若買剛好 15 杯，兩家店總花費各是多少？",
+            options: { A: "兩家都是 600 元", B: "兩家都是 630 元", C: "甲店 600 元、乙店 630 元", D: "甲店 630 元、乙店 660 元" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【驗算平手點！】把 x = 15 代入第 2 段：甲店 40×15 + 30 = 630 元；乙店 42×15 = 630 元！果然剛好平手，選 (B)！",
+            explanation: "x = 15 時，甲店與乙店皆為 630 元，為兩方案的平衡點，選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "mth_set_114_arch",
+        year: "114年素養非選題組",
+        emoji: "🌉📈",
+        title: "拋物線景觀拱橋：卡車能安全通過嗎？（二次函數）",
+        paragraphs: [
+          "公園河岸新建了一座拋物線造型的景觀拱橋。工程師將橋面地面設為 x 軸，拱橋最高點正下方的地面中心設為原點 O(0, 0)。測量得知拱橋最高點在正中央 (0, 8) 處（高 8 公尺），且橋墩跨距左右各 4 公尺，即落於 (−4, 0) 與 (4, 0)。",
+          "因為拋物線頂點位於 (0, 8)，我們可以將拱橋的二次函數設為 y = a(x − 0)² + 8 = ax² + 8。接著將右邊橋墩 (4, 0) 代入，得 0 = 16a + 8，解出開口係數 a = −½，因此拱橋完整方程式為 y = −½x² + 8。",
+          "現在有一輛寬度為 4 公尺的貨車打算沿著橋的正中央單向駛過拱橋。貨車行駛在正中央時，車身左右兩側剛好位於 x = −2 與 x = 2 的位置，只要算出 x = 2 時的拱橋高度 y，就能判斷貨車最高可以載多高才不會撞到橋頂！"
+        ],
+        questions: [
+          {
+            id: "MP114_1",
+            stem: "1. 【二次函數】根據第 1、2 段，這座拱橋拋物線的方程式為何？",
+            options: { A: "y = −½x² + 8", B: "y = ½x² + 8", C: "y = −2x² + 8", D: "y = −½(x − 4)² + 8" },
+            answer: "A",
+            clueParaIdx: 1,
+            tip: "【頂點與開口快速檢查！】最高點在 (0, 8) 且開口向下 ➔ 方程式必為 y = ax² + 8（a < 0），第 2 段已解出 a = −½，秒選 (A)！",
+            explanation: "頂點 (0, 8) 代入 (4, 0) 得 16a + 8 = 0，a = −½，故方程式為 y = −½x² + 8，選 (A)。"
+          },
+          {
+            id: "MP114_2",
+            stem: "2. 【非選核心】這輛寬 4 公尺的貨車走正中央時，車頂兩側對應 x = ±2 處，拱橋離地高度為幾公尺？",
+            options: { A: "4 公尺", B: "5 公尺", C: "6 公尺", D: "7 公尺" },
+            answer: "C",
+            clueParaIdx: 2,
+            tip: "【代入速算技巧！】把第 3 段的 x = 2 代回 y = −½x² + 8：y = −½ × (2²) + 8 = −2 + 8 = 6 公尺！千萬別把寬度 4 直接代成 x = 4 喔！秒選 (C)！",
+            explanation: "貨車寬 4 公尺走正中央，兩側在 x = ±2，代入得 y = −½(4) + 8 = 6 公尺，故選 (C)。"
+          },
+          {
+            id: "MP114_3",
+            stem: "3. 【安全判斷】若貨車車身高度為 5.5 公尺，且安全規範要求車頂離拱橋至少留 0.3 公尺空隙，這輛貨車能安全通過嗎？",
+            options: { A: "可以安全通過（空隙 0.5 公尺 ≥ 0.3 公尺）", B: "無法通過，會直接撞到橋頂", C: "無法通過，空隙只有 0.1 公尺", D: "條件不足無法判斷" },
+            answer: "A",
+            clueParaIdx: 2,
+            tip: "【高度比較技巧！】剛剛算出拱橋在車身兩側高 6 公尺，扣掉車高 5.5 公尺 ➔ 還有 0.5 公尺空隙（大於規範 0.3 公尺），完全可以安全通過！選 (A)！",
+            explanation: "6 − 5.5 = 0.5 公尺 ≥ 0.3 公尺，符合安全規範，可安全通過，選 (A)。"
+          }
+        ]
+      },
+      {
+        id: "mth_set_113_tree",
+        year: "113年素養非選題組",
+        emoji: "🌲📐",
+        title: "不爬樹也能測樹高！陽光影子與相似三角形（幾何）",
+        paragraphs: [
+          "童軍課上，老師要大家在不爬樹的前提下，測量操場旁一棵大榕樹的高度。小兔兔靈機一動，趁著下午陽光斜射時，在平地上垂直立起一根長 1.5 公尺的木棍，測得木棍在地上的影子長為 2 公尺。",
+          "在同一時刻，陽光可視為平行光線，因此「木棍與它的影子」和「大榕樹與它的影子」會構成兩個「AA 相似」的直角三角形（太陽仰角相同，且皆與地面垂直 90°）。",
+          "小兔兔立刻去量同一時刻大榕樹在平地上的影子長度，量得樹影總長為 12 公尺。利用相似三角形對應邊成比例的性質，就能輕鬆解出大榕樹的實際高度！"
+        ],
+        questions: [
+          {
+            id: "MP113_1",
+            stem: "1. 【幾何性質】為什麼同一時刻木棍與大榕樹各自的「高度與影子」會構成相似直角三角形？",
+            options: { A: "因為皆垂直地面 (90°) 且陽光入射角相同，滿足 AA 相似", B: "因為木棍跟大榕樹一樣高，滿足 SSS 全等", C: "因為影子永遠比物體長兩倍", D: "因為地面是圓弧形的" },
+            answer: "A",
+            clueParaIdx: 1,
+            tip: "【第 2 段直接定位！】兩個直角三角形只要「再多一組銳角相等（平行陽光仰角相同）」，就立刻滿足「AA 相似」，秒選 (A)！",
+            explanation: "第二段指出兩三角形皆有 90° 直角且陽光平行使仰角相等，滿足 AA 相似性質，故選 (A)。"
+          },
+          {
+            id: "MP113_2",
+            stem: "2. 【比例計算】根據第 1、3 段數據，這棵大榕樹的實際高度為多少公尺？",
+            options: { A: "6 公尺", B: "9 公尺", C: "12 公尺", D: "16 公尺" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【倍數法秒算技巧！】看影長變化：木棍影長 2 公尺 ➔ 樹影長 12 公尺，剛好放大了 6 倍！所以樹高也直接放大 6 倍：1.5 × 6 = 9 公尺，秒選 (B)！",
+            explanation: "由 1.5 : 2 = 樹高 : 12，得樹高 = 1.5 × 6 = 9 公尺，故選 (B)。"
+          },
+          {
+            id: "MP113_3",
+            stem: "3. 【進階延伸】若太陽繼續西沉，1 小時後這根 1.5 公尺木棍的影子拉長到 3 公尺，則此時這棵 9 公尺大榕樹的影子會變成幾公尺？",
+            options: { A: "12 公尺", B: "15 公尺", C: "18 公尺", D: "24 公尺" },
+            answer: "C",
+            clueParaIdx: 0,
+            tip: "【固定倍率秒判！】1 小時後，1.5 公尺木棍的影子變成 3 公尺（影長剛好是物高的 2 倍）！所以 9 公尺大樹的影子也是物高的 2 倍 = 18 公尺，選 (C)！",
+            explanation: "此時影長為物高的 3 ÷ 1.5 = 2 倍，故 9 公尺大樹影長為 9 × 2 = 18 公尺，選 (C)。"
+          }
+        ]
+      },
+      {
+        id: "mth_set_112_box",
+        year: "112年素養非選題組",
+        emoji: "📊🎯",
+        title: "兩班模擬考大PK：從盒狀圖看穿成績分布（統計）",
+        paragraphs: [
+          "第二次學測模擬考放榜，甲班（40 人）與乙班（40 人）的數學分數盒狀圖如下：甲班五數依序為「最小 40、Q₁ = 65、Q₂ = 75、Q₃ = 85、最大 98」；乙班五數依序為「最小 35、Q₁ = 60、Q₂ = 80、Q₃ = 90、最大 100」。",
+          "班導師提醒大家，解讀盒狀圖時要先記得四分位數把全班人數切成四等分：每一區段各占 25%！以 40 人班級來說，從最小值到 Q₁、Q₁ 到 Q₂、Q₂ 到 Q₃、Q₃ 到最大值，每一段都大約有 10 位同學。",
+          "如果想角逐全校數學精熟獎（設定門檻為 80 分以上），透過比較兩班中位數（Q₂）與第 3 四分位數（Q₃）的位置，就能立刻判斷哪一班達標人數較多！"
+        ],
+        questions: [
+          {
+            id: "MP112_1",
+            stem: "1. 【盒狀圖判讀】比較甲、乙兩班的「四分位距（IQR）」，哪一班中間 50% 學生的分數較為集中？",
+            options: { A: "甲班（IQR = 20 < 乙班 30，甲班較集中）", B: "乙班（IQR = 30 > 甲班 20，乙班較集中）", C: "兩班 IQR 完全相同", D: "無法從盒狀圖算出 IQR" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【四分位距越小越集中！】回第 1 段算 IQR = Q₃ − Q₁：甲班 85 − 65 = 20；乙班 90 − 60 = 30！甲班盒子較短（20 < 30），代表成績較集中，選 (A)！",
+            explanation: "甲班 IQR = 85 − 65 = 20，乙班 IQR = 90 − 60 = 30，數值愈小資料愈集中，故甲班較集中，選 (A)。"
+          },
+          {
+            id: "MP112_2",
+            stem: "2. 【人數推論】乙班共 40 人，中位數 Q₂ = 80 分，請問乙班考「80 分以上（含）」的人數大約至少有幾人？",
+            options: { A: "10 人", B: "20 人", C: "30 人", D: "40 人" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【50% 快速換算！】Q₂ 就是正中間（50%）的位置！第 2 段提醒全班 40 人，Q₂ 以上包含兩段（Q₂~Q₃ 與 Q₃~最大）共 50% = 20 人！秒選 (B)！",
+            explanation: "中位數以上占全班 50%，40 × 50% = 20 人，故選 (B)。"
+          },
+          {
+            id: "MP112_3",
+            stem: "3. 【陷阱辨析】根據兩班的盒狀圖，下列哪一項敘述是「無法確定」的？",
+            options: { A: "乙班最高分 100 分比甲班 98 分高", B: "甲班至少有 25% 的人考 85 分以上", C: "乙班的算術平均數一定高於甲班", D: "甲班的全距為 58 分" },
+            answer: "C",
+            clueParaIdx: 0,
+            tip: "【盒狀圖最大禁忌！】盒狀圖只看得出五個位置數（最小、Q₁、Q₂、Q₃、最大），「完全看不出算術平均數」！看到選項說平均數一定誰高誰低，直接秒選 (C)！",
+            explanation: "盒狀圖無法呈現各別數值總和，故無法確定兩班算術平均數的高低，選 (C)。"
+          }
+        ]
+      },
+      {
+        id: "mth_set_111_theater",
+        year: "111年素養非選題組",
+        emoji: "🎭💺",
+        title: "音樂廳扇形座位表：總共能坐多少觀眾？（等差數列與級數）",
+        paragraphs: [
+          "市立音樂廳的演奏廳採用扇形階梯設計，讓每一排觀眾都能清楚看到舞台。已知第 1 排設有 20 個座位，之後每一排都比前一排固定多增加 4 個座位（即第 2 排 24 個、第 3 排 28 個……），全廳共規劃了 15 排座位。",
+          "這種「每排增加固定數量」的座位排列，正是標準的等差數列（首項 a₁ = 20、公差 d = 4、項數 n = 15）。套用公式 aₙ = a₁ + (n − 1)d，可以馬上算出最後一排的座位數。",
+          "售票系統計算全場總座位數時，只需要使用等差級數總和公式 Sₙ = n(a₁ + aₙ) ÷ 2，就能一次算出 15 排總共可以容納多少位觀眾！"
+        ],
+        questions: [
+          {
+            id: "MP111_1",
+            stem: "1. 【等差數列】請問這座音樂廳最後一排（第 15 排）總共有幾個座位？",
+            options: { A: "72 個", B: "76 個", C: "80 個", D: "84 個" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【套用第 2 段公式！】a₁₅ = 20 + (15 − 1) × 4 = 20 + 14 × 4 = 20 + 56 = 76 個！記得是乘 14 不是 15 喔，秒選 (B)！",
+            explanation: "a₁₅ = 20 + 14 × 4 = 76 個座位，故選 (B)。"
+          },
+          {
+            id: "MP111_2",
+            stem: "2. 【等差級數】請問這座音樂廳 15 排總共可以容納多少位觀眾？",
+            options: { A: "680 位", B: "700 位", C: "720 位", D: "750 位" },
+            answer: "C",
+            clueParaIdx: 2,
+            tip: "【梯形公式速算！】套第 3 段公式 S₁₅ = 15 × (20 + 76) ÷ 2 = 15 × 96 ÷ 2 = 15 × 48 = 720 位！超整齊漂亮，秒選 (C)！",
+            explanation: "S₁₅ = 15 × (20 + 76) / 2 = 15 × 48 = 720 位，故選 (C)。"
+          },
+          {
+            id: "MP111_3",
+            stem: "3. 【中間項密技】這 15 排座位中，正中央的「第 8 排」有幾個座位？（提示：第 8 排剛好是第 1 排與第 15 排的等差中項！）",
+            options: { A: "44 個", B: "48 個", C: "52 個", D: "56 個" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【等差中項外掛！】(20 + 76) ÷ 2 = 48 個！或用總和 720 ÷ 15 排 = 48 個！一秒驗證兩招都對，選 (B)！",
+            explanation: "第 8 排為 15 排之正中央項，a₈ = (20 + 76)/2 = 48（亦可驗證 48 × 15 = 720），選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "mth_set_110_wheel",
+        year: "110年素養非選題組",
+        emoji: "🎡⭕",
+        title: "遊樂園摩天輪的圓與扇形幾何（圓心角與畢氏定理）",
+        paragraphs: [
+          "遊樂園裡有一座巨大圓形摩天輪，轉盤半徑為 10 公尺，圓心 O 距離地面高度為 12 公尺。整個圓周上等距離均勻掛載了 12 個景觀車廂（編號 1 到 12 號，就像時鐘的 12 個刻度）。",
+          "因為 12 個車廂等分整個圓周 360°，相鄰兩個車廂與圓心 O 所夾的圓心角都是 360° ÷ 12 = 30°。當 12 號車廂轉到最頂端時，它距離地面的高度為 12 + 10 = 22 公尺；轉到最底端時離地 12 − 10 = 2 公尺。",
+          "當車廂從最底端（6 點鐘位置）逆時針轉動 120° 來到 2 點鐘位置時，該位置比圓心 O 還要高出多少公尺，可以利用「30°-60°-90° 直角三角形邊長比 1 : √3 : 2」輕鬆算出來！"
+        ],
+        questions: [
+          {
+            id: "MP110_1",
+            stem: "1. 【扇形弧長】當摩天輪轉動 120°（剛好經過 4 個車廂間隔）時，單一車廂在圓周上移動的弧長是多少公尺？",
+            options: { A: "10π / 3 公尺", B: "20π / 3 公尺", C: "10π 公尺", D: "20π 公尺" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【弧長公式速算！】圓周長 = 2πr = 20π；轉動 120° 剛好是整個圓的 120/360 = ⅓ 圈 ➔ 弧長 = 20π × ⅓ = 20π / 3 公尺，秒選 (B)！",
+            explanation: "弧長 = 2π(10) × (120°/360°) = 20π/3 公尺，故選 (B)。"
+          },
+          {
+            id: "MP110_2",
+            stem: "2. 【特角直角三角形】當車廂位於「2 點鐘位置（比水平線高出 30°）」時，該車廂距離地面的總高度為幾公尺？",
+            options: { A: "15 公尺", B: "17 公尺", C: "12 + 5√3 公尺", D: "22 公尺" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【30-60-90 黃金邊比 1:√3:2！】2 點鐘位置與水平線夾 30°，斜邊＝半徑 10 公尺 ➔ 對到 30° 的垂直高度是斜邊一半＝5 公尺！再加上圓心離地 12 公尺 ➔ 12 + 5 = 17 公尺，秒選 (B)！",
+            explanation: "2 點鐘處仰角 30°，高出圓心 10 × ½ = 5 公尺，故離地高度為 12 + 5 = 17 公尺，選 (B)。"
+          },
+          {
+            id: "MP110_3",
+            stem: "3. 【幾何距離】摩天輪轉到「最頂端」與「最底端」的高度差為多少公尺？",
+            options: { A: "10 公尺", B: "12 公尺", C: "20 公尺", D: "22 公尺" },
+            answer: "C",
+            clueParaIdx: 1,
+            tip: "【直徑就是最大落差！】最頂端 22 公尺 − 最底端 2 公尺 ＝ 20 公尺（也就是摩天輪的直徑 2r），1 秒選出 (C)！",
+            explanation: "最高 22 公尺減最低 2 公尺得 20 公尺（即直徑 2 × 10 = 20），故選 (C)。"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2.5 6 關數學解題步驟與證明邏輯重組（每頁 1 題）
+    // =========================================================================
+    const STEP_EXERCISES = [
+      {
+        id: "mth_step_01",
+        tag: "代數步驟・配方法求二次函數頂點",
+        zh: "請排出用配方法把 y = x² − 6x + 11 化為頂點式的正確步驟：",
+        hint: "先看一次項 −6 ➔ 補上一半的平方 (+9) 並同時 (−9) ➔ 寫成完全平方式 (x − 3)² + 2 ➔ 讀出頂點 (3, 2)！",
+        answerOrder: ["① 分組：y = (x² − 6x) + 11", "② 配方補減：y = (x² − 6x + 9) + 11 − 9", "③ 化完全平方：y = (x − 3)² + 2", "④ 讀出頂點為 (3, 2)，最小值為 2"],
+        scrambled: ["③ 化完全平方：y = (x − 3)² + 2", "① 分組：y = (x² − 6x) + 11", "④ 讀出頂點為 (3, 2)，最小值為 2", "② 配方補減：y = (x² − 6x + 9) + 11 − 9"]
+      },
+      {
+        id: "mth_step_02",
+        tag: "幾何步驟・畢氏定理求直角三角形斜邊高",
+        zh: "已知直角三角形兩股為 6、8，請排好求「斜邊上的高 h」的標準步驟：",
+        hint: "先用畢氏定理求斜邊 10 ➔ 寫出兩種三角形面積算式 ➔ 令兩面積相等 ➔ 解出 h = 4.8！",
+        answerOrder: ["① 由畢氏定理算斜邊 c = √(6² + 8²) = 10", "② 寫出面積法：½ × 6 × 8 = ½ × 10 × h", "③ 化簡等式得 48 = 10h", "④ 解得斜邊上的高 h = 4.8"],
+        scrambled: ["③ 化簡等式得 48 = 10h", "① 由畢氏定理算斜邊 c = √(6² + 8²) = 10", "④ 解得斜邊上的高 h = 4.8", "② 寫出面積法：½ × 6 × 8 = ½ × 10 × h"]
+      },
+      {
+        id: "mth_step_03",
+        tag: "代數步驟・解一元一次不等式（防變號陷阱）",
+        zh: "請排好解不等式 −2x + 7 ≤ 15 的正確計算步驟：",
+        hint: "先移項把 +7 移過去減 ➔ 得到 −2x ≤ 8 ➔ 同除以負數 −2 並「將 ≤ 轉向成 ≥」➔ 得解 x ≥ −4！",
+        answerOrder: ["① 移項：−2x ≤ 15 − 7", "② 合併常數：−2x ≤ 8", "③ 兩邊同除 −2（負數！不等號轉向）", "④ 得到解範圍：x ≥ −4"],
+        scrambled: ["③ 兩邊同除 −2（負數！不等號轉向）", "① 移項：−2x ≤ 15 − 7", "④ 得到解範圍：x ≥ −4", "② 合併常數：−2x ≤ 8"]
+      },
+      {
+        id: "mth_step_04",
+        tag: "幾何步驟・相似三角形求平行底邊",
+        zh: "△ABC 中 DE ∥ BC，AD = 2、DB = 3、DE = 8，排好求 BC 的正確步驟：",
+        hint: "先由平行證 AA 相似 ➔ 算全邊 AB = 2 + 3 = 5 ➔ 列小比全比例 2 : 5 = 8 : BC ➔ 解出 BC = 20！",
+        answerOrder: ["① 由 DE ∥ BC 得同位角相等，證 △ADE ~ △ABC (AA)", "② 計算全邊長比例：AB = AD + DB = 2 + 3 = 5", "③ 列出對應邊比例式：2 : 5 = 8 : BC", "④ 內項積＝外項積，解得 BC = 20"],
+        scrambled: ["③ 列出對應邊比例式：2 : 5 = 8 : BC", "① 由 DE ∥ BC 得同位角相等，證 △ADE ~ △ABC (AA)", "④ 內項積＝外項積，解得 BC = 20", "② 計算全邊長比例：AB = AD + DB = 2 + 3 = 5"]
+      },
+      {
+        id: "mth_step_05",
+        tag: "統計步驟・求一組資料的中位數",
+        zh: "要找出 7 位同學身高資料的「中位數」，請排出正確操作順序：",
+        hint: "第一件事永遠是「由小到大排列」！接著算正中間位置 (7+1)÷2 = 第 4 位，再讀出數值！",
+        answerOrder: ["① 將 7 筆身高數據「由小到大」排列整齊", "② 確認總個數 n = 7（奇數）", "③ 計算中位數位置：(7 + 1) ÷ 2 = 第 4 位", "④ 取出排好後的第 4 個數值即為中位數"],
+        scrambled: ["③ 計算中位數位置：(7 + 1) ÷ 2 = 第 4 位", "① 將 7 筆身高數據「由小到大」排列整齊", "④ 取出排好後的第 4 個數值即為中位數", "② 確認總個數 n = 7（奇數）"]
+      },
+      {
+        id: "mth_step_06",
+        tag: "幾何步驟・利用圓心角與圓內接四邊形求角",
+        zh: "圓內接四邊形 ABCD 中，已知圓心角 ∠BOD = 140°，排好求 ∠C 的步驟：",
+        hint: "先由圓心角 140° 得出圓周角 ∠A = 70° ➔ 再用圓內接四邊形「對角互補」180° − 70° = 110°！",
+        answerOrder: ["① 確認圓心角 ∠BOD = 140°，對應劣弧 BD = 140°", "② 圓周角為圓心角一半，得 ∠A = 140° ÷ 2 = 70°", "③ 應用「圓內接四邊形對角互補」：∠A + ∠C = 180°", "④ 解得 ∠C = 180° − 70° = 110°"],
+        scrambled: ["③ 應用「圓內接四邊形對角互補」：∠A + ∠C = 180°", "① 確認圓心角 ∠BOD = 140°，對應劣弧 BD = 140°", "④ 解得 ∠C = 180° − 70° = 110°", "② 圓周角為圓心角一半，得 ∠A = 140° ÷ 2 = 70°"]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 數學互動語音微課程 (Tab 4)
+    // =========================================================================
+    const MATH_LESSONS = [
+      {
+        id: "mth_lesson_geo",
+        title: "幾何大魔王：相似形、圓與三心秒判",
+        subtitle: "破解學測幾何失分率最高的三大考點",
+        tag: "幾何必殺",
+        color: "from-sky-400 to-indigo-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 相似形頭號地雷",
+            title: "看到平行截線求底邊，記得「小比全，不是小比下」！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 space-y-2 text-xs font-bold">
+                <p>📐 <strong>DE ∥ BC（A 字型相似）</strong>：DE : BC ＝ <strong>AD : AB</strong>（小比全！）</p>
+                <p>📐 <strong>面積比口訣</strong>：相似形面積比 ＝ <strong>邊長比的平方</strong>（例 2:5 ➔ 面積比 4:25）！</p>
+              </div>`,
+            speechZh: "幾何最常掉進的陷阱就是 A 字型相似！如果要算平行底邊的比例，一定要用上面的小邊比整條全邊，絕對不能用小邊比下面那一段喔！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 三角形三心黃金口訣",
+            title: "外心、內心、重心，10 秒分辨絕不混淆！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold">
+                <p>⭕ <strong>外心（中垂線）</strong>：到<strong>三頂點等距</strong>（直角外心＝斜邊中點！）</p>
+                <p>🎯 <strong>內心（角平分線）</strong>：到<strong>三邊等距</strong>（面積 = ½ × 周長 × r）</p>
+                <p>⚖️ <strong>重心（中線）</strong>：中線 <strong>2 : 1</strong>（長靠頂點）、面積六等分！</p>
+              </div>`,
+            speechZh: "三心口訣超好背：外心是中垂線交點、到三頂點等距；內心是角平分線交點、到三邊等距；重心是中線交點，頂點到重心跟重心到底邊永遠是二比一！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "小兔兔實戰考驗！直角三角形斜邊長 10，外接圓半徑是多少？",
+            question: "運用「直角三角形外心在斜邊中點」性質，選出正確答案：",
+            options: [
+              { label: "5（斜邊的一半＝外接圓半徑）", isCorrect: true },
+              { label: "10（等於整個斜邊長）", isCorrect: false }
+            ],
+            speechZh: "暫停闖關！一個直角三角形斜邊長十公分，它的外接圓半徑是五公分，還是十公分呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 幾何三大魔王全數解鎖！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold space-y-1.5">
+                <p>🐰 考場必帶幾何三口訣：</p>
+                <p>✅ 畢氏高：<strong>兩股乘 ÷ 斜邊</strong>　✅ 圓周角：<strong>圓心角的一半</strong></p>
+                <p>✅ 重心：<strong>中線 2 : 1，長靠頂點</strong></p>
+              </div>`,
+            speechZh: "太棒了！把這三個幾何秒殺公式記牢，學測數學幾何題一定輕鬆過關！"
+          }
+        ]
+      },
+      {
+        id: "mth_lesson_alg",
+        title: "代數大魔王：二次函數頂點與乘法公式",
+        subtitle: "3 招破解計算粗心與正負號地雷",
+        tag: "代數必考",
+        color: "from-emerald-400 to-teal-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 二次函數頂點式",
+            title: "一眼看穿開口、頂點與最大最小值！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2 text-xs font-bold">
+                <p>📈 <strong>y = a(x − h)² + k</strong> ➔ 頂點永遠是 <strong>(h, k)</strong>！</p>
+                <p>😊 <strong>a > 0</strong> 開口向上（笑臉）➔ 有<strong>最小值 k</strong></p>
+                <p>🙁 <strong>a < 0</strong> 開口向下（哭臉）➔ 有<strong>最大值 k</strong></p>
+              </div>`,
+            speechZh: "看到二次函數頂點式，第一步先看前面的 a：大於零是笑臉開口向上、有最小值；小於零是哭臉開口向下、有最大值！括號裡面令它等於零，就是頂點的 x 坐標！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 乘法公式＋不等式防呆",
+            title: "避開學測最常被扣分的 2 個粗心點！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold">
+                <p>✨ <strong>平方差外掛</strong>：a² − b² = <strong>(a + b)(a − b)</strong>（看到兩平方相減立刻用！）</p>
+                <p>🚨 <strong>不等式鐵則</strong>：兩邊同乘或同除以「負數」➔ <strong>不等號開口立刻轉向！</strong></p>
+              </div>`,
+            speechZh: "代數計算記住兩個防呆招：看到兩數平方相減立刻用平方差公式，不要硬算；解不等式同除以負數，不等號一定要反轉！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "快問快答！y = 3(x + 2)² − 7 的頂點坐標是？",
+            question: "記得令括號裡面 (x + 2) = 0 喔！",
+            options: [
+              { label: "(−2, −7)，且有最小值 −7", isCorrect: true },
+              { label: "(2, −7)，且有最大值 −7", isCorrect: false }
+            ],
+            speechZh: "暫停挑戰！y 等於三倍括號 x 加二的平方減七，頂點坐標是負二、負七，還是二、負七呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 代數與二次函數通關完成！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                <p>🐰 馬上切到「📚 題組步驟」挑戰「拱橋二次函數」與「團購不等式」非選題組吧！</p>
+              </div>`,
+            speechZh: "恭喜破關！現在就可以去題組步驟分頁，挑戰最貼近學測的非選素養題囉！"
+          }
+        ]
+      },
+      {
+        id: "mth_lesson_stat",
+        title: "統計機率送分王：盒狀圖與反面機率法",
+        subtitle: "5 分鐘穩拿學測前段班必勝送分題",
+        tag: "送分必拿",
+        color: "from-amber-400 to-orange-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 盒狀圖 25% 四等分",
+            title: "盒狀圖的四段線，每一段都代表全體 25% 的人數！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2 text-xs font-bold">
+                <p>📊 <strong>四分位距 IQR = Q₃ − Q₁</strong>（盒子越短，中間 50% 分數越集中！）</p>
+                <p>🚨 <strong>大禁忌</strong>：盒狀圖<strong>看不出算術平均數</strong>，也看不出總人數！</p>
+              </div>`,
+            speechZh: "盒狀圖超級愛考！記住它把資料分成四個百分之二十五，中間盒子的寬度就是四分位距 Q3 減 Q1；而且從盒狀圖絕對看不出算術平均數喔！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 機率反面算法外掛",
+            title: "看到「至少有一個」或「不是某色」，用 1 減去反面最快！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold">
+                <p>🎲 <strong>兩顆骰子</strong>：總結果固定 <strong>36 種</strong>，和為 7 最多（6 種 = 1/6）！</p>
+                <p>🔄 <strong>反面外掛</strong>：P(至少一正面) = <strong>1 − P(全部都是反面)</strong>！</p>
+              </div>`,
+            speechZh: "算機率如果題目出現「至少一個」，正面算常常要分類好幾種，改用一減去全部都沒有，只要三秒就算出答案！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "實戰速算！連擲兩枚公正硬幣，出現「至少一個正面」的機率是？",
+            question: "用反面算法：先算「兩次都是反面」= 1/4，再用 1 減掉它！",
+            options: [
+              { label: "3/4（1 − 1/4 = 3/4）", isCorrect: true },
+              { label: "1/2", isCorrect: false }
+            ],
+            speechZh: "暫停挑戰！連丟兩枚公正硬幣，出現至少一個正面的機率是四分之三，還是二分之一呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 2027 學測五科全制霸，數學 15級分 穩了！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                <p>🐰 恭喜完成！每天來刷一輪「⚡ 每日 5 題快閃」＋「🐰 公式錯題」，明年學測一定穩穩拿下精熟 15級分！</p>
+              </div>`,
+            speechZh: "太棒了！每天練五題快閃加上把錯題公式搞懂，明年學測數學一定穩拿 15 級分！"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 狀態管理與獨立 localStorage 存檔（完全獨立於英、國、社、自四科）
+    // =========================================================================
+    const STORAGE_KEYS = {
+      MISTAKES: 'gsat2027_ma_mistakes',
+      MISTAKE_META: 'gsat2027_ma_mistake_meta',
+      SAVED_VOCAB: 'gsat2027_ma_saved_vocab',
+      LEARNED_VOCAB: 'gsat2027_ma_learned_vocab',
+      VOCAB_MISTAKES: 'gsat2027_ma_vocab_mistakes',
+      DAILY_RECORD: 'gsat2027_ma_daily_record',
+      THEME: 'gsat2027_ma_theme'
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      activeTab: 'quiz',
+      quizFilter: 'all',
+      currentIndex: 0,
+      answers: {},
+      streak: 0,
+      score: 0,
+      speechRate: 1.0,
+      // 題組與步驟排序狀態
+      practiceSubTab: 'passage', // 'passage' | 'step'
+      passageIdx: 0,
+      passageAnswers: {},
+      passageActiveTip: null,
+      passageHighlightPara: null,
+      stepIdx: 0,
+      stepPlaced: [],
+      stepStatus: null,
+      // 公式庫與錯題本狀態
+      notebookSubTab: 'vocab',
+      vocabFilter: 'all',
+      vocabSearch: '',
+      vocabPage: 1,
+      vocabPageSize: 10,
+      mistakes: loadStorage(STORAGE_KEYS.MISTAKES, []),
+      mistakeMeta: loadStorage(STORAGE_KEYS.MISTAKE_META, {}),
+      savedVocab: loadStorage(STORAGE_KEYS.SAVED_VOCAB, []),
+      learnedVocab: loadStorage(STORAGE_KEYS.LEARNED_VOCAB, []),
+      vocabMistakes: loadStorage(STORAGE_KEYS.VOCAB_MISTAKES, []),
+      dailyRecord: loadStorage(STORAGE_KEYS.DAILY_RECORD, { lastDate: null, streak: 0, totalRounds: 0 }),
+      vocabGame: { active: false, title: '', words: [], currentIdx: 0, results: [], lastFeedback: null, finished: false },
+      // 每日 5 題快閃狀態
+      dailyQuestions: [],
+      dailyAnswers: {},
+      dailyElapsed: 0,
+      dailyTimerId: null,
+      dailyFinished: false,
+      // 動畫微課程狀態
+      activeLessonId: null,
+      lessonSlideIdx: 0,
+      lessonCheckpointPassed: false,
+      toastTimer: null
+    };
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+        localStorage.setItem(STORAGE_KEYS.MISTAKE_META, JSON.stringify(state.mistakeMeta));
+        localStorage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(state.savedVocab));
+        localStorage.setItem(STORAGE_KEYS.LEARNED_VOCAB, JSON.stringify(state.learnedVocab));
+        localStorage.setItem(STORAGE_KEYS.VOCAB_MISTAKES, JSON.stringify(state.vocabMistakes));
+        localStorage.setItem(STORAGE_KEYS.DAILY_RECORD, JSON.stringify(state.dailyRecord));
+      } catch (e) {
+        console.warn('localStorage 無法寫入', e);
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateCountdown() {
+      const badge = document.getElementById('countdown-badge');
+      if (!badge) return;
+      const target = new Date('2027-01-22T09:00:00+08:00');
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      badge.textContent = diffDays > 0 ? `☁️ 距離 1/22 學測倒數 ${diffDays} 天` : '🔥 2027 學測數學 15級分 衝刺！';
+    }
+
+    function speakText(text, customRate = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音朗讀', '⚠️');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleaned = String(text || '')
+          .replace(/²/g, '的平方')
+          .replace(/³/g, '的三次方')
+          .replace(/√/g, '根號')
+          .replace(/π/g, '拍')
+          .replace(/∠/g, '角')
+          .replace(/△/g, '三角形')
+          .replace(/∥/g, '平行')
+          .replace(/≤/g, '小於等於')
+          .replace(/≥/g, '大於等於')
+          .replace(/≠/g, '不等於')
+          .replace(/[□「」『』①②③④⑤]/g, ' ');
+        if (!cleaned.trim()) return;
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = 'zh-TW';
+        u.rate = customRate !== null ? customRate : state.speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang.startsWith('zh-TW')) || voices.find(v => v.lang.startsWith('zh'));
+        if (zhVoice) u.voice = zhVoice;
+        window.speechSynthesis.speak(u);
+      } catch (err) {
+        console.error('語音朗讀錯誤:', err);
+      }
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 1.0 ? 0.8 : 1.0;
+      showToast(`語速切換為 ${state.speechRate === 0.8 ? '🐢 0.8x 慢速清晰' : '🐇 1.0x 標準語速'}`, '🎚️');
+      renderCurrentTab();
+    }
+
+    // 將題幹與題組中收錄於公式庫的關鍵名詞加上灰黑色虛線點擊效果
+    function highlightVocabTerms(text) {
+      const terms = Object.keys(QUIZ_DATA.vocabulary).sort((a, b) => b.length - a.length);
+      if (!terms.length) return text;
+      const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const regex = new RegExp(`(${escaped.join('|')})`, 'g');
+      return String(text).replace(regex, (match) => {
+        const safe = match.replace(/'/g, "\\'");
+        return `<span role="button" onclick="event.stopPropagation(); speakText('${safe}'); openVocabSheet('${safe}')" class="word-vocab">${match}</span>`;
+      });
+    }
+
+    function getSubjectBadge(subj) {
+      if (subj === '數與量') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200">🔢 數與量</span>`;
+      if (subj === '代數函數') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">📈 代數函數</span>`;
+      if (subj === '幾何') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">📐 幾何</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">🎲 統計機率</span>`;
+    }
+
+    // =========================================================================
+    // 5. 分頁路由與徽章更新
+    // =========================================================================
+    function switchTab(tabName) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      if (tabName !== 'quiz') stopDailyTimer();
+      state.activeTab = tabName;
+      if (tabName !== 'lessons') state.activeLessonId = null;
+
+      ['quiz', 'practice', 'notebook', 'lessons'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        btn.className = t === tabName
+          ? 'relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95'
+          : 'relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95';
+      });
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function updateMistakeBadge() {
+      const badge = document.getElementById('mistake-badge');
+      if (!badge) return;
+      if (state.mistakes.length > 0) {
+        badge.textContent = state.mistakes.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCurrentTab() {
+      updateMistakeBadge();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'quiz') renderQuizTab(main);
+      else if (state.activeTab === 'practice') renderPracticeTab(main);
+      else if (state.activeTab === 'notebook') renderNotebookTab(main);
+      else renderLessonsTab(main);
+    }
+
+    // =========================================================================
+    // 6. TAB 1: 刷題闖關（數與量・代數函數・幾何・統計機率 + 110–115年 + 每日 5 題快閃）
+    // =========================================================================
+    function getActiveAnswers() {
+      return state.quizFilter === 'daily' ? state.dailyAnswers : state.answers;
+    }
+
+    function stopDailyTimer() {
+      if (state.dailyTimerId) {
+        clearInterval(state.dailyTimerId);
+        state.dailyTimerId = null;
+      }
+    }
+
+    function startDailyFlash() {
+      stopDailyTimer();
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      const mistakePool = shuffle(QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id))).slice(0, 2);
+      const pickedIds = new Set(mistakePool.map(q => q.id));
+      const restPool = shuffle(QUIZ_DATA.questions.filter(q => !pickedIds.has(q.id)));
+      state.dailyQuestions = shuffle([...mistakePool, ...restPool.slice(0, 5 - mistakePool.length)]);
+      state.dailyAnswers = {};
+      state.dailyElapsed = 0;
+      state.dailyFinished = false;
+      state.quizFilter = 'daily';
+      state.currentIndex = 0;
+
+      state.dailyTimerId = setInterval(() => {
+        state.dailyElapsed += 1;
+        const el = document.getElementById('daily-timer-display');
+        if (el) el.textContent = formatTimer(state.dailyElapsed);
+      }, 1000);
+
+      showToast('⚡ 數學每日 5 題快閃開跑！', '🐰');
+      renderCurrentTab();
+    }
+
+    function finishDailyFlash() {
+      stopDailyTimer();
+      state.dailyFinished = true;
+      const today = getTodayStr();
+      if (state.dailyRecord.lastDate !== today) {
+        state.dailyRecord.streak = (state.dailyRecord.streak || 0) + 1;
+        state.dailyRecord.lastDate = today;
+      }
+      state.dailyRecord.totalRounds = (state.dailyRecord.totalRounds || 0) + 1;
+      saveStorage();
+      showToast('🏆 每日 5 題快閃通關！已存檔', '🎉');
+      renderCurrentTab();
+    }
+
+    function getFilteredQuestions() {
+      if (state.quizFilter === 'daily') return state.dailyQuestions;
+      if (state.quizFilter === 'num') return QUIZ_DATA.questions.filter(q => q.subject === '數與量');
+      if (state.quizFilter === 'alg') return QUIZ_DATA.questions.filter(q => q.subject === '代數函數');
+      if (state.quizFilter === 'geo') return QUIZ_DATA.questions.filter(q => q.subject === '幾何');
+      if (state.quizFilter === 'stat') return QUIZ_DATA.questions.filter(q => q.subject === '統計機率');
+      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分'));
+      if (state.quizFilter === 'mistakes') return QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id));
+      if (state.quizFilter.startsWith('y')) {
+        const yr = parseInt(state.quizFilter.slice(1), 10);
+        return QUIZ_DATA.questions.filter(q => q.year === yr);
+      }
+      return QUIZ_DATA.questions;
+    }
+
+    function setQuizFilter(filter) {
+      if (filter === 'daily') {
+        if (state.dailyQuestions.length === 0 || state.dailyFinished) { startDailyFlash(); return; }
+      } else {
+        stopDailyTimer();
+      }
+      state.quizFilter = filter;
+      state.currentIndex = 0;
+      renderCurrentTab();
+    }
+
+    function getDifficultyBadge(diff) {
+      if (diff.includes('15級分')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
+      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ 頂標進階</span>`;
+      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ 前標精熟</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">🌱 基礎穩分</span>`;
+    }
+
+    function renderQuizTab(container) {
+      const list = getFilteredQuestions();
+      const doneToday = state.dailyRecord.lastDate === getTodayStr();
+      const numCount = QUIZ_DATA.questions.filter(q => q.subject === '數與量').length;
+      const algCount = QUIZ_DATA.questions.filter(q => q.subject === '代數函數').length;
+      const geoCount = QUIZ_DATA.questions.filter(q => q.subject === '幾何').length;
+      const statCount = QUIZ_DATA.questions.filter(q => q.subject === '統計機率').length;
+      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分')).length;
+
+      const filterPills = `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setQuizFilter('daily')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'daily' ? 'bg-gradient-to-r from-sky-400 to-cyan-500 text-white shadow-md' : 'bg-white dark:bg-iosDarkCard text-sky-600 dark:text-sky-300 border-2 border-sky-200 dark:border-sky-800'}">
+            ⚡ 每日 5 題快閃 ${doneToday ? '✓' : ''}
+          </button>
+          <button onclick="setQuizFilter('all')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'all' ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-[#2D3436] dark:text-slate-200 border border-sky-200 dark:border-sky-800'}">
+            ☁️ 全部 (${QUIZ_DATA.questions.length})
+          </button>
+          <button onclick="setQuizFilter('num')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'num' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800'}">
+            🔢 數與量 (${numCount})
+          </button>
+          <button onclick="setQuizFilter('alg')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'alg' ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-emerald-700 dark:text-emerald-300 border border-sky-200 dark:border-sky-800'}">
+            📈 代數 (${algCount})
+          </button>
+          <button onclick="setQuizFilter('geo')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'geo' ? 'bg-violet-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-violet-700 dark:text-violet-300 border border-sky-200 dark:border-sky-800'}">
+            📐 幾何 (${geoCount})
+          </button>
+          <button onclick="setQuizFilter('stat')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'stat' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-amber-700 dark:text-amber-300 border border-sky-200 dark:border-sky-800'}">
+            🎲 統計機率 (${statCount})
+          </button>
+          ${[115, 114, 113, 112, 111, 110].map(yr => `
+            <button onclick="setQuizFilter('y${yr}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'y' + yr ? 'bg-cyan-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-cyan-700 dark:text-cyan-300 border border-sky-200 dark:border-sky-800'}">
+              ${yr}年
+            </button>
+          `).join('')}
+          <button onclick="setQuizFilter('boss')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'boss' ? 'bg-rose-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-rose-500 dark:text-rose-300 border border-sky-200 dark:border-sky-800'}">
+            🔥 魔王題 (${bossCount})
+          </button>
+          <button onclick="setQuizFilter('mistakes')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'mistakes' ? 'bg-amber-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-amber-600 dark:text-amber-300 border border-sky-200 dark:border-sky-800'}">
+            🔁 錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      if (state.quizFilter === 'daily' && state.dailyFinished) {
+        const correctCount = state.dailyQuestions.filter(item => state.dailyAnswers[item.id] === item.answer).length;
+        const wrongCount = state.dailyQuestions.length - correctCount;
+        const accuracy = Math.round((correctCount / state.dailyQuestions.length) * 100);
+        container.innerHTML = `
+          ${filterPills}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-6 border-2 border-sky-200 dark:border-sky-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white text-3xl flex items-center justify-center shadow-lg">
+              ${accuracy === 100 ? '👑' : '🐰'}
+            </div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">數學每日 5 題快閃結算</span>
+              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 15級分 滿分數學神算手！' : accuracy >= 80 ? '✨ 頂標精熟水準！' : '💪 錯題已存檔，複習公式就穩了！'}</h2>
+              <p class="text-xs text-slate-500 mt-1">連續挑戰 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[11px] font-bold text-emerald-600">答對</div><div class="text-xl font-black text-emerald-700 dark:text-emerald-300">${correctCount}/5</div></div>
+              <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40"><div class="text-[11px] font-bold text-sky-600">用時</div><div class="text-xl font-black text-sky-700 dark:text-sky-300 tabular-nums">${formatTimer(state.dailyElapsed)}</div></div>
+              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[11px] font-bold text-rose-600">錯題</div><div class="text-xl font-black text-rose-700 dark:text-rose-300">${wrongCount} 題</div></div>
+            </div>
+            <button onclick="startDailyFlash()" class="cute-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">⚡ 再來一輪 5 題快閃</button>
+          </section>
+        `;
+        return;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          ${filterPills}
+          <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-3">
+            <div class="text-4xl">🐰✨</div>
+            <h3 class="text-base font-black">目前沒有錯題！</h3>
+            <p class="text-xs text-slate-500">答錯的數學題會自動存檔到這裡讓你重點複習。</p>
+            <button onclick="setQuizFilter('all')" class="cute-btn px-5 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black">回到全部題目</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const activeAnswers = getActiveAnswers();
+      const userAnswer = activeAnswers[q.id];
+      const isAnswered = Boolean(userAnswer);
+      const pct = Math.round(((state.currentIndex + 1) / list.length) * 100);
+      const allDailyAnswered = state.quizFilter === 'daily' && list.every(item => Boolean(state.dailyAnswers[item.id]));
+
+      let topStatusBar = '';
+      if (state.quizFilter === 'daily') {
+        const dotsHTML = list.map((item, idx) => {
+          const ans = state.dailyAnswers[item.id];
+          let cls = 'bg-sky-100 dark:bg-sky-900';
+          if (ans) cls = ans === item.answer ? 'bg-emerald-400' : 'bg-rose-400';
+          else if (idx === state.currentIndex) cls = 'bg-sky-500 ring-2 ring-sky-300';
+          return `<button onclick="state.currentIndex=${idx}; renderCurrentTab();" class="h-2.5 flex-1 rounded-full ${cls}"></button>`;
+        }).join('');
+        topStatusBar = `
+          <div class="bg-sky-100/80 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-sky-800 dark:text-sky-200">
+              <span>⚡ 每日 5 題快閃（第 ${state.currentIndex + 1}/5 題）</span>
+              <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 tabular-nums">⏱️ <span id="daily-timer-display">${formatTimer(state.dailyElapsed)}</span></span>
+            </div>
+            <div class="flex items-center gap-1.5">${dotsHTML}</div>
+          </div>
+        `;
+      } else {
+        topStatusBar = `
+          <div class="flex items-center justify-between gap-3 px-1">
+            <div class="flex-1 flex items-center gap-2">
+              <div class="flex-1 h-2.5 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 to-cyan-500 rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+              <span class="text-xs font-black text-sky-700 dark:text-sky-300 tabular-nums">${state.currentIndex + 1}/${list.length}</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white dark:bg-iosDarkCard border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-full text-xs font-extrabold text-sky-700 dark:text-sky-300">
+              <span>🔥 ${state.streak}</span><span class="opacity-30">|</span><span>✓ ${state.score}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const optionsHTML = Object.entries(q.options).map(([key, text]) => {
+        let cardStyle = 'bg-white dark:bg-iosDarkCard border-sky-100 dark:border-sky-900 hover:border-sky-400';
+        let badgeStyle = 'bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300';
+        let statusIcon = '';
+        if (isAnswered) {
+          if (key === q.answer) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500';
+            badgeStyle = 'bg-emerald-500 text-white';
+            statusIcon = '<span class="text-emerald-600 font-black">✓</span>';
+          } else if (key === userAnswer) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500';
+            badgeStyle = 'bg-rose-500 text-white';
+            statusIcon = '<span class="text-rose-600 font-black">✕</span>';
+          } else {
+            cardStyle = 'opacity-55 border-slate-200 dark:border-slate-800';
+          }
+        }
+        return `
+          <div onclick="selectOption('${q.id}', '${key}')" class="w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] ${cardStyle}">
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5 ${badgeStyle}">${key}</span>
+              <span class="text-[15.5px] font-bold leading-relaxed text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(text)}</span>
+            </div>
+            ${statusIcon}
+          </div>
+        `;
+      }).join('');
+
+      const hotspotsHTML = (q.hotspots || []).map((spot, idx) => `
+        <button onclick="openStrategyModal('${q.id}', ${idx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-black transition active:scale-95">
+          <span>🐰</span> 小兔兔破案：${spot.tag}
+        </button>
+      `).join('');
+
+      const safeStem = q.stem.replace(/'/g, "\\'");
+
+      container.innerHTML = `
+        ${filterPills}
+        ${topStatusBar}
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200/80 dark:border-sky-900 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200">${q.year}年 Q${q.number}</span>
+              ${getSubjectBadge(q.subject)}
+              ${getDifficultyBadge(q.difficulty)}
+            </div>
+            <button onclick="speakText('${safeStem}')" class="px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+          </div>
+          <div class="text-[16.5px] leading-[1.85] font-bold text-[#2D3436] dark:text-slate-100">
+            ${highlightVocabTerms(q.stem)}
+          </div>
+          <p class="text-[11px] text-slate-400">🐰 點擊<span class="border-b-2 border-dotted border-sky-400 font-extrabold text-[#2D3436] dark:text-slate-100">虛線灰黑名詞</span>可看必背公式與考點記憶卡</p>
+          <div class="flex flex-wrap gap-2">${hotspotsHTML}</div>
+        </section>
+
+        <section class="space-y-2.5">${optionsHTML}</section>
+
+        ${isAnswered ? `
+          <div class="animate-pop rounded-2xl p-4 border-2 ${userAnswer === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300'} space-y-2">
+            <div class="font-black text-sm ${userAnswer === q.answer ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+              ${userAnswer === q.answer ? '🎉 答對了！小兔兔給你胡蘿蔔大讚！' : `💡 正解是 (${q.answer})（已自動存入錯題本）`}
+            </div>
+            <button onclick="openStrategyModal('${q.id}', 0, true)" class="w-full py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200">
+              📖 查看本題完整解題公式與詳解
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center gap-3 pt-1">
+          <button onclick="moveQuestion(-1)" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-sm font-extrabold text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一題</button>
+          ${allDailyAnswered
+            ? `<button onclick="finishDailyFlash()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">🏆 查看 5 題快閃結算</button>`
+            : `<button onclick="moveQuestion(1)" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">${state.currentIndex === list.length - 1 ? '回到第 1 題 ↻' : '下一題 →'}</button>`
+          }
+        </div>
+      `;
+    }
+
+    function selectOption(qId, optKey) {
+      const activeAnswers = getActiveAnswers();
+      if (activeAnswers[qId]) return;
+      const q = QUIZ_DATA.questions.find(item => item.id === qId);
+      activeAnswers[qId] = optKey;
+      if (optKey === q.answer) {
+        state.score += 1;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(qId)) state.mistakes.unshift(qId);
+        const prev = state.mistakeMeta[qId] || { count: 0 };
+        state.mistakeMeta[qId] = { count: prev.count + 1, lastWrongAt: getTodayStr() };
+        saveStorage();
+        showToast('💾 錯題已自動存檔至錯題本', '📌');
+      }
+      renderCurrentTab();
+    }
+
+    function moveQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (state.currentIndex + delta < 0) return;
+      state.currentIndex = (state.currentIndex + delta >= list.length) ? 0 : state.currentIndex + delta;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 題組步驟（6 篇非選素養題組 + 6 關解題步驟排序）
+    // =========================================================================
+    function togglePassageTip(qId, paraIdx) {
+      const q = MATH_PASSAGES[state.passageIdx].questions.find(item => item.id === qId);
+      if (!q) return;
+
+      if (state.passageActiveTip === qId) {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        state.passageActiveTip = null;
+        state.passageHighlightPara = null;
+        renderCurrentTab();
+        return;
+      }
+
+      state.passageActiveTip = qId;
+      state.passageHighlightPara = paraIdx;
+      renderCurrentTab();
+      speakText(q.tip, 1.02);
+      showToast(`🔊 語音教學中！已為你亮起第 ${paraIdx + 1} 段線索`, '🐰');
+    }
+
+    function scrollToPara(paraIdx) {
+      const el = document.getElementById(`math-para-${paraIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderPracticeTab(container) {
+      const subTabs = `
+        <div class="grid grid-cols-2 p-1 gap-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.practiceSubTab='passage'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.practiceSubTab === 'passage' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            📝 非選素養題組 (${MATH_PASSAGES.length}篇・每頁3題)
+          </button>
+          <button onclick="state.practiceSubTab='step'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.practiceSubTab === 'step' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🧩 解題步驟排序 (${STEP_EXERCISES.length}關)
+          </button>
+        </div>
+      `;
+
+      if (state.practiceSubTab === 'passage') {
+        const p = MATH_PASSAGES[state.passageIdx];
+        const switcher = MATH_PASSAGES.map((item, idx) => `
+          <button onclick="state.passageIdx=${idx}; state.passageActiveTip=null; state.passageHighlightPara=null; renderCurrentTab();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${idx === state.passageIdx ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-200 border border-sky-200 dark:border-sky-800'}">
+            ${item.emoji} ${item.year.slice(0, 4)}・${item.title.slice(0, 6)}
+          </button>
+        `).join('');
+
+        const parasHTML = p.paragraphs.map((para, pIdx) => {
+          const isHl = state.passageHighlightPara === pIdx;
+          return `
+            <div id="math-para-${pIdx}" class="${isHl ? 'clue-highlight' : 'transition-all'}">
+              ${isHl ? `<div class="inline-flex items-center gap-1 px-2.5 py-0.5 mb-1.5 rounded-full bg-amber-500 text-white text-[10px] font-black">📍 解題條件段落（第 ${pIdx + 1} 段）</div>` : ''}
+              <p class="text-[15.5px] leading-[1.9] font-bold text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(para)}</p>
+            </div>
+          `;
+        }).join('');
+
+        const questionsHTML = p.questions.map(q => {
+          const picked = state.passageAnswers[q.id];
+          const isAnswered = Boolean(picked);
+          const isTipOpen = state.passageActiveTip === q.id;
+          const safeTip = q.tip.replace(/'/g, "\\'");
+
+          const opts = Object.entries(q.options).map(([k, txt]) => {
+            let cls = 'bg-sky-50/50 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900 hover:border-sky-400';
+            if (isAnswered) {
+              if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-700 dark:text-emerald-300';
+              else if (k === picked) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-600 dark:text-rose-300';
+              else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+            }
+            return `
+              <button onclick="answerPassage('${q.id}', '${k}', '${q.answer}')" class="w-full p-3 rounded-2xl border-2 text-left text-sm font-bold flex items-start gap-2.5 transition active:scale-[0.99] ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-700 flex items-center justify-center text-xs font-black shrink-0">${k}</span>
+                <span class="text-[#2D3436] dark:text-slate-100">${txt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900 space-y-3">
+              <h4 class="text-sm font-black text-[#2D3436] dark:text-white leading-relaxed">${q.stem}</h4>
+              <div class="space-y-2">${opts}</div>
+              <button onclick="togglePassageTip('${q.id}', ${q.clueParaIdx})" class="w-full py-2 px-3 rounded-xl text-xs font-black transition active:scale-95 ${isTipOpen ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200'}">
+                🎯 ${isTipOpen ? '收合解題技巧（已高亮第 ' + (q.clueParaIdx + 1) + ' 段）' : '解題技巧（文字＋語音教學＋高亮段落）'}
+              </button>
+              ${isTipOpen ? `
+                <div class="animate-pop p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-800 dark:text-amber-200">🐰 小兔兔素養解題技巧</span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="speakText('${safeTip}', 1.02)" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 重聽</button>
+                      <button onclick="scrollToPara(${q.clueParaIdx})" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-amber-300 text-amber-700 dark:text-amber-200 text-[11px] font-extrabold">📍 看第 ${q.clueParaIdx + 1} 段</button>
+                    </div>
+                  </div>
+                  <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.tip}</p>
+                </div>
+              ` : ''}
+              ${isAnswered ? `
+                <div class="animate-pop p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-900 dark:text-sky-100 leading-relaxed">
+                  ${picked === q.answer ? '🎉 答對囉！' : `💡 正解是 (${q.answer})！`} ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const fullAudio = p.paragraphs.join('。').replace(/'/g, "\\'");
+
+        container.innerHTML = `
+          ${subTabs}
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${p.year}</span>
+              <button onclick="speakText('${fullAudio}')" class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold active:scale-95">🔊 朗讀題幹</button>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${p.emoji} ${p.title}</h3>
+            <div class="space-y-3">${parasHTML}</div>
+          </article>
+          <div class="space-y-3">${questionsHTML}</div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="if(state.passageIdx>0){state.passageIdx--; state.passageActiveTip=null; state.passageHighlightPara=null; renderCurrentTab();}" ${state.passageIdx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一篇</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.passageIdx + 1} / ${MATH_PASSAGES.length} 篇</span>
+            <button onclick="if(state.passageIdx<MATH_PASSAGES.length-1){state.passageIdx++; state.passageActiveTip=null; state.passageHighlightPara=null; renderCurrentTab();}" ${state.passageIdx >= MATH_PASSAGES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一篇 →</button>
+          </div>
+        `;
+      } else {
+        // 解題步驟積木排序（每頁 1 題）
+        const ex = STEP_EXERCISES[state.stepIdx];
+        const placedHTML = state.stepPlaced.length === 0
+          ? `<span class="text-xs font-bold text-sky-400">👆 依邏輯順序點選下方解題步驟積木，完成推導吧！</span>`
+          : state.stepPlaced.map((chipIdx, pos) => `
+              <button onclick="state.stepPlaced.splice(${pos},1); state.stepStatus=null; renderCurrentTab();" class="animate-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold shadow-xs active:scale-95 text-left">
+                ${pos + 1}. ${ex.scrambled[chipIdx]}
+              </button>
+            `).join('');
+
+        const bankHTML = ex.scrambled.map((chunk, idx) => {
+          const isUsed = state.stepPlaced.includes(idx);
+          return `
+            <button onclick="placeStepChip(${idx})" ${isUsed ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 text-sm font-extrabold transition active:scale-95 ${isUsed ? 'bg-slate-100 dark:bg-slate-800/50 border-dashed border-slate-300 text-transparent select-none' : 'bg-white dark:bg-iosDarkCard border-sky-200 dark:border-sky-800 text-[#2D3436] dark:text-slate-100 hover:border-sky-400'}">
+              ${chunk}
+            </button>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          ${subTabs}
+          <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">🧩 第 ${state.stepIdx + 1}/${STEP_EXERCISES.length} 關 ・ ${ex.tag}</span>
+              <button onclick="speakText('${ex.hint.replace(/'/g, '')}', 1.02); showToast('🔊 已播放語音提示', '🐰');" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-extrabold active:scale-95">🔊 語音提示</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+              <p class="text-base font-black text-[#2D3436] dark:text-white">${ex.zh}</p>
+            </div>
+            <div class="min-h-[90px] p-3.5 rounded-2xl bg-sky-50/40 dark:bg-slate-900/60 border-2 border-dashed border-sky-300 dark:border-sky-700 flex flex-wrap gap-2 items-center">${placedHTML}</div>
+            <div class="space-y-2">${bankHTML}</div>
+            ${state.stepStatus === 'correct' ? `<div class="animate-pop p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 text-xs font-black text-emerald-700 dark:text-emerald-300">🎉 太厲害了！解題步驟 100% 正確：<br/>${ex.answerOrder.join(' ➔ ')}</div>` : ''}
+            ${state.stepStatus === 'wrong' ? `<div class="animate-pop p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-300 text-xs font-bold text-rose-700 dark:text-rose-200">🐰 步驟差一點點！提示：${ex.hint}</div>` : ''}
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="state.stepPlaced=[]; state.stepStatus=null; renderCurrentTab();" class="px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950 border border-sky-200 text-xs font-extrabold text-sky-700 dark:text-sky-300">🔄 重排</button>
+              <button onclick="checkSteps()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">✨ 檢查步驟</button>
+            </div>
+          </section>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button onclick="if(state.stepIdx>0){state.stepIdx--; state.stepPlaced=[]; state.stepStatus=null; renderCurrentTab();}" ${state.stepIdx <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一頁</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.stepIdx + 1} / ${STEP_EXERCISES.length} 頁</span>
+            <button onclick="if(state.stepIdx<STEP_EXERCISES.length-1){state.stepIdx++; state.stepPlaced=[]; state.stepStatus=null; renderCurrentTab();}" ${state.stepIdx >= STEP_EXERCISES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+          </div>
+        `;
+      }
+    }
+
+    function answerPassage(qId, picked, correct) {
+      if (state.passageAnswers[qId]) return;
+      state.passageAnswers[qId] = picked;
+      showToast(picked === correct ? '答對囉！小兔兔給你胡蘿蔔 🥕' : '沒關係，看解題技巧再記起來！', picked === correct ? '🎉' : '💡');
+      renderCurrentTab();
+    }
+
+    function placeStepChip(idx) {
+      if (state.stepPlaced.includes(idx)) return;
+      state.stepPlaced.push(idx);
+      state.stepStatus = null;
+      speakText(STEP_EXERCISES[state.stepIdx].scrambled[idx]);
+      renderCurrentTab();
+    }
+
+    function checkSteps() {
+      const ex = STEP_EXERCISES[state.stepIdx];
+      if (state.stepPlaced.length < ex.answerOrder.length) {
+        showToast('還有解題步驟積木還沒排上去喔！', '🐰');
+        return;
+      }
+      const attempt = state.stepPlaced.map(i => ex.scrambled[i]).join('|');
+      const target = ex.answerOrder.join('|');
+      if (attempt === target) {
+        state.stepStatus = 'correct';
+        speakText('太厲害了，數學解題步驟完全正確！');
+        showToast('解題步驟完全正確 🎉', '🏆');
+      } else {
+        state.stepStatus = 'wrong';
+        showToast('步驟順序不太對喔，再調一下試試！', '🐰');
+      }
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 數學必背公式庫（每頁10組、複習區、搜尋、自動觸發小遊戲）& 題目錯題
+    // =========================================================================
+    function getFilteredVocabList() {
+      const all = Object.values(QUIZ_DATA.vocabulary);
+      let list = all;
+      if (state.vocabFilter === 'review') list = all.filter(v => state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'vocabMistakes') list = state.vocabMistakes.map(k => QUIZ_DATA.vocabulary[k]).filter(Boolean);
+      else if (state.vocabFilter === 'unlearned') list = all.filter(v => !state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'num') list = all.filter(v => v.subject === '數與量');
+      else if (state.vocabFilter === 'alg') list = all.filter(v => v.subject === '代數函數');
+      else if (state.vocabFilter === 'geo') list = all.filter(v => v.subject === '幾何');
+      else if (state.vocabFilter === 'stat') list = all.filter(v => v.subject === '統計機率');
+
+      if (state.vocabSearch && state.vocabSearch.trim()) {
+        const kw = state.vocabSearch.trim().toLowerCase();
+        list = list.filter(v =>
+          v.term.toLowerCase().includes(kw) ||
+          v.zh.toLowerCase().includes(kw) ||
+          v.formula.toLowerCase().includes(kw) ||
+          v.note.toLowerCase().includes(kw)
+        );
+      }
+      return list;
+    }
+
+    function setVocabFilter(f) {
+      state.vocabFilter = f;
+      state.vocabPage = 1;
+      state.vocabGame.active = false;
+      renderCurrentTab();
+    }
+
+    function onVocabSearchInput(val) {
+      state.vocabSearch = val;
+      state.vocabPage = 1;
+      renderCurrentTab();
+      const el = document.getElementById('vocab-search-input');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+
+    function changeVocabPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(getFilteredVocabList().length / state.vocabPageSize));
+      const next = Math.min(totalPages, Math.max(1, state.vocabPage + delta));
+      if (next === state.vocabPage) return;
+      state.vocabPage = next;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function toggleLearnedVocab(term, reopenSheet = false) {
+      const wasLearned = state.learnedVocab.includes(term);
+      if (wasLearned) {
+        state.learnedVocab = state.learnedVocab.filter(k => k !== term);
+        showToast('已移回「尚未學習」', '🌱');
+      } else {
+        state.learnedVocab.unshift(term);
+        showToast('公式背熟了！已加入「🔄 複習區」🎉', '✅');
+      }
+      saveStorage();
+      if (reopenSheet) openVocabSheet(term);
+      if (state.activeTab === 'notebook') {
+        renderCurrentTab();
+        if (!wasLearned && state.notebookSubTab === 'vocab' && !state.vocabGame.active && state.vocabFilter !== 'unlearned' && state.vocabFilter !== 'review') {
+          const list = getFilteredVocabList();
+          const start = (state.vocabPage - 1) * state.vocabPageSize;
+          const pageItems = list.slice(start, start + state.vocabPageSize);
+          if (pageItems.length > 0 && pageItems.every(v => state.learnedVocab.includes(v.term))) {
+            showToast(`🎉 第 ${state.vocabPage} 頁 10 組公式完成！啟動測驗小遊戲！`, '🎮');
+            setTimeout(() => startVocabGame(pageItems, `第 ${state.vocabPage} 頁 10 公式大挑戰`), 400);
+          }
+        }
+      }
+    }
+
+    function startVocabGame(wordList, title = '數學公式小測驗') {
+      if (!wordList || !wordList.length) { showToast('目前沒有可測驗的公式喔！', '🐰'); return; }
+      const shuffled = [...wordList].sort(() => Math.random() - 0.5);
+      state.vocabGame = { active: true, title, words: shuffled, currentIdx: 0, results: [], lastFeedback: null, finished: false };
+      renderCurrentTab();
+      setTimeout(() => speakText(shuffled[0].term), 200);
+    }
+
+    function startCurrentPageGame() {
+      const list = getFilteredVocabList();
+      const start = (state.vocabPage - 1) * state.vocabPageSize;
+      startVocabGame(list.slice(start, start + state.vocabPageSize), `第 ${state.vocabPage} 頁公式小測驗`);
+    }
+
+    function submitVocabGameAnswer(forceSkip = false) {
+      const g = state.vocabGame;
+      if (!g.active || g.finished || g.lastFeedback) return;
+      const cur = g.words[g.currentIdx];
+      const inp = document.getElementById('vocab-game-input');
+      const userText = forceSkip ? '' : (inp ? inp.value.trim() : '');
+      if (!forceSkip && !userText) { showToast('請輸入關鍵性質或公式（如：360、2:1、中垂線）或點看答案', '✏️'); return; }
+
+      const lowerUser = userText.toLowerCase();
+      const pool = `${cur.zh} ${cur.formula} ${cur.note}`.toLowerCase();
+      const isCorrect = !forceSkip && (
+        pool.includes(lowerUser) ||
+        lowerUser.split(/[、，,\s]/).some(part => part.length >= 2 && pool.includes(part))
+      );
+
+      g.results.push({ term: cur.term, userInput: userText || '（跳過）', isCorrect, correctZh: `${cur.formula} ｜ ${cur.zh}` });
+      g.lastFeedback = { isCorrect, userInput: userText || '（跳過）', correctZh: `${cur.formula} ｜ ${cur.zh}` };
+
+      if (!isCorrect && !state.vocabMistakes.includes(cur.term)) {
+        state.vocabMistakes.unshift(cur.term);
+        saveStorage();
+      }
+      renderCurrentTab();
+    }
+
+    function nextVocabGameQuestion() {
+      const g = state.vocabGame;
+      if (g.currentIdx + 1 >= g.words.length) { g.finished = true; g.lastFeedback = null; renderCurrentTab(); return; }
+      g.currentIdx += 1;
+      g.lastFeedback = null;
+      renderCurrentTab();
+      setTimeout(() => speakText(g.words[g.currentIdx].term), 150);
+    }
+
+    function renderNotebookTab(container) {
+      const all = Object.values(QUIZ_DATA.vocabulary);
+      const totalCount = all.length;
+      const learnedCount = all.filter(v => state.learnedVocab.includes(v.term)).length;
+      const unlearnedCount = totalCount - learnedCount;
+      const learnedPct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+
+      const subTabs = `
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.notebookSubTab='vocab'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'vocab' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🐰 必背公式庫 (${learnedCount}/${totalCount})
+          </button>
+          <button onclick="state.notebookSubTab='mistakes'; state.vocabGame.active=false; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'mistakes' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🔁 題目錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      if (state.notebookSubTab === 'mistakes') {
+        if (state.mistakes.length === 0) {
+          container.innerHTML = `${subTabs}<div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-2"><div class="text-4xl">🐰✨</div><h3 class="font-black text-base">題目錯題本空空的！</h3><p class="text-xs text-slate-500">答錯的數與量、代數、幾何、統計題都會自動存檔在這裡喔！</p></div>`;
+          return;
+        }
+        const cards = state.mistakes.map(qId => {
+          const q = QUIZ_DATA.questions.find(item => item.id === qId);
+          if (!q) return '';
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5"><span class="text-xs font-black text-sky-600">${q.year}年 Q${q.number}</span>${getSubjectBadge(q.subject)}</div>
+                ${getDifficultyBadge(q.difficulty)}
+              </div>
+              <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${q.stem}</p>
+              <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl">正解：(${q.answer}) ${q.options[q.answer]}</div>
+              <div class="flex items-center gap-2">
+                <button onclick="delete state.answers['${q.id}']; state.quizFilter='all'; state.currentIndex=QUIZ_DATA.questions.findIndex(x=>x.id==='${q.id}'); switchTab('quiz');" class="cute-btn flex-1 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold">立即重練</button>
+                <button onclick="state.mistakes=state.mistakes.filter(id=>id!=='${q.id}'); saveStorage(); renderCurrentTab();" class="px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-200 text-xs font-extrabold">✓ 已學會</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML = `${subTabs}<div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      if (state.vocabGame.active) {
+        const g = state.vocabGame;
+        if (g.finished) {
+          const ok = g.results.filter(r => r.isCorrect).length;
+          container.innerHTML = `
+            ${subTabs}
+            <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 text-center space-y-4">
+              <div class="text-4xl">${ok === g.words.length ? '🏆' : '🎮'}</div>
+              <h3 class="text-lg font-black">${g.title} 結算：答對 ${ok} / ${g.words.length} 題</h3>
+              <button onclick="state.vocabGame.active=false; renderCurrentTab();" class="cute-btn w-full py-3 rounded-2xl bg-sky-500 text-white text-sm font-black">← 回到必背公式庫</button>
+            </section>
+          `;
+          return;
+        }
+        const cur = g.words[g.currentIdx];
+        container.innerHTML = `
+          ${subTabs}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 space-y-4">
+            <div class="flex items-center justify-between"><span class="text-xs font-black text-sky-700">🎮 ${g.title} (${g.currentIdx + 1}/${g.words.length})</span><button onclick="state.vocabGame.active=false; renderCurrentTab();" class="text-xs font-bold text-slate-400">✕ 離開</button></div>
+            <div class="p-5 rounded-3xl bg-sky-50 dark:bg-sky-950/50 text-center space-y-2">
+              <div class="flex items-center justify-center gap-1.5">${getSubjectBadge(cur.subject)}</div>
+              <div class="text-2xl font-black text-[#2D3436] dark:text-white">${cur.term}</div>
+              <button onclick="speakText('${cur.term}')" class="mt-1 px-3.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold">🔊 朗讀公式</button>
+            </div>
+            ${!g.lastFeedback ? `
+              <input id="vocab-game-input" type="text" onkeydown="if(event.key==='Enter'){submitVocabGameAnswer(false);}" placeholder="輸入關鍵性質或公式（例：中垂線、2:1、360）..." class="w-full px-4 py-3 rounded-2xl bg-sky-50/70 dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 text-sm font-bold" />
+              <div class="flex gap-2">
+                <button onclick="submitVocabGameAnswer(true)" class="px-3.5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">💡 看答案</button>
+                <button onclick="submitVocabGameAnswer(false)" class="cute-btn flex-1 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black">✨ 驗證答案</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl border-2 ${g.lastFeedback.isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'} space-y-2">
+                <div class="text-sm font-black ${g.lastFeedback.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${g.lastFeedback.isCorrect ? '🎉 答對了！' : '😅 已記錄到公式錯題區'}</div>
+                <div class="text-xs font-bold text-[#2D3436]">📖 核心公式與觀念：${g.lastFeedback.correctZh}</div>
+                <button onclick="nextVocabGameQuestion()" class="cute-btn w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-black">${g.currentIdx + 1 >= g.words.length ? '🏆 查看結算' : '下一題 →'}</button>
+              </div>
+            `}
+          </section>
+        `;
+        return;
+      }
+
+      const dashboard = `
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-4 border-2 border-sky-200 dark:border-sky-900 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-sky-700 dark:text-sky-300">☁️ 110–115 學測數學必背公式（每頁 10 組）</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[11px] font-black text-emerald-700">完成率 ${learnedPct}%</span>
+          </div>
+          <div class="h-3 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style="width:${learnedPct}%"></div></div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <button onclick="setVocabFilter('all')" class="p-2 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200"><div class="text-[10px] font-extrabold text-sky-600">📚 全部</div><div class="text-lg font-black">${totalCount}</div></button>
+            <button onclick="setVocabFilter('review')" class="p-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200"><div class="text-[10px] font-extrabold text-emerald-600">🔄 複習區</div><div class="text-lg font-black text-emerald-700 dark:text-emerald-300">${learnedCount}</div></button>
+            <button onclick="setVocabFilter('unlearned')" class="p-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200"><div class="text-[10px] font-extrabold text-amber-600">🌱 尚未學習</div><div class="text-lg font-black text-amber-700 dark:text-amber-300">${unlearnedCount}</div></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="vocab-search-input" type="text" value="${state.vocabSearch || ''}" oninput="onVocabSearchInput(this.value)" placeholder="🔍 搜尋公式或單元（如：畢氏、頂點、盒狀圖）..." class="flex-1 px-3 py-2 rounded-xl bg-sky-50/70 dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-bold" />
+            <button onclick="toggleSpeechRate()" class="px-2.5 py-2 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${state.speechRate === 0.8 ? '🐢 慢速' : '🐇 標準'}</button>
+          </div>
+        </section>
+      `;
+
+      const displayList = getFilteredVocabList();
+      const totalPages = Math.max(1, Math.ceil(displayList.length / state.vocabPageSize));
+      if (state.vocabPage > totalPages) state.vocabPage = totalPages;
+      const start = (state.vocabPage - 1) * state.vocabPageSize;
+      const pageItems = displayList.slice(start, start + state.vocabPageSize);
+
+      const cards = pageItems.map((v, idx) => {
+        const isLearned = state.learnedVocab.includes(v.term);
+        return `
+          <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 ${isLearned ? 'border-emerald-300' : 'border-sky-100 dark:border-sky-900'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-6 h-6 rounded-lg bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-black flex items-center justify-center">${start + idx + 1}</span>
+                <span class="text-base font-black text-[#2D3436] dark:text-white">${v.term}</span>
+                ${getSubjectBadge(v.subject)}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="speakText('${v.term}')" class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">🔊</button>
+                <button onclick="toggleLearnedVocab('${v.term}')" class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isLearned ? 'bg-emerald-500 text-white' : 'bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200'}">${isLearned ? '✅ 已學會' : '○ 標記學會'}</button>
+              </div>
+            </div>
+            <div class="px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800 text-[11px] font-black text-sky-800 dark:text-sky-200">
+              📐 ${v.formula}
+            </div>
+            <p class="text-xs font-bold text-[#2D3436] dark:text-slate-200 leading-relaxed">${v.zh}</p>
+            <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 px-2.5 py-1.5 rounded-xl">🐰 ${v.note}</p>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${subTabs}
+        ${dashboard}
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setVocabFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='all'?'bg-sky-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-sky-700'}">📚 全部</button>
+          <button onclick="setVocabFilter('num')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='num'?'bg-sky-600 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-sky-700'}">🔢 數與量</button>
+          <button onclick="setVocabFilter('alg')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='alg'?'bg-emerald-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-emerald-700'}">📈 代數</button>
+          <button onclick="setVocabFilter('geo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='geo'?'bg-violet-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-violet-700'}">📐 幾何</button>
+          <button onclick="setVocabFilter('stat')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='stat'?'bg-amber-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-amber-700'}">🎲 統計機率</button>
+          <button onclick="setVocabFilter('review')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='review'?'bg-teal-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-teal-700'}">🔄 複習區 (${learnedCount})</button>
+          <button onclick="setVocabFilter('vocabMistakes')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='vocabMistakes'?'bg-rose-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-rose-600'}">🚨 公式錯題 (${state.vocabMistakes.length})</button>
+        </div>
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200/80 dark:border-sky-800">
+          <span class="text-xs font-black text-sky-700 dark:text-sky-300">📄 第 ${state.vocabPage}/${totalPages} 頁（共 ${displayList.length} 組）</span>
+          <button onclick="startCurrentPageGame()" class="px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-black">🎮 測驗本頁</button>
+        </div>
+        <div class="space-y-3">${cards || '<div class="p-8 text-center text-xs font-bold text-slate-400">目前沒有符合條件的公式喔！</div>'}</div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button onclick="changeVocabPage(-1)" ${state.vocabPage <= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 text-xs font-black text-sky-700 disabled:opacity-40">← 上一頁</button>
+          <span class="text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.vocabPage} / ${totalPages} 頁</span>
+          <button onclick="changeVocabPage(1)" ${state.vocabPage >= totalPages ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TAB 4: 數學互動語音微課程
+    // =========================================================================
+    function renderLessonsTab(container) {
+      if (!state.activeLessonId) {
+        const cards = MATH_LESSONS.map(lesson => `
+          <div onclick="startLesson('${lesson.id}')" class="cursor-pointer cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-2.5 active:scale-[0.99] transition">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r ${lesson.color}">${lesson.tag}</span>
+              <span class="text-xs font-bold text-slate-400">60秒 互動語音卡 →</span>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${lesson.title}</h3>
+            <p class="text-xs font-bold text-slate-500">${lesson.subtitle}</p>
+          </div>
+        `).join('');
+        container.innerHTML = `<div class="px-1"><h2 class="text-lg font-black">🐰 數學互動語音微課程</h2><p class="text-xs text-slate-500">幾何、代數、統計機率三大必殺技，60 秒動畫圖卡＋課中闖關</p></div><div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      const lesson = MATH_LESSONS.find(l => l.id === state.activeLessonId);
+      const slide = lesson.slides[state.lessonSlideIdx];
+      const isLocked = slide.type === 'checkpoint' && !state.lessonCheckpointPassed;
+
+      let bodyHTML = slide.visualHTML || '';
+      if (slide.type === 'checkpoint') {
+        bodyHTML = `
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 space-y-3">
+            <div class="text-xs font-black text-amber-700 dark:text-amber-300">⏸️ 暫停闖關題（答對才能繼續）</div>
+            <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${slide.question}</p>
+            <div class="space-y-2">
+              ${slide.options.map((opt, idx) => `
+                <button onclick="answerCheckpoint(${opt.isCorrect})" class="w-full p-3 rounded-2xl border-2 text-left text-xs font-extrabold ${state.lessonCheckpointPassed && opt.isCorrect ? 'bg-emerald-50 border-emerald-500 text-emerald-700' : 'bg-white dark:bg-slate-900 border-sky-200'}">
+                  ${idx === 0 ? 'A.' : 'B.'} ${opt.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between">
+          <button onclick="state.activeLessonId=null; window.speechSynthesis && window.speechSynthesis.cancel(); renderCurrentTab();" class="text-xs font-black text-sky-600">← 返回課程列表</button>
+          <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300">${slide.badge}</span>
+        </div>
+        <div class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-4">
+          <h3 class="text-lg font-black">${slide.title}</h3>
+          ${bodyHTML}
+          <button onclick="speakText('${slide.speechZh.replace(/'/g, "\\'")}', 1.0)" class="w-full py-2.5 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-black">🔊 重聽小兔兔語音講解</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="moveLessonSlide(-1)" ${state.lessonSlideIdx === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 text-sm font-black disabled:opacity-40">← 上一步</button>
+          <button onclick="moveLessonSlide(1)" ${isLocked ? 'disabled' : ''} class="cute-btn flex-1 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black disabled:opacity-40">${state.lessonSlideIdx === lesson.slides.length - 1 ? '🎉 完成課程' : (isLocked ? '🔒 請先答對闖關題' : '下一步 →')}</button>
+        </div>
+      `;
+    }
+
+    function startLesson(id) {
+      state.activeLessonId = id;
+      state.lessonSlideIdx = 0;
+      state.lessonCheckpointPassed = false;
+      renderCurrentTab();
+      const lesson = MATH_LESSONS.find(l => l.id === id);
+      if (lesson) speakText(lesson.slides[0].speechZh, 1.0);
+    }
+
+    function answerCheckpoint(isCorrect) {
+      if (isCorrect) {
+        state.lessonCheckpointPassed = true;
+        showToast('答對了！解鎖下一步 🎉', '🐰');
+        renderCurrentTab();
+      } else {
+        showToast('再想一下公式或口訣喔！', '💡');
+      }
+    }
+
+    function moveLessonSlide(delta) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      const lesson = MATH_LESSONS.find(l => l.id === state.activeLessonId);
+      const next = state.lessonSlideIdx + delta;
+      if (next < 0) return;
+      if (next >= lesson.slides.length) { state.activeLessonId = null; showToast('恭喜完成數學微課程 🏆', '🐰'); renderCurrentTab(); return; }
+      state.lessonSlideIdx = next;
+      renderCurrentTab();
+      speakText(lesson.slides[next].speechZh, 1.0);
+    }
+
+    // =========================================================================
+    // 10. 公式記憶卡 Bottom Sheet、小兔兔破案彈窗、下載與複製匯出中心、初始化
+    // =========================================================================
+    function toggleSaveVocab(term) {
+      if (state.savedVocab.includes(term)) {
+        state.savedVocab = state.savedVocab.filter(k => k !== term);
+        showToast('已取消收藏', '📌');
+      } else {
+        state.savedVocab.unshift(term);
+        showToast('已加入我的重點公式！', '⭐');
+      }
+      saveStorage();
+      openVocabSheet(term);
+    }
+
+    function openVocabSheet(term) {
+      const v = QUIZ_DATA.vocabulary[term];
+      if (!v) return;
+      const isLearned = state.learnedVocab.includes(term);
+      const isSaved = state.savedVocab.includes(term);
+      const safeTerm = term.replace(/'/g, "\\'");
+
+      document.getElementById('vocab-sheet-content').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-2xl font-black text-[#2D3436] dark:text-white tracking-wider">${v.term}</h3>
+              <button onclick="speakText('${safeTerm}')" class="px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+              <button onclick="toggleLearnedVocab('${safeTerm}', true)" class="px-3 py-1 rounded-full text-xs font-extrabold active:scale-95 border ${isLearned ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300' : 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300'}">
+                ${isLearned ? '✅ 已學習完成' : '○ 標記學會'}
+              </button>
+              <button onclick="toggleSaveVocab('${safeTerm}')" class="px-3 py-1 rounded-full text-xs font-extrabold active:scale-95 border ${isSaved ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-700 dark:text-amber-300' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300'}">
+                ${isSaved ? '⭐ 已收藏' : '☆ 收藏'}
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              ${getSubjectBadge(v.subject)}
+            </div>
+          </div>
+          <button onclick="closeVocabSheet()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+
+        <div class="mt-4 space-y-2.5">
+          <div class="p-3 rounded-2xl bg-sky-100/80 dark:bg-sky-900/50 border border-sky-300/70 dark:border-sky-700">
+            <div class="text-[11px] font-black text-sky-700 dark:text-sky-200 mb-0.5">📐 必背公式 / 核心性質</div>
+            <p class="text-xs font-black text-[#2D3436] dark:text-white leading-relaxed">${v.formula}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800">
+            <div class="text-[11px] font-black text-sky-600 dark:text-sky-300 mb-1">📖 白話核心概念</div>
+            <p class="text-[15px] font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.zh}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800">
+            <div class="text-[11px] font-black text-amber-700 dark:text-amber-300 mb-1">🐰 小兔兔學測必殺提醒</div>
+            <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.note}</p>
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('vocab-sheet-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('vocab-backdrop').classList.remove('opacity-0');
+        document.getElementById('vocab-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeVocabSheet() {
+      document.getElementById('vocab-backdrop').classList.add('opacity-0');
+      document.getElementById('vocab-panel').classList.add('translate-y-full');
+      setTimeout(() => document.getElementById('vocab-sheet-container').classList.add('hidden', 'pointer-events-none'), 300);
+    }
+
+    function openCenterModal(innerHTML) {
+      document.getElementById('center-modal-content').innerHTML = innerHTML;
+      const container = document.getElementById('center-modal-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('center-backdrop').classList.remove('opacity-0');
+        document.getElementById('center-panel').classList.remove('opacity-0', 'scale-95');
+      });
+    }
+
+    function closeCenterModal() {
+      document.getElementById('center-backdrop').classList.add('opacity-0');
+      document.getElementById('center-panel').classList.add('opacity-0', 'scale-95');
+      setTimeout(() => document.getElementById('center-modal-container').classList.add('hidden', 'pointer-events-none'), 220);
+    }
+
+    function openStrategyModal(qId, spotIdx = 0, autoExpand = false) {
+      const q = QUIZ_DATA.questions.find(item => item.id === qId);
+      if (!q || !q.hotspots || !q.hotspots[spotIdx]) return;
+      const spot = q.hotspots[spotIdx];
+      const safeStrategy = (spot.strategy || spot.hint || '').replace(/'/g, "\\'");
+
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🐰</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black">小兔兔破案：${spot.tag}</span>
+          </div>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 mb-3">
+          <span class="text-sm font-black text-[#2D3436] dark:text-slate-100">🔎 關鍵條件：「${spot.phrase}」</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800/60 mb-3">
+          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 學測陷阱警報</div>
+          <p class="text-sm font-bold text-rose-800 dark:text-rose-200">${spot.trapAlert}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300/80 dark:border-amber-700/60 mb-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-amber-800 dark:text-amber-300">🎯 解題公式與步驟</span>
+            <button onclick="speakText('${safeStrategy}', 1.0)" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 語音教學</button>
+          </div>
+          <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${spot.strategy}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200/80 dark:border-sky-800/60 mb-3">
+          <div class="text-xs font-black text-sky-600 dark:text-sky-300 mb-1">💡 破案提示</div>
+          <p class="text-sm font-bold text-[#2D3436] dark:text-slate-200">${spot.hint}</p>
+        </div>
+        <button onclick="document.getElementById('mth-exp-box').classList.toggle('hidden')" class="cute-btn w-full py-2.5 px-3.5 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-100 text-xs font-black flex items-center justify-between">
+          <span>📖 打開結案完整詳解（防暴雷）</span><span>▼</span>
+        </button>
+        <div id="mth-exp-box" class="${autoExpand ? '' : 'hidden'} mt-2.5 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800/60 text-sm font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">
+          ${spot.explanation}
+        </div>
+      `);
+    }
+
+    function openInstallModal() {
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-[#2D3436] dark:text-white">📲 下載打包 & 裝到 iPhone</h3>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <button onclick="downloadAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
+            <span>⬇️</span> 開啟下載與匯出中心（math.html）
+          </button>
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-2 text-xs font-bold text-[#2D3436] dark:text-slate-200">
+            <div class="text-sky-700 dark:text-sky-300 font-black">📱 上傳到 GitHub Pages & 加入 iPhone 桌面：</div>
+            <div>1️⃣ 點上方按鈕下載 <code>math.html</code>（或點<strong>「一鍵複製完整程式碼」</strong>直接貼上）。</div>
+            <div>2️⃣ 到 GitHub 建立新專案（如 <code>gsat2027</code>）➔ 上傳或新增 <code>math.html</code> 並開啟 Pages。</div>
+            <div>3️⃣ 用 iPhone <strong>Safari</strong> 打開網址 ➔ 點下方<strong>「分享 ⬆️」</strong>➔ 選<strong>「加入主畫面」</strong>即可！</div>
+          </div>
+          <p class="text-[11px] text-slate-400">✨ 數學版存檔與英文 🐶、國文 🐼、社會 🐧、自然 🦊 完全獨立，五科全制霸！</p>
+        </div>
+      `);
+    }
+
+    function buildCleanAppHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.className = 'light';
+      clone.removeAttribute('data-immersive-translate-page-theme');
+      clone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
+
+      const mainEl = clone.querySelector('#main-content');
+      if (mainEl) mainEl.innerHTML = '';
+
+      const vocabSheet = clone.querySelector('#vocab-sheet-container');
+      if (vocabSheet) {
+        vocabSheet.classList.add('hidden', 'pointer-events-none');
+        const vb = vocabSheet.querySelector('#vocab-backdrop');
+        const vp = vocabSheet.querySelector('#vocab-panel');
+        if (vb) vb.classList.add('opacity-0');
+        if (vp) vp.classList.add('translate-y-full');
+      }
+
+      const centerModal = clone.querySelector('#center-modal-container');
+      if (centerModal) {
+        centerModal.classList.add('hidden', 'pointer-events-none');
+        const cb = centerModal.querySelector('#center-backdrop');
+        const cp = centerModal.querySelector('#center-panel');
+        if (cb) cb.classList.add('opacity-0');
+        if (cp) cp.classList.add('opacity-0', 'scale-95');
+      }
+
+      const toastEl = clone.querySelector('#toast');
+      if (toastEl) toastEl.classList.add('opacity-0', 'translate-y-2');
+
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function copyCleanAppHTML() {
+      try {
+        const fullHTML = window._lastExportHTML || buildCleanAppHTML();
+        const ta = document.createElement('textarea');
+        ta.value = fullHTML;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, fullHTML.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        if (ok) {
+          showToast('✅ 已複製完整 math.html！直接去 GitHub 貼上即可', '📋');
+        } else {
+          showToast('請長按下方文字框全選並複製', '💡');
+          const box = document.getElementById('manual-copy-box');
+          if (box) { box.classList.remove('hidden'); box.select(); }
+        }
+      } catch (err) {
+        console.error('複製失敗:', err);
+        const box = document.getElementById('manual-copy-box');
+        if (box) { box.classList.remove('hidden'); box.select(); }
+      }
+    }
+
+    function downloadAppHTML() {
+      try {
+        const fullHTML = buildCleanAppHTML();
+        window._lastExportHTML = fullHTML;
+
+        if (window._lastExportBlobUrl) {
+          URL.revokeObjectURL(window._lastExportBlobUrl);
+        }
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window._lastExportBlobUrl = url;
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'math.html';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        const sizeKB = Math.max(1, Math.round(blob.size / 1024));
+        openCenterModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 數學版 math.html 打包完成</h3>
+            <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <p class="font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
+              檔案已打包完成（約 <strong>${sizeKB} KB</strong>）。若瀏覽器預覽沙盒擋住了自動下載，請直接使用下方任一種方式：
+            </p>
+            <a href="${url}" download="math.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
+              <span>📥</span> 方式 1：點此直接下載 math.html
+            </a>
+            <button onclick="copyCleanAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
+              <span>📋</span> 方式 2：一鍵複製完整程式碼（貼到 GitHub 最快！）
+            </button>
+            <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-1.5 font-bold text-[#2D3436] dark:text-slate-200">
+              <div class="text-sky-700 dark:text-sky-300 font-black">💡 免傳檔！直接貼上 GitHub 只要 3 步：</div>
+              <div>1️⃣ 點上方綠色<strong>「方式 2：一鍵複製」</strong>。</div>
+              <div>2️⃣ 到你的 GitHub 新專案（如 <code>gsat2027</code>）➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>math.html</code>。</div>
+              <div>3️⃣ 在編輯框貼上 ➔ 按右上角 <strong>Commit changes</strong> 就完成了！</div>
+            </div>
+            <textarea id="manual-copy-box" readonly class="hidden w-full h-24 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-sky-200 text-[10px] font-mono"></textarea>
+          </div>
+        `);
+
+        const manualBox = document.getElementById('manual-copy-box');
+        if (manualBox) manualBox.value = fullHTML;
+
+        showToast('📦 已打包完成！若未自動下載請選方式 1 或 2', '⬇️');
+      } catch (err) {
+        console.error('下載打包失敗:', err);
+        showToast('打包發生錯誤，請改用複製方式匯出', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '🔊') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 1800);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+      updateCountdown();
+      switchTab('quiz');
+    };
+  </script>
+
+</body></html>

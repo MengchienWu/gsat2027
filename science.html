@@ -2,12 +2,12 @@
 <html lang="zh-Hant" class="light"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>2027 會考自然 A++ 衝刺</title>
+  <title>2027 學測自然 15級分 衝刺</title>
 
   <!-- iOS PWA 主畫面全螢幕設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="會考自然A++">
+  <meta name="apple-mobile-web-app-title" content="學測自然15級分">
   <meta name="theme-color" content="#E0F2FE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B192C" media="(prefers-color-scheme: dark)">
 
@@ -150,13 +150,11 @@
     <header class="sticky top-0 z-30 safe-top bg-sky-100/85 dark:bg-slate-900/85 backdrop-blur-xl border-b-2 border-sky-200/80 dark:border-sky-900/60 px-4 pb-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float">
-            🦊
-          </div>
+          <a href="./index.html" title="回五科總部" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float active:scale-95 transition">🦊</a>
           <div class="min-w-0">
-            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 會考自然小狐狸衝刺 ✨</h1>
+            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 學測自然小狐狸衝刺 ✨</h1>
             <div class="flex items-center gap-1.5 mt-0.5">
-              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離會考倒數 138 天</span>
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離 1/22 學測倒數計算中...</span>
             </div>
           </div>
         </div>
@@ -228,7 +226,7 @@
 
   <script>
     // =========================================================================
-    // 1. 110–115 年會考自然真題精選資料庫（生物 6 + 物理 6 + 化學 6 + 地科 6 = 24 題）
+    // 1. 110–115 年學測自然真題精選資料庫（生物 6 + 物理 6 + 化學 6 + 地科 6 = 24 題）
     // =========================================================================
     const QUIZ_DATA = {
       questions: [
@@ -253,7 +251,7 @@
           }]
         },
         {
-          id: "SCI115_P01", year: 115, number: 18, subject: "物理", difficulty: "A++ 魔王",
+          id: "SCI115_P01", year: 115, number: 18, subject: "物理", difficulty: "15級分 魔王",
           stem: "一塊實心金屬塊質量為 200 g、體積為 50 cm³。若將此金屬塊完全浸沒在密度為 1.0 g/cm³ 的純水中並靜止沉在杯底，則此金屬塊所受的浮力大小為多少 gw？",
           options: {
             A: "50 gw",
@@ -350,7 +348,7 @@
           }]
         },
         {
-          id: "SCI114_C01", year: 114, number: 30, subject: "化學", difficulty: "A++ 魔王",
+          id: "SCI114_C01", year: 114, number: 30, subject: "化學", difficulty: "15級分 魔王",
           stem: "在密閉的錐形瓶中，將 10 g 碳酸鈣（CaCO₃）與足量稀鹽酸混合反應，產生氯化鈣、水與二氧化碳氣體。若全程緊密塞住橡皮塞不讓氣體逸出，反應前後放在電子天平上秤量，總質量會有何變化？",
           options: {
             A: "變輕，因為產生了二氧化碳氣體",
@@ -428,7 +426,7 @@
           }]
         },
         {
-          id: "SCI113_C01", year: 113, number: 33, subject: "化學", difficulty: "A++ 魔王",
+          id: "SCI113_C01", year: 113, number: 33, subject: "化學", difficulty: "15級分 魔王",
           stem: "在「銅 + 硝酸銀 → 硝酸銅 + 銀」的氧化還原反應中，將銅片放入無色的硝酸銀水溶液後，會觀察到銅片表面析出銀白色金屬，且溶液逐漸變為藍色。下列敘述何者正確？",
           options: {
             A: "銅的活性大於銀，銅失去電子發生氧化反應",
@@ -596,7 +594,7 @@
           hotspots: [{
             phrase: "加入少量二氧化錳……氣泡產生速率瞬間變快",
             tag: "催化劑的特性（不增總量）",
-            trapAlert: "會考必考觀念：催化劑只能「改變反應速率（變快）」，反應前後質量與性質不變，且「不能增加生成物總量」！",
+            trapAlert: "學測必考觀念：催化劑只能「改變反應速率（變快）」，反應前後質量與性質不變，且「不能增加生成物總量」！",
             strategy: "步驟1：看到「雙氧水＋二氧化錳」立刻對應「催化劑」。步驟2：確認兩大鐵則：①加快速率、②氧氣總產量只由雙氧水的量決定，秒選 (A)！",
             hint: "生物體內的「酵素（酶）」就是蛋白質構成的生物催化劑。",
             explanation: "二氧化錳作為催化劑能降低活化能加快分解速率，本身不參與消耗也不會增加最終產氣總量，故選 (A)。"
@@ -701,7 +699,7 @@
         }
       ],
 
-      // 40 組 110–115 會考自然高頻觀念與公式庫（生物10 + 物理10 + 化學10 + 地科10，每頁10組共4頁）
+      // 40 組 110–115 學測自然高頻觀念與公式庫（生物10 + 物理10 + 化學10 + 地科10，每頁10組共4頁）
       vocabulary: {
         // 第 1 頁：生物核心觀念 (10組)
         "光合作用": { term: "光合作用", subject: "生物", formula: "水 + 二氧化碳 ──(光能/葉綠體)──> 葡萄糖 + 氧氣 + 水", zh: "綠色植物於葉綠體中吸收光能，將水與二氧化碳合成養分（葡萄糖）並釋放氧氣", note: "白天光照時進行；檢驗是否產生澱粉要用「碘液」（呈藍黑色）。" },
@@ -717,7 +715,7 @@
 
         // 第 2 頁：物理核心觀念與公式 (10組)
         "密度": { term: "密度", subject: "物理", formula: "D = M ÷ V（質量 ÷ 體積，單位 g/cm³）", zh: "物質單位體積所含的質量，純物質在固定溫度下密度為定值", note: "物體密度 > 液體密度會下沉；密度 < 液體密度會浮在液面上。" },
-        "浮力": { term: "浮力（阿基米德原理）", subject: "物理", formula: "浮體：B = W（物重） ｜ 沉體：B = V液下 × D液", zh: "物體在液體中受到向上的托力，大小必等於所排開液體的重量", note: "會考計算第一名！先判浮體或沉體，再套對應公式絕不出錯！" },
+        "浮力": { term: "浮力（阿基米德原理）", subject: "物理", formula: "浮體：B = W（物重） ｜ 沉體：B = V液下 × D液", zh: "物體在液體中受到向上的托力，大小必等於所排開液體的重量", note: "學測計算第一名！先判浮體或沉體，再套對應公式絕不出錯！" },
         "牛頓第二運動定律": { term: "牛頓第二運動定律", subject: "物理", formula: "F = m × a（合力 N = 質量 kg × 加速度 m/s²）", zh: "物體受外力作用時會沿合力方向產生加速度，加速度與合力成正比、與質量成反比", note: "當合力 F = 0 時，a = 0，即回到牛頓第一定律（慣性定律）。" },
         "牛頓第三運動定律": { term: "牛頓第三運動定律", subject: "物理", formula: "F甲對乙 = −F乙對甲（大小相等、方向相反、不可抵銷）", zh: "作用力與反作用力同時產生、同時消失，作用於兩個不同物體上", note: "大卡車撞小轎車，兩車承受的撞擊力大小完全相同！" },
         "比熱與熱量": { term: "比熱與熱量", subject: "物理", formula: "H = m × s × ΔT（熱量 cal = 質量 × 比熱 × 溫差）", zh: "1 公克物質溫度上升 1°C 所需吸收的熱量稱為比熱（水 = 1 cal/g·°C）", note: "水比熱最大，難升溫也難降溫，因此沿海地區日夜溫差比內陸小！" },
@@ -1060,7 +1058,7 @@
       {
         id: "sci_lesson_bio",
         title: "生物必殺：光合呼吸＋血液循環秒記",
-        subtitle: "3 分鐘破解會考生物最常考的兩大系統",
+        subtitle: "3 分鐘破解學測生物最常考的兩大系統",
         tag: "生物必考",
         color: "from-emerald-400 to-teal-500",
         slides: [
@@ -1108,7 +1106,7 @@
                 <p>✅ 維管束：<strong>木水內、韌養外</strong>　✅ 循環：<strong>房進室出、左充右缺</strong></p>
                 <p>✅ 血糖：<strong>唯一降血糖＝胰島素</strong></p>
               </div>`,
-            speechZh: "太棒了！把這三個生物口訣記牢，會考生物題保證輕鬆全對！"
+            speechZh: "太棒了！把這三個生物口訣記牢，學測生物題保證輕鬆全對！"
           }
         ]
       },
@@ -1133,7 +1131,7 @@
           {
             type: "concept",
             badge: "STEP 2 / 4 ・ 電學雙公式＋酸鹼中和",
-            title: "V = IR 與 P = IV 雙劍合璧，橫掃會考電學題！",
+            title: "V = IR 與 P = IV 雙劍合璧，橫掃學測電學題！",
             visualHTML: `
               <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold">
                 <p>⚡ <strong>歐姆定律</strong>：V = I × R ｜ <strong>電功率</strong>：P = I × V</p>
@@ -1212,9 +1210,9 @@
             title: "🎉 地球科學滿分心法解鎖！",
             visualHTML: `
               <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
-                <p>🦊 地科只要概念清楚完全不用複雜計算，穩穩拿下地科全對就是自然 A++ 的最大關鍵！</p>
+                <p>🦊 地科只要概念清楚完全不用複雜計算，穩穩拿下地科全對就是自然 15級分 的最大關鍵！</p>
               </div>`,
-            speechZh: "太棒了！地科觀念全通之後，明年會考自然科一定穩拿精熟 A 加加！"
+            speechZh: "太棒了！地科觀念全通之後，明年學測自然科一定穩拿精熟 15 級分！"
           }
         ]
       }
@@ -1224,13 +1222,13 @@
     // 4. 狀態管理與獨立 localStorage 存檔（完全獨立於英文、國文、社會版）
     // =========================================================================
     const STORAGE_KEYS = {
-      MISTAKES: 'cap2027_sci_mistakes',
-      MISTAKE_META: 'cap2027_sci_mistake_meta',
-      SAVED_VOCAB: 'cap2027_sci_saved_vocab',
-      LEARNED_VOCAB: 'cap2027_sci_learned_vocab',
-      VOCAB_MISTAKES: 'cap2027_sci_vocab_mistakes',
-      DAILY_RECORD: 'cap2027_sci_daily_record',
-      THEME: 'cap2027_sci_theme'
+      MISTAKES: 'gsat2027_sc_mistakes',
+      MISTAKE_META: 'gsat2027_sc_mistake_meta',
+      SAVED_VOCAB: 'gsat2027_sc_saved_vocab',
+      LEARNED_VOCAB: 'gsat2027_sc_learned_vocab',
+      VOCAB_MISTAKES: 'gsat2027_sc_vocab_mistakes',
+      DAILY_RECORD: 'gsat2027_sc_daily_record',
+      THEME: 'gsat2027_sc_theme'
     };
 
     function loadStorage(key, fallback) {
@@ -1312,10 +1310,10 @@
     function updateCountdown() {
       const badge = document.getElementById('countdown-badge');
       if (!badge) return;
-      const target = new Date('2027-05-15T00:00:00+08:00');
+      const target = new Date('2027-01-22T09:00:00+08:00');
       const now = new Date();
       const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-      badge.textContent = diffDays > 0 ? `☁️ 距離會考倒數 ${diffDays} 天` : '🔥 2027 會考自然 A++ 衝刺！';
+      badge.textContent = diffDays > 0 ? `☁️ 距離 1/22 學測倒數 ${diffDays} 天` : '🔥 2027 學測自然 15級分 衝刺！';
     }
 
     function speakText(text, customRate = null) {
@@ -1461,7 +1459,7 @@
       if (state.quizFilter === 'phy') return QUIZ_DATA.questions.filter(q => q.subject === '物理');
       if (state.quizFilter === 'chem') return QUIZ_DATA.questions.filter(q => q.subject === '化學');
       if (state.quizFilter === 'earth') return QUIZ_DATA.questions.filter(q => q.subject === '地科');
-      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++'));
+      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分'));
       if (state.quizFilter === 'mistakes') return QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id));
       if (state.quizFilter.startsWith('y')) {
         const yr = parseInt(state.quizFilter.slice(1), 10);
@@ -1482,9 +1480,9 @@
     }
 
     function getDifficultyBadge(diff) {
-      if (diff.includes('A++')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
-      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ A+ 進階</span>`;
-      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ A 精熟</span>`;
+      if (diff.includes('15級分')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
+      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ 頂標進階</span>`;
+      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ 前標精熟</span>`;
       return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">🌱 基礎穩分</span>`;
     }
 
@@ -1495,7 +1493,7 @@
       const phyCount = QUIZ_DATA.questions.filter(q => q.subject === '物理').length;
       const chemCount = QUIZ_DATA.questions.filter(q => q.subject === '化學').length;
       const earthCount = QUIZ_DATA.questions.filter(q => q.subject === '地科').length;
-      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++')).length;
+      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('15級分')).length;
 
       const filterPills = `
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -1543,7 +1541,7 @@
             </div>
             <div>
               <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">自然每日 5 題快閃結算</span>
-              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 A++ 滿分自然博士！' : accuracy >= 80 ? '✨ A+ 精熟水準！' : '💪 錯題已存檔，複習公式就穩了！'}</h2>
+              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 15級分 滿分自然博士！' : accuracy >= 80 ? '✨ 頂標精熟水準！' : '💪 錯題已存檔，複習公式就穩了！'}</h2>
               <p class="text-xs text-slate-500 mt-1">連續挑戰 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
             </div>
             <div class="grid grid-cols-3 gap-2">
@@ -2348,7 +2346,7 @@
             <p class="text-[15px] font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.zh}</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800">
-            <div class="text-[11px] font-black text-amber-700 dark:text-amber-300 mb-1">🦊 小狐狸會考必殺提醒</div>
+            <div class="text-[11px] font-black text-amber-700 dark:text-amber-300 mb-1">🦊 小狐狸學測必殺提醒</div>
             <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.note}</p>
           </div>
         </div>
@@ -2402,7 +2400,7 @@
           <span class="text-sm font-black text-[#2D3436] dark:text-slate-100">🔎 關鍵線索：「${spot.phrase}」</span>
         </div>
         <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800/60 mb-3">
-          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 會考陷阱警報</div>
+          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 學測陷阱警報</div>
           <p class="text-sm font-bold text-rose-800 dark:text-rose-200">${spot.trapAlert}</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300/80 dark:border-amber-700/60 mb-3 space-y-1.5">
@@ -2433,12 +2431,12 @@
         </div>
         <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
           <button onclick="downloadAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
-            <span>⬇️</span> 開啟下載與匯出中心（index.html）
+            <span>⬇️</span> 開啟下載與匯出中心（science.html）
           </button>
           <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-2 text-xs font-bold text-[#2D3436] dark:text-slate-200">
             <div class="text-sky-700 dark:text-sky-300 font-black">📱 上傳到 GitHub Pages & 加入 iPhone 桌面：</div>
-            <div>1️⃣ 點上方按鈕下載 <code>index.html</code>（或點<strong>「一鍵複製完整程式碼」</strong>直接貼上）。</div>
-            <div>2️⃣ 到 GitHub 建立新專案（如 <code>cap2027-science</code>）➔ 上傳或新增 <code>index.html</code> 並開啟 Pages。</div>
+            <div>1️⃣ 點上方按鈕下載 <code>science.html</code>（或點<strong>「一鍵複製完整程式碼」</strong>直接貼上）。</div>
+            <div>2️⃣ 到 GitHub 建立新專案（如 <code>gsat2027</code>）➔ 上傳或新增 <code>science.html</code> 並開啟 Pages。</div>
             <div>3️⃣ 用 iPhone <strong>Safari</strong> 打開網址 ➔ 點下方<strong>「分享 ⬆️」</strong>➔ 選<strong>「加入主畫面」</strong>即可！</div>
           </div>
           <p class="text-[11px] text-slate-400">✨ 自然版存檔與英文小柴、國文小熊貓、社會小企鵝完全獨立，進度與錯題本皆自動記憶於手機本機！</p>
@@ -2495,7 +2493,7 @@
         document.body.removeChild(ta);
 
         if (ok) {
-          showToast('✅ 已複製完整 index.html！直接去 GitHub 貼上即可', '📋');
+          showToast('✅ 已複製完整 science.html！直接去 GitHub 貼上即可', '📋');
         } else {
           showToast('請長按下方文字框全選並複製', '💡');
           const box = document.getElementById('manual-copy-box');
@@ -2522,7 +2520,7 @@
 
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'index.html';
+        a.download = 'science.html';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -2531,15 +2529,15 @@
         const sizeKB = Math.max(1, Math.round(blob.size / 1024));
         openCenterModal(`
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 自然版 index.html 打包完成</h3>
+            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 自然版 science.html 打包完成</h3>
             <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
           </div>
           <div class="space-y-3 text-xs">
             <p class="font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
               檔案已打包完成（約 <strong>${sizeKB} KB</strong>）。若瀏覽器預覽沙盒擋住了自動下載，請直接使用下方任一種方式：
             </p>
-            <a href="${url}" download="index.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
-              <span>📥</span> 方式 1：點此直接下載 index.html
+            <a href="${url}" download="science.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
+              <span>📥</span> 方式 1：點此直接下載 science.html
             </a>
             <button onclick="copyCleanAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
               <span>📋</span> 方式 2：一鍵複製完整程式碼（貼到 GitHub 最快！）
@@ -2547,7 +2545,7 @@
             <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-1.5 font-bold text-[#2D3436] dark:text-slate-200">
               <div class="text-sky-700 dark:text-sky-300 font-black">💡 免傳檔！直接貼上 GitHub 只要 3 步：</div>
               <div>1️⃣ 點上方綠色<strong>「方式 2：一鍵複製」</strong>。</div>
-              <div>2️⃣ 到你的 GitHub 新專案（如 <code>cap2027-science</code>）➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>index.html</code>。</div>
+              <div>2️⃣ 到你的 GitHub 新專案（如 <code>gsat2027</code>）➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>science.html</code>。</div>
               <div>3️⃣ 在編輯框貼上 ➔ 按右上角 <strong>Commit changes</strong> 就完成了！</div>
             </div>
             <textarea id="manual-copy-box" readonly class="hidden w-full h-24 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-sky-200 text-[10px] font-mono"></textarea>
