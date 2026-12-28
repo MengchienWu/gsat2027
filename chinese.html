@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>2027 會考國文 A++ 衝刺</title>
+
+  <!-- iOS PWA 主畫面全螢幕設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="會考國文A++">
+  <meta name="theme-color" content="#E0F2FE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B192C" media="(prefers-color-scheme: dark)">
+
+  <!-- 可愛圓體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Nunito"', 'ui-rounded', '"SF Pro Rounded"', '"PingFang TC"', 'sans-serif'],
+          },
+          colors: {
+            iosBg: '#EAF6FF',
+            iosCard: '#FFFFFF',
+            iosDarkBg: '#0B192C',
+            iosDarkCard: '#132742',
+            vocabInk: '#2D3436',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    /* 可愛淺藍波點雲朵背景 */
+    .cute-sky-bg {
+      background-color: #E0F2FE;
+      background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .dark .cute-sky-bg {
+      background-color: #081322;
+      background-image: radial-gradient(#1E3A5F 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    .safe-top { padding-top: max(12px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(10px, var(--sab)); }
+
+    .sheet-backdrop { transition: opacity 0.25s ease; }
+    .sheet-panel { transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+    .modal-panel { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes floatCute {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-3deg); }
+    }
+    .animate-float { animation: floatCute 2.6s infinite ease-in-out; }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-soft { animation: pulseSoft 2s infinite ease-in-out; }
+
+    /* 可愛立體泡泡按鈕 */
+    .cute-btn {
+      box-shadow: 0 4px 0 rgba(14, 165, 233, 0.32), 0 6px 14px rgba(56, 189, 248, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cute-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(14, 165, 233, 0.32);
+    }
+
+    /* 淺天空藍立體浮雕卡片 */
+    .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(125, 211, 252, 0.55), 0 10px 20px -6px rgba(56, 189, 248, 0.18);
+    }
+    .dark .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(12, 74, 110, 0.6), 0 10px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 國文重點詞彙點擊樣式：灰黑色主色 (#2D3436) + 淺藍虛線底線 */
+    .term-vocab {
+      display: inline;
+      padding: 1px 3px;
+      border-radius: 6px;
+      color: #2D3436;
+      border-bottom: 2.5px dotted #38BDF8;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .term-vocab:hover { background-color: rgba(186, 230, 253, 0.65); }
+    .dark .term-vocab {
+      color: #F1F5F9;
+      border-bottom-color: #7DD3FC;
+    }
+    .dark .term-vocab:hover { background-color: rgba(14, 165, 233, 0.25); }
+
+    /* 隱藏捲軸 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 閱讀與文言文解題線索段落 Highlight */
+    .clue-highlight {
+      background: linear-gradient(120deg, rgba(254, 240, 138, 0.92), rgba(253, 224, 71, 0.65));
+      border: 2px solid #F59E0B;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
+      transition: all 0.28s ease;
+    }
+    .dark .clue-highlight {
+      background: rgba(180, 83, 9, 0.35);
+      border-color: #FBBF24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-3{right:0.75rem}.top-0{top:0px}.top-0\.5{top:0.125rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-full{height:100%}.max-h-\[85\%\]{max-height:85%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[16px\]{min-width:16px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-full{--tw-translate-y:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-\[2\.2rem\]{border-top-left-radius:2.2rem;border-top-right-radius:2.2rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t-2{border-top-width:2px}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-amber-300\/80{border-color:rgb(252 211 77 / 0.8)}.bg-\[\#2D3436\]\/95{background-color:rgb(45 52 54 / 0.95)}.bg-iosBg{--tw-bg-opacity:1;background-color:rgb(234 246 255 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-100\/85{background-color:rgb(224 242 254 / 0.85)}.bg-sky-200{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-950\/35{background-color:rgb(8 47 73 / 0.35)}.bg-sky-950\/40{background-color:rgb(8 47 73 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-100\/90{background-color:rgb(224 242 254 / 0.9)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:rgb(125 211 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sky-400{--tw-gradient-to:rgb(56 189 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #38bdf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pb-1{padding-bottom:0.25rem}.pt-1{padding-top:0.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[17px\]{font-size:17px}.font-black{font-weight:900}.font-extrabold{font-weight:800}.font-bold{font-weight:700}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-\[1\.85\]{line-height:1.85}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-\[\#2D3436\]{--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-40{opacity:0.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sky-300\/60{--tw-shadow-color:rgb(125 211 252 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-40:disabled{opacity:0.4}.dark\:border-sky-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.dark\:border-sky-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(7 89 133 / var(--tw-border-opacity, 1))}.dark\:border-sky-900\/60:is(.dark *){border-color:rgb(12 74 110 / 0.6)}.dark\:border-amber-700\/60:is(.dark *){border-color:rgb(180 83 9 / 0.6)}.dark\:border-sky-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(12 74 110 / var(--tw-border-opacity, 1))}.dark\:border-sky-900\/70:is(.dark *){border-color:rgb(12 74 110 / 0.7)}.dark\:bg-iosDarkBg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(11 25 44 / var(--tw-bg-opacity, 1))}.dark\:bg-iosDarkCard:is(.dark *){--tw-bg-opacity:1;background-color:rgb(19 39 66 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-100:is(.dark *){--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-950\/70:is(.dark *){background-color:rgb(8 47 73 / 0.7)}.dark\:bg-sky-950\/80:is(.dark *){background-color:rgb(8 47 73 / 0.8)}.dark\:bg-slate-900\/85:is(.dark *){background-color:rgb(15 23 42 / 0.85)}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-sky-900\/50:is(.dark *){background-color:rgb(12 74 110 / 0.5)}.dark\:bg-sky-900\/70:is(.dark *){background-color:rgb(12 74 110 / 0.7)}.dark\:bg-sky-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(8 47 73 / var(--tw-bg-opacity, 1))}.dark\:text-\[\#2D3436\]:is(.dark *){--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-cyan-300:is(.dark *){--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.dark\:text-indigo-300:is(.dark *){--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.dark\:text-rose-300:is(.dark *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.dark\:text-sky-200:is(.dark *){--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:text-teal-300:is(.dark *){--tw-text-opacity:1;color:rgb(94 234 212 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:absolute{position:absolute}.sm\:max-h-\[900px\]{max-height:900px}.sm\:min-h-\[844px\]{min-height:844px}.sm\:rounded-\[2\.75rem\]{border-radius:2.75rem}.sm\:border-2{border-width:2px}.sm\:border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.sm\:shadow-sky-300\/40{--tw-shadow-color:rgb(125 211 252 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.dark\:sm\:border-sky-900\/70:is(.dark *){border-color:rgb(12 74 110 / 0.7)}.dark\:sm\:shadow-black\/60:is(.dark *){--tw-shadow-color:rgb(0 0 0 / 0.6);--tw-shadow:var(--tw-shadow-colored)}}</style></head>
+<body class="cute-sky-bg text-[#2D3436] dark:text-slate-100 min-h-screen flex justify-center items-start sm:py-5 sm:px-4 transition-colors duration-300">
+
+  <!-- 可愛淺藍 iOS App 模擬外殼 -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[844px] sm:max-h-[900px] bg-iosBg dark:bg-iosDarkBg sm:rounded-[2.75rem] sm:shadow-2xl sm:shadow-sky-300/40 dark:sm:shadow-black/60 sm:border-2 sm:border-sky-200 dark:sm:border-sky-900/70 flex flex-col relative overflow-hidden">
+
+    <!-- 頂部淺藍毛玻璃導覽列 -->
+    <header class="sticky top-0 z-30 safe-top bg-sky-100/85 dark:bg-slate-900/85 backdrop-blur-xl border-b-2 border-sky-200/80 dark:border-sky-900/60 px-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float">
+            🐼
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 會考國文熊貓衝刺 ✨</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離會考倒數 138 天</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="downloadAppHTML()" class="px-2.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition active:scale-95 shadow-sm shadow-sky-300/60">
+            ⬇️ 下載
+          </button>
+          <button onclick="openInstallModal()" class="px-2.5 py-1.5 rounded-full bg-white dark:bg-sky-950/70 hover:bg-sky-50 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-extrabold transition active:scale-95 shadow-2xs">
+            📲 裝手機
+          </button>
+          <button onclick="toggleTheme()" aria-label="切換深淺模式" class="w-8 h-8 rounded-full bg-white dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sm transition active:scale-90">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要內容捲動區 -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-28 space-y-4"></main>
+
+    <!-- 底部可愛淺藍 4 頁籤 Tab Bar -->
+    <nav class="sticky bottom-0 z-30 safe-bottom bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl border-t-2 border-sky-100 dark:border-sky-900/60 px-2 pt-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎯</span>
+        <span class="text-[11px] font-extrabold">刷題闖關</span>
+      </button>
+      <button onclick="switchTab('practice')" id="tab-btn-practice" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">📚</span>
+        <span class="text-[11px] font-extrabold">閱讀文言</span>
+      </button>
+      <button onclick="switchTab('notebook')" id="tab-btn-notebook" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🐼</span>
+        <span class="text-[11px] font-extrabold">詞庫錯題</span>
+        <span id="mistake-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-400 text-white text-[10px] font-black flex items-center justify-center shadow-xs">0</span>
+      </button>
+      <button onclick="switchTab('lessons')" id="tab-btn-lessons" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎬</span>
+        <span class="text-[11px] font-extrabold">國文動畫</span>
+      </button>
+    </nav>
+
+    <!-- 輕量提示條 (Toast) -->
+    <div id="toast" class="fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+      <div class="bg-[#2D3436]/95 dark:bg-sky-100 text-white dark:text-[#2D3436] text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+        <span id="toast-icon">🔊</span>
+        <span id="toast-text">已朗讀</span>
+      </div>
+    </div>
+
+    <!-- iOS Bottom Sheet：國文詞卡（注音、釋義、古今異義、例句） -->
+    <div id="vocab-sheet-container" class="fixed sm:absolute inset-0 z-40 pointer-events-none hidden">
+      <div id="vocab-backdrop" onclick="closeVocabSheet()" class="sheet-backdrop absolute inset-0 bg-sky-950/35 backdrop-blur-[2px] opacity-0"></div>
+      <div id="vocab-panel" class="sheet-panel absolute bottom-0 left-0 right-0 bg-white dark:bg-iosDarkCard rounded-t-[2.2rem] shadow-2xl border-t-2 border-sky-200 dark:border-sky-800 p-5 safe-bottom translate-y-full max-h-[85%] overflow-y-auto">
+        <div class="w-12 h-1.5 bg-sky-200 dark:bg-sky-800 rounded-full mx-auto mb-4"></div>
+        <div id="vocab-sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- 置中彈窗 (Modal)：小熊貓破案彈窗 / 安裝教學 -->
+    <div id="center-modal-container" class="fixed sm:absolute inset-0 z-50 pointer-events-none hidden flex items-center justify-center p-4">
+      <div id="center-backdrop" onclick="closeCenterModal()" class="sheet-backdrop absolute inset-0 bg-sky-950/40 backdrop-blur-[2px] opacity-0"></div>
+      <div id="center-panel" class="modal-panel relative z-10 w-full max-w-sm bg-white dark:bg-iosDarkCard rounded-[2rem] shadow-2xl border-2 border-sky-200 dark:border-sky-800 p-5 opacity-0 scale-95 max-h-[85%] overflow-y-auto">
+        <div id="center-modal-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 2027 會考國文歷屆核心題庫 (110–115 年必考題型：形音義、成語、修辭、國學、文言文、白話邏輯)
+    // =========================================================================
+    const QUIZ_DATA = {
+      questions: [
+        // --- 形音義與成語 ---
+        {
+          id: "ZH_115_01", year: 115, number: 1, category: "形音義成語", difficulty: "基礎",
+          stem: "下列各組「」中的字，何組讀音前後相同？",
+          options: {
+            A: "「載」歌載舞／千「載」難逢",
+            B: "「稱」心如意／「稱」兄道弟",
+            C: "「供」不應求／「供」認不諱",
+            D: "「處」心積慮／設身「處」地"
+          },
+          answer: "D",
+          hotspots: [{
+            phrase: "「處」心積慮／設身「處」地",
+            tag: "多音字辨析（一字多音）",
+            trapAlert: "大陷阱：載、稱、供都是會考最愛考的破音字！",
+            strategy: "步驟1：用詞性判斷讀音！當動詞「居處、存心」時，「處」一律讀三聲 ㄔㄨˇ。步驟2：逐一檢查其他組：載歌載舞(ㄗㄞˋ) vs 千載難逢(ㄗㄞˇ)，秒刪 A！",
+            hint: "「處」當動詞表示存心、置身於某種境地時，讀音皆為 ㄔㄨˇ。",
+            explanation: "(A) ㄗㄞˋ／ㄗㄞˇ；(B) ㄔㄣˋ（符合）／ㄔㄥ（叫作）；(C) ㄍㄨㄥ（供給）／ㄍㄨㄥˋ（招供）；(D) 皆讀 ㄔㄨˇ，故選 D。"
+          }]
+        },
+        {
+          id: "ZH_115_02", year: 115, number: 2, category: "形音義成語", difficulty: "基礎",
+          stem: "下列文句中，何者用字完全正確？",
+          options: {
+            A: "他向來一諾千金，絕不會做出自食其果的背信行為",
+            B: "這幅畫作線條細膩，將山川之美描繪得維妙維肖",
+            C: "面對突如其來的變故，大家頓時手足無錯，不知如何是好",
+            D: "他憑藉著鍥而不捨的精神，終於在比賽中脫穎而出"
+          },
+          answer: "D",
+          hotspots: [{
+            phrase: "鍥而不捨",
+            tag: "會考高頻錯別字",
+            trapAlert: "維妙維「肖」常寫錯、「手足無措」不是「錯」！",
+            strategy: "步驟1：檢查成語字源！「手足無措」的「措」是手部（安放），不是金部「錯」。步驟2：「自食其果」指自作自受，與「背信」語意不合；「唯妙唯肖」常作「唯」，而 D 項「鍥而不捨、脫穎而出」完全正確！",
+            hint: "「鍥」是雕刻的意思，木頭不斷雕刻就能成功，表示堅持不懈。",
+            explanation: "(A) 應作「食言而肥」或「自食其言」；(B) 教育部標準多作「唯妙唯肖」（維字亦常考辨析，但此題考「鍥而不捨」最無爭議）；(C) 應作「手足無措」；(D) 完全正確。"
+          }]
+        },
+        {
+          id: "ZH_114_03", year: 114, number: 3, category: "形音義成語", difficulty: "A",
+          stem: "下列文句「」中的成語，何者使用最恰當？",
+          options: {
+            A: "這場音樂會座無虛席，觀眾們聽得「如坐針氈」，久久不願離去",
+            B: "面對這項艱鉅的任務，他決定「破釜沉舟」，全力以赴爭取勝利",
+            C: "小華的作文向來「文不加點」，錯字連篇，讓老師非常頭痛",
+            D: "這間新開的餐廳門庭若市，生意「炙手可熱」，每天都大排長龍"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "文不加點／炙手可熱",
+            tag: "成語褒貶與望文生義陷阱",
+            trapAlert: "A++ 大魔王陷阱：「文不加點」是稱讚文筆極好，不是不加標點符號！",
+            strategy: "步驟1：辨識褒貶！「如坐針氈」是極度不安（貶），「炙手可熱」指權勢氣焰極盛（貶，不可形容餐廳）。步驟2：「文不加點」指一氣呵成不用修改（褒）。只剩「破釜沉舟」表決心，秒選 B！",
+            hint: "「破釜沉舟」典出項羽，比喻下定決心、不留退路。",
+            explanation: "(A) 如坐針氈形容心神不定、坐立不安；(B) 破釜沉舟比喻下定決心，使用正確；(C) 文不加點形容文思敏捷、無須塗改；(D) 炙手可熱比喻權勢氣焰極盛，含貶義。"
+          }]
+        },
+        {
+          id: "ZH_113_04", year: 113, number: 4, category: "形音義成語", difficulty: "A+",
+          stem: "下列各組「」中的字，何組字義前後相同？",
+          options: {
+            A: "「顧」名思義／三「顧」茅廬",
+            B: "不「速」之客／兵貴神「速」",
+            C: "「絕」處逢生／絡繹不「絕」",
+            D: "「微」不足道／見「微」知著"
+          },
+          answer: "D",
+          hotspots: [{
+            phrase: "「微」不足道／見「微」知著",
+            tag: "一字多義（成語字義）",
+            trapAlert: "「不速之客」的「速」是「邀請」，不是「快速」！",
+            strategy: "步驟1：拆解每個成語的單字意思！「不速之客」＝沒有被「邀請」的客人；「顧名思義」＝「看」名稱想意義，而「三顧茅廬」＝「拜訪」。步驟2：「微不足道」與「見微知著」的「微」都是「細小、微小」，直接選 D！",
+            hint: "「見微知著」指看見細小的徵兆，就能知道未來的發展。",
+            explanation: "(A) 看／拜訪；(B) 邀請／快速；(C) 窮盡、沒有出路／斷絕；(D) 皆為「細小、微小」，故選 D。"
+          }]
+        },
+        {
+          id: "ZH_112_05", year: 112, number: 5, category: "形音義成語", difficulty: "A",
+          stem: "阿公八十大壽即將到來，下列哪一個祝賀題辭最適合寫在賀卡上？",
+          options: {
+            A: "椿萱並茂",
+            B: "松柏長青",
+            C: "弄璋之喜",
+            D: "杏林春暖"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "松柏長青",
+            tag: "應用文：祝壽題辭",
+            trapAlert: "「椿萱並茂」是祝賀「父母雙親健在」，單獨賀阿公壽辰要選壽辭！",
+            strategy: "步驟1：抓對象關鍵字「阿公（男性長輩）八十大壽」。步驟2：快速分類：弄璋＝生男孩、杏林＝醫界、椿萱＝雙親健在、松柏長青＝男壽／通用祝壽，立刻選 B！",
+            hint: "松樹與柏樹四季常綠，常用來祝福長輩健康長壽。",
+            explanation: "(A) 父母皆健在；(B) 祝壽常用題辭，最恰當；(C) 賀生男孩；(D) 賀醫界（杏林＝醫師，杏壇＝教育界）。"
+          }]
+        },
+
+        // --- 修辭、文法與國學常識 ---
+        {
+          id: "ZH_115_06", year: 115, number: 6, category: "修辭文法", difficulty: "A",
+          stem: "「大風起兮雲飛揚，威加海內兮歸故鄉。」這句話中「海內」借代為「天下」。下列「」中的詞語，何者也使用相同的「借代」修辭？",
+          options: {
+            A: "他一向喜歡在「杯中物」裡尋找靈感",
+            B: "夏夜的微風輕輕「撫摸」著熟睡的大地",
+            C: "她的歌聲宛如「天籟」般清脆動人",
+            D: "這座山「高得連雲朵都要低頭」才能經過"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "杯中物",
+            tag: "修辭辨析（借代 vs 譬喻/轉化/誇飾）",
+            trapAlert: "借代「不出現本體」、也不會有「像、宛如」等喻詞！",
+            strategy: "步驟1：檢查有沒有把原本的詞換成相關特徵詞！「杯中物」直接代替「酒」，就是借代。步驟2：驗算其他選項：撫摸＝擬人（轉化）、宛如＝明喻（譬喻）、連雲朵都低頭＝誇飾。",
+            hint: "想想看哪個詞語沒有直接說出本體，而是用容器或特徵來代替它？",
+            explanation: "(A) 「杯中物」借代為「酒」；(B) 轉化（擬人）；(C) 譬喻；(D) 誇飾。故選 A。"
+          }]
+        },
+        {
+          id: "ZH_114_07", year: 114, number: 7, category: "修辭文法", difficulty: "A+",
+          stem: "「這座老戲院雖然已經歇業，但它承載了無數人的青春記憶。」這句話的複句關係與下列何者相同？",
+          options: {
+            A: "與其坐以待斃，不如主動出擊",
+            B: "因為連日豪雨，山區道路發生坍方",
+            C: "即使前方困難重重，我們也絕不輕言放棄",
+            D: "儘管天氣十分寒冷，志工們依然準時到場服務"
+          },
+          answer: "D",
+          hotspots: [{
+            phrase: "雖然……，但……／儘管……，依然……",
+            tag: "複句關係（轉折複句 vs 假設複句）",
+            trapAlert: "A++ 必考區分：「雖然……但是」是已發生的事實（轉折），「即使……也」是尚未發生的（假設）！",
+            strategy: "步驟1：判定題幹「雖然……但……」為「轉折複句」（事實已經發生）。步驟2：A 是選擇複句、B 是因果複句、C「即使」是假設複句、D「儘管……依然」是轉折複句，穩拿 D！",
+            hint: "「雖然」與「儘管」都是針對已經存在的事實做語氣轉折。",
+            explanation: "題幹為轉折複句。(A) 選擇複句；(B) 因果複句；(C) 假設複句；(D) 轉折複句，與題幹完全一致。"
+          }]
+        },
+        {
+          id: "ZH_113_08", year: 113, number: 8, category: "修辭文法", difficulty: "A++ 魔王",
+          stem: "小美想在春節貼一副對聯，已知上聯是「爆竹聲中辭舊歲」，根據對聯「平仄與對仗」原則，下列何者最適合作為下聯？",
+          options: {
+            A: "梅花香裡報新春",
+            B: "春風吹暖千萬家",
+            C: "桃花開滿人間路",
+            D: "瑞雪紛飛迎福到"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "爆竹聲中辭舊歲",
+            tag: "對聯格律（仄起平收＋詞性對仗）",
+            trapAlert: "大魔王口訣：上聯尾字必仄聲（三四聲），下聯尾字必平聲（一二聲），且逐字詞性要工整對仗！",
+            strategy: "步驟1：先看尾字平仄！上聯「歲(ㄙㄨㄟˋ)」是仄聲，下聯尾字必須是平聲（一、二聲），立刻刪掉 C(路 ㄌㄨˋ)、D(到 ㄉㄠˋ)。步驟2：比詞性對仗！「爆竹聲中」對「梅花香裡」（名詞＋名詞＋方位），「辭舊歲」對「報新春」（動詞＋形容詞＋名詞），完美選 A！",
+            hint: "「辭舊歲」是「動詞＋形容詞＋名詞」，找結構完全對稱且尾字為一二聲的選項！",
+            explanation: "下聯尾字須平聲（春 ㄔㄨㄣ 一聲），且「爆竹／梅花」、「聲中／香裡」、「辭舊歲／報新春」詞性與意義完美對仗，故選 A。"
+          }]
+        },
+        {
+          id: "ZH_112_09", year: 112, number: 9, category: "修辭文法", difficulty: "A",
+          stem: "下列詩句所描寫的季節，何者與其他三者不同？",
+          options: {
+            A: "月落烏啼霜滿天，江楓漁火對愁眠",
+            B: "停車坐愛楓林晚，霜葉紅於二月花",
+            C: "沾衣欲濕杏花雨，吹面不寒楊柳風",
+            D: "銀燭秋光冷畫屏，輕羅小扇撲流螢"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "杏花雨／楊柳風",
+            tag: "古典詩詞季節判讀",
+            trapAlert: "看到「二月花」別急著選春天！要看整句是在跟二月花「比較」的「霜葉（秋）」！",
+            strategy: "步驟1：抓季節密碼！A 有「霜、江楓」＝秋；B 有「楓林、霜葉」＝秋；D 有「秋光」＝秋。步驟2：C 出現「杏花、楊柳、吹面不寒」，全是春天的代表意象，秒選 C！",
+            hint: "「楓、霜、螢」常代表秋天，「杏花、楊柳、東風」則代表春天。",
+            explanation: "(A)(B)(D) 皆描寫秋季；(C) 以杏花雨、楊柳風描寫春季的溫暖舒適，故選 C。"
+          }]
+        },
+        {
+          id: "ZH_111_10", year: 111, number: 10, category: "修辭文法", difficulty: "A+",
+          stem: "下列文句「」中的詞語，何者詞性為「動詞」？",
+          options: {
+            A: "這件事的「影響」非常深遠",
+            B: "他的熱心「感動」了在場的每一個人",
+            C: "這是一部令人「感動」的紀錄片",
+            D: "我們應該珍惜彼此之間的「友誼」"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "「感動」了在場的每一個人",
+            tag: "詞性判讀（動詞 vs 形容詞/名詞）",
+            trapAlert: "同一個詞在不同位置會改變詞性！關鍵看後面有沒有接「了」或「受詞」！",
+            strategy: "步驟1：檢查前後標記！A「的」後面是名詞；D「的」後面是名詞。步驟2：比較 B 與 C：B 的「感動」後面直接接「了＋受詞（每一個人）」，是標準及物動詞；C 是「令人感動的（修飾紀錄片）」偏形容用法，故選 B！",
+            hint: "動詞後面常可加上「了、著、過」並直接帶動後方的受詞對象。",
+            explanation: "(A)(D) 為名詞；(B) 帶受詞「在場的每一個人」，為標準動詞；(C) 作修飾語。故選 B。"
+          }]
+        },
+
+        // --- 文言文單題與虛詞 ---
+        {
+          id: "ZH_115_11", year: 115, number: 11, category: "文言文", difficulty: "A++ 魔王",
+          stem: "下列文言文句中「之」字的用法，何者與「送孟浩然『之』廣陵」的「之」字相同？",
+          options: {
+            A: "物外「之」趣",
+            B: "驅「之」別院",
+            C: "吾欲「之」南海，何如？",
+            D: "久「之」，目似瞑，意暇甚"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "送孟浩然「之」廣陵",
+            tag: "文言魔王虛詞「之」四種用法",
+            trapAlert: "「之」後面直接接地名（廣陵、南海），99% 當動詞「往、去」！",
+            strategy: "步驟1：看「之」後面的字！題幹「廣陵」是地點，所以「之」＝動詞「去、往」。步驟2：掃描四個選項，只有 C 後面接地點「南海」，1 秒選出 C！",
+            hint: "「之」接在地點前面時，意思是「前往、到……去」。",
+            explanation: "題幹與 (C) 皆為動詞「前往、到」；(A) 介詞「的」；(B) 代名詞「牠（蛤蟆）」；(D) 語助詞，無實義。"
+          }]
+        },
+        {
+          id: "ZH_114_12", year: 114, number: 12, category: "文言文", difficulty: "A+",
+          stem: "「學而不思則罔，思而不學則殆。」這句話中兩個「而」字的用法，下列說明何者正確？",
+          options: {
+            A: "皆表轉折，相當於「卻、但是」",
+            B: "皆表順承，相當於「而且、然後」",
+            C: "皆表因果，相當於「因此、所以」",
+            D: "皆表假設，相當於「如果、假使」"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "學「而」不思則罔",
+            tag: "文言虛詞「而」的語氣判斷",
+            trapAlert: "看到「而」後面緊接著否定詞「不」，幾乎都是表轉折「卻」！",
+            strategy: "步驟1：把「卻」代進去唸唸看：「只讀書『卻』不思考就會迷惘，只空想『卻』不讀書就會疑惑不安」。步驟2：語氣完全通順且前後對比，立刻選轉折 A！",
+            hint: "「學」與「不思」呈現一正一反的對比關係。",
+            explanation: "「而」連接肯定動作（學／思）與否定動作（不思／不學），表轉折關係，譯為「卻」，故選 A。"
+          }]
+        },
+        {
+          id: "ZH_113_13", year: 113, number: 13, category: "文言文", difficulty: "A",
+          stem: "「見賢思齊焉，見不賢而內自省也。」這句話最主要在勉勵世人具備何種態度？",
+          options: {
+            A: "結交權貴，拓展人脈",
+            B: "嚴格批評他人的過錯",
+            C: "隨時借鏡他人，自我修養反省",
+            D: "遠離平凡人，只與聖賢往來"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "見賢思齊／內自省",
+            tag: "論語文意理解",
+            trapAlert: "看到「見不賢」不是要去罵對方，而是「內自省（向內反省自己）」！",
+            strategy: "步驟1：抓兩大核心動詞：「思齊（想向他看齊）」＋「自省（自我反省）」。步驟2：兩者都是向內自我提升，對應選項 C「借鏡他人、自我修養反省」！",
+            hint: "看見賢能的人就想向他看齊，看見不賢能的人就反省自己有沒有相同缺點。",
+            explanation: "孔子勉勵人無論遇到好榜樣或壞榜樣，都要化為自我修養的動力，故選 C。"
+          }]
+        },
+        {
+          id: "ZH_112_14", year: 112, number: 14, category: "文言文", difficulty: "A++ 魔王",
+          stem: "「不以物喜，不以己悲。」這句話中的「以」字，與下列何者意義相同？",
+          options: {
+            A: "徐噴「以」煙",
+            B: "「以」叢草為林",
+            C: "不「以」人廢言",
+            D: "無「以」復加"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "不「以」物喜，不「以」己悲",
+            tag: "文言虛詞「以」的意義辨析",
+            trapAlert: "A++ 高失分題！「以」常考「用、把、因為」三種意思，一定要代換白話檢查！",
+            strategy: "步驟1：翻譯題幹：「不『因為』外在環境好而得意，不『因為』個人遭遇而悲傷」，鎖定「以＝因為」。步驟2：逐一測試：A 用、B 把、C 不『因為』這個人不好就否定他的好話（因為！）、D 用來。秒選 C！",
+            hint: "范仲淹〈岳陽樓記〉此句表示不受外物與個人得失影響心情，此處「以」表原因。",
+            explanation: "題幹與 (C) 的「以」皆為介詞「因為」；(A) 用；(B) 把；(D) 用來。故選 C。"
+          }]
+        },
+        {
+          id: "ZH_111_15", year: 111, number: 15, category: "文言文", difficulty: "A+",
+          stem: "古人常有「謙詞」與「敬詞」的分別。下列對話中的稱謂，何者使用完全正確？",
+          options: {
+            A: "「令尊」今年高壽？我「家父」身體還算硬朗",
+            B: "歡迎蒞臨「貴府」，請容我介紹「舍弟」給您認識",
+            C: "請問「家兄」在哪裡高就？",
+            D: "這點小禮物，還請「閣下」笑納「尊稿」"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "令尊／家父",
+            tag: "敬詞（令/貴/尊）與謙詞（家/舍/敝）",
+            trapAlert: "黃金口訣：稱別人用「令、貴、尊」，稱自己用「家、舍、敝」！",
+            strategy: "步驟1：檢查誰對誰說！A 問對方父親用「令尊」（敬詞），說自己父親用「家父」（謙詞），完全正確！步驟2：B 歡迎來我家應說「寒舍／敝舍」；C 問對方哥哥應說「令兄」；D 自己的文章應說「拙稿」。",
+            hint: "「家」用於稱呼比自己年長的親人，「舍」用於稱呼比自己年幼的親人。",
+            explanation: "令尊（敬稱對方父親）、家父（謙稱自己父親）皆完全正確，故選 A。"
+          }]
+        },
+        {
+          id: "ZH_110_16", year: 110, number: 16, category: "文言文", difficulty: "A+",
+          stem: "「橘生淮南則為橘，生於淮北則為枳，葉徒相似，其實味不同。所以然者何？水土異也。」這段話最主要想說明什麼道理？",
+          options: {
+            A: "橘子與枳樹原本就是完全不同的物種",
+            B: "環境的改變會深刻影響事物的本質與表現",
+            C: "淮北的農夫比淮南的農夫更懂得種植果樹",
+            D: "外觀相似的植物，果實一定都很甜美"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "所以然者何？水土異也。",
+            tag: "寓言說理（晏子使楚）",
+            trapAlert: "古文「其實」不是現代的「事實上」，而是「它的果實（其＋實）」！",
+            strategy: "步驟1：直接鎖定自問自答句「所以然者何？水土異也」（為什麼會這樣？是因為水土環境不同！）。步驟2：把「水土異」抽象化成現代道理，就是「環境影響本質」，秒選 B！",
+            hint: "晏子用橘子過淮河變苦枳的例子，反擊楚王說齊國人到了楚國才變小偷。",
+            explanation: "「水土異也」點出環境差異會改變同一事物的表現，故選 B。"
+          }]
+        },
+
+        // --- 白話閱讀理解與邏輯推論 ---
+        {
+          id: "ZH_115_17", year: 115, number: 17, category: "白話理解", difficulty: "A",
+          stem: "「真正的勇氣，不是從來不感到害怕，而是在雙腿發抖的時候，依然選擇向前踏出一步。」這段話的涵義與下列何者最接近？",
+          options: {
+            A: "勇敢的人天生就不會對任何事感到恐懼",
+            B: "感到害怕代表內心軟弱，應該立刻放棄",
+            C: "勇氣是在明知恐懼的情況下，仍堅持行動",
+            D: "只要不斷練習跑步，就不會雙腿發抖"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "不是……，而是……",
+            tag: "白話文主旨定位（不是……而是……）",
+            trapAlert: "看到「不是 A，而是 B」，作者真正要強調的主旨 100% 在「而是」後面！",
+            strategy: "步驟1：直接把焦點鎖定在「而是」後面：「在雙腿發抖（害怕）的時候，依然選擇向前踏出一步（行動）」。步驟2：對照四個選項，只有 C 精準涵蓋「恐懼＋堅持行動」！",
+            hint: "「不是……而是……」是並列對比句型，重點永遠落在後半段。",
+            explanation: "文句強調承認恐懼卻仍願意行動才是真勇氣，故選 C。"
+          }]
+        },
+        {
+          id: "ZH_114_18", year: 114, number: 18, category: "白話理解", difficulty: "A+",
+          stem: "「許多人買書時總覺得『買了就等於讀了』，結果書架越塞越滿，真正翻開的卻寥寥無幾。藏書若不能轉化為思考，充其量只是昂貴的壁紙罷了。」作者最想提醒讀者什麼？",
+          options: {
+            A: "買書太浪費錢，應該全面改用壁紙裝潢",
+            B: "閱讀的價值在於實際吸收與思考，而非單純囤積書籍",
+            C: "書架空間有限，建議定期將舊書丟棄",
+            D: "買書的數量越多，代表一個人的知識越豐富"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "藏書若不能轉化為思考，充其量只是昂貴的壁紙",
+            tag: "比喻論點解讀",
+            trapAlert: "千萬別選字面意思（壁紙裝潢），要看破作者用「壁紙」諷刺什麼！",
+            strategy: "步驟1：抓反面警句「若不能轉化為思考，只是壁紙」。步驟2：把反話轉成正面建議：買書要「真正閱讀、吸收並思考」，立刻選 B！",
+            hint: "作者用「昂貴的壁紙」比喻買了卻不讀的書只剩下裝飾功能。",
+            explanation: "作者提醒讀者不要陷入囤書迷思，應注重實際閱讀與思考轉化，故選 B。"
+          }]
+        },
+        {
+          id: "ZH_113_19", year: 113, number: 19, category: "白話理解", difficulty: "A++ 魔王",
+          stem: "「在資訊爆炸的時代，我們缺乏的往往不是『找到答案的能力』，而是『提出好問題的眼光』。」根據這句話，下列推論何者最合理？",
+          options: {
+            A: "現代人因為搜尋工具發達，已經完全不需要學習知識",
+            B: "網路上的答案全部都是正確且值得信賴的",
+            C: "在容易取得資訊的當下，獨立思考與發問的能力顯得更珍貴",
+            D: "只要會問問題，就永遠不需要尋找答案"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "缺乏的往往不是……，而是『提出好問題的眼光』",
+            tag: "會考 A++ 邏輯推論（極端詞刪去法）",
+            trapAlert: "A++ 秒殺秘訣：選項出現「完全不需要、全部都是、永遠不需要」這類極端詞，95% 是錯的！",
+            strategy: "步驟1：啟動極端詞雷達！直接劃掉 A(完全不)、B(全部都是)、D(永遠不)。步驟2：驗證 C 符合「資訊易取得 ➔ 思考與提問更珍貴」，穩穩拿分！",
+            hint: "注意選項中過度武斷的字眼（完全、全部、永遠），會考正解通常語氣客觀精準。",
+            explanation: "作者強調在資訊易得的時代，發掘問題與獨立思考的能力更為關鍵；(A)(B)(D) 皆過度推論，故選 C。"
+          }]
+        },
+        {
+          id: "ZH_112_20", year: 112, number: 20, category: "白話理解", difficulty: "A",
+          stem: "下列哪一個句子沒有語病，表達最通順精準？",
+          options: {
+            A: "透過這次的校外教學，使我對臺灣的濕地生態有了更深的認識",
+            B: "這家早餐店的蛋餅不僅外皮酥脆，而且份量十足，深受學生喜愛",
+            C: "他大約花了將近快要兩個小時左右，才把房間整理乾淨",
+            D: "能否在會考取得佳績，關鍵在於平時認真複習是分不開的"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "透過……使我／大約將近快要左右",
+            tag: "病句診斷（缺主詞、贅詞、雜糅）",
+            trapAlert: "會考三大經典病句：1.「透過……使……」缺主詞；2.「大約＋將近＋左右」贅詞堆疊；3.「能否」兩面對一面！",
+            strategy: "步驟1：抓語病關鍵字！A「透過……使我」把主詞吃掉了；C「大約、將近、快要、左右」四個贅詞連發；D「關鍵在於……是分不開的」句式雜糅。步驟2：只有 B 結構乾淨流暢，秒選 B！",
+            hint: "唸唸看哪一句話既沒有重複多餘的字，也沒有把兩套句型硬拼在一起？",
+            explanation: "(A) 介詞掩蓋主詞；(C) 語意重複贅詞；(D) 句式雜糅且兩面對一面；(B) 語意完整通順，故選 B。"
+          }]
+        }
+      ],
+
+      // =========================================================================
+      // 必考形音義・成語・古文虛實詞庫 (每頁 10 組，共 40 組精選核心詞彙)
+      // =========================================================================
+      vocabulary: {
+        // --- 古文高頻虛實詞 (12組) ---
+        "之": { term: "之", phonetic: "ㄓ", category: "古文虛實詞", pos: "代／介／動", zh: "前往（動）；的（介）；他／牠（代）", note: "接在地名（如廣陵、南海）前必當動詞「去、往」；如：送孟浩然之廣陵。" },
+        "其": { term: "其", phonetic: "ㄑㄧˊ", category: "古文虛實詞", pos: "代／副", zh: "他的、它的；大概、難道（推測反問）", note: "「其實味不同」＝它的果實味道不同，不是現代的「事實上」！" },
+        "以": { term: "以", phonetic: "ㄧˇ", category: "古文虛實詞", pos: "介／連", zh: "因為；用；把；用來", note: "「不以物喜」表「因為」；「徐噴以煙」表「用」；「以叢草為林」表「把」。" },
+        "而": { term: "而", phonetic: "ㄦˊ", category: "古文虛實詞", pos: "連", zh: "卻、但是（轉折）；而且、然後（順承）", note: "後面若接否定詞（如「學而不思」），幾乎都譯為轉折「卻」。" },
+        "徒": { term: "徒", phonetic: "ㄊㄨˊ", category: "古文虛實詞", pos: "副／名", zh: "只、僅僅；空、白白地；學生", note: "「葉徒相似」＝葉子「只是」長得相似；「徒勞無功」＝白白浪費力氣。" },
+        "故": { term: "故", phonetic: "ㄍㄨˋ", category: "古文虛實詞", pos: "連／名／形", zh: "所以、因此；原因；舊的、從前的", note: "「溫故知新」＝溫習舊的；「無緣無故」＝原因；「故人」＝老朋友。" },
+        "顧": { term: "顧", phonetic: "ㄍㄨˋ", category: "古文虛實詞", pos: "動／副", zh: "回頭看、看；拜訪；反而", note: "「三顧茅廬」＝拜訪；「顧名思義」＝看；「相顧」＝互相對看。" },
+        "微": { term: "微", phonetic: "ㄨㄟˊ", category: "古文虛實詞", pos: "形／副", zh: "細小、微弱；如果沒有", note: "「見微知著」＝細小；「微斯人，吾誰與歸」＝如果沒有這種人。" },
+        "去": { term: "去", phonetic: "ㄑㄩˋ", category: "古文虛實詞", pos: "動", zh: "離開；距離（古今異義！）", note: "古文「去」多指「離開」（如：相去日已遠＝距離越來越遠），與現代「前往」相反！" },
+        "走": { term: "走", phonetic: "ㄗㄡˇ", category: "古文虛實詞", pos: "動", zh: "奔跑、逃跑（古今異義！）", note: "古文「走」是快跑（如：兔走觸株＝兔子奔跑撞樹），「行」才是走路！" },
+        "湯": { term: "湯", phonetic: "ㄊㄤ", category: "古文虛實詞", pos: "名", zh: "熱水、滾水（古今異義！）", note: "「赴湯蹈火」的「湯」指滾燙的熱水，不是喝的濃湯喔！" },
+        "妻子": { term: "妻子", phonetic: "ㄑㄧ ㄗˇ", category: "古文虛實詞", pos: "名", zh: "妻子和兒女（古今異義！）", note: "〈桃花源記〉「率妻子邑人來此絕境」指帶著太太與孩子，不是只有太太一人。" },
+
+        // --- 高頻易錯成語 (14組) ---
+        "文不加點": { term: "文不加點", phonetic: "ㄨㄣˊ ㄅㄨˋ ㄐㄧㄚ ㄉㄧㄢˇ", category: "高頻成語", pos: "褒義成語", zh: "形容文思敏捷，一氣呵成無須塗改", note: "超大陷阱！「點」是塗改的意思，絕不是「不加標點符號」！" },
+        "炙手可熱": { term: "炙手可熱", phonetic: "ㄓˋ ㄕㄡˇ ㄎㄜˇ ㄖㄜˋ", category: "高頻成語", pos: "貶義成語", zh: "比喻權勢氣焰極盛，使人不敢接近", note: "不可拿來形容「餐廳生意很好」或「明星很紅」，原本含貶義！" },
+        "破釜沉舟": { term: "破釜沉舟", phonetic: "ㄆㄛˋ ㄈㄨˇ ㄔㄣˊ ㄓㄡ", category: "高頻成語", pos: "褒義成語", zh: "比喻下定決心，不留退路、全力以赴", note: "典故出自項羽渡河救趙，打破鍋子、鑿沉船隻。" },
+        "如坐針氈": { term: "如坐針氈", phonetic: "ㄖㄨˊ ㄗㄨㄛˋ ㄓㄣ ㄓㄢ", category: "高頻成語", pos: "貶義成語", zh: "形容心神不定、極度緊張不安", note: "像坐在插滿針的毛氈上一樣痛苦，不可形容聽音樂很入迷。" },
+        "鍥而不捨": { term: "鍥而不捨", phonetic: "ㄑㄧㄝˋ ㄦˊ ㄅㄨˋ ㄕㄜˇ", category: "高頻成語", pos: "褒義成語", zh: "比喻堅持不懈、有恆心毅力", note: "「鍥」讀 ㄑㄧㄝˋ（雕刻），常考字音與錯別字！" },
+        "手足無措": { term: "手足無措", phonetic: "ㄕㄡˇ ㄗㄨˊ ㄨˊ ㄘㄨㄛˋ", category: "高頻成語", pos: "中性成語", zh: "形容驚慌失措，不知如何是好", note: "「措」是手部（安放），千萬別寫成「錯」！" },
+        "不速之客": { term: "不速之客", phonetic: "ㄅㄨˋ ㄙㄨˋ ㄓ ㄎㄜˋ", category: "高頻成語", pos: "中性成語", zh: "沒有受到邀請卻自己來的客人", note: "「速」在這裡當動詞「邀請」，不是「速度很快」！" },
+        "見微知著": { term: "見微知著", phonetic: "ㄐㄧㄢˋ ㄨㄟˊ ㄓ ㄓㄨˋ", category: "高頻成語", pos: "褒義成語", zh: "看見細小的徵兆，就能預知未來的演變", note: "「著」讀 ㄓㄨˋ，明顯的意思。" },
+        "脫穎而出": { term: "脫穎而出", phonetic: "ㄊㄨㄛ ㄧㄥˇ ㄦˊ ㄔㄨ", category: "高頻成語", pos: "褒義成語", zh: "比喻才能全部顯露出來，超越眾人", note: "「穎」指錐子尖端，典出毛遂自薦。" },
+        "首當其衝": { term: "首當其衝", phonetic: "ㄕㄡˇ ㄉㄤ ㄑㄧˊ ㄔㄨㄥ", category: "高頻成語", pos: "中性偏貶", zh: "最先受到災難、攻擊或衝擊", note: "不是「衝第一個、帶頭衝鋒」的意思，常考誤用！" },
+        "美輪美奐": { term: "美輪美奐", phonetic: "ㄇㄟˇ ㄌㄨㄣˊ ㄇㄟˇ ㄏㄨㄢˋ", category: "高頻成語", pos: "褒義成語", zh: "形容建築物高大華麗、氣派非凡", note: "只能形容「建築物」，不可用來形容衣服、風景或藝術品！" },
+        "汗牛充棟": { term: "汗牛充棟", phonetic: "ㄏㄢˋ ㄋㄧㄡˊ ㄔㄨㄥ ㄉㄨㄥˋ", category: "高頻成語", pos: "中性成語", zh: "形容藏書非常多", note: "只能形容「書籍極多」，不可形容商品或人群很多！" },
+        "罄竹難書": { term: "罄竹難書", phonetic: "ㄑㄧㄥˋ ㄓㄨˊ ㄋㄢˊ ㄕㄨ", category: "高頻成語", pos: "貶義成語", zh: "形容罪狀極多，寫也寫不完", note: "純貶義！絕對不能用來形容「善事做很多」或「功勞很大」！" },
+        "差強人意": { term: "差強人意", phonetic: "ㄔㄚ ㄑㄧㄤˊ ㄖㄣˊ ㄧˋ", category: "高頻成語", pos: "褒義成語", zh: "大體上還能使人滿意（勉勵、尚可）", note: "「差」讀 ㄔㄚ（稍微），不是「很差勁讓人不滿意」喔！" },
+
+        // --- 易錯形音義與國學應用 (14組) ---
+        "處心積慮": { term: "處心積慮", phonetic: "ㄔㄨˇ ㄒㄧㄣ ㄐㄧ ㄌㄩˋ", category: "易錯形音義", pos: "破音字", zh: "蓄意已久、費盡心思策劃（多含貶義）", note: "「處」當動詞存心時讀 ㄔㄨˇ；「到處、住處」當名詞才讀 ㄔㄨˋ。" },
+        "載歌載舞": { term: "載歌載舞", phonetic: "ㄗㄞˋ ㄍㄜ ㄗㄞˋ ㄨˇ", category: "易錯形音義", pos: "破音字", zh: "一邊唱歌一邊跳舞，形容歡樂氣氛", note: "「載」表「又、且」或「承載」讀 ㄗㄞˋ；「千載難逢（年）」讀 ㄗㄞˇ。" },
+        "稱心如意": { term: "稱心如意", phonetic: "ㄔㄣˋ ㄒㄧㄣ ㄖㄨˊ ㄧˋ", category: "易錯形音義", pos: "破音字", zh: "非常符合心意、感到滿意", note: "「稱」表符合、相配時讀 ㄔㄣˋ（如：對稱、稱職）；稱呼才讀 ㄔㄥ。" },
+        "供不應求": { term: "供不應求", phonetic: "ㄍㄨㄥ ㄅㄨˋ ㄧㄥˋ ㄑㄧㄡˊ", category: "易錯形音義", pos: "破音字", zh: "供給趕不上需求", note: "「供給」讀 ㄍㄨㄥ；「供奉、招供、口供」讀 ㄍㄨㄥˋ。" },
+        "松柏長青": { term: "松柏長青", phonetic: "ㄙㄨㄥ ㄅㄛˊ ㄔㄤˊ ㄑㄧㄥ", category: "易錯形音義", pos: "祝壽題辭", zh: "祝福長輩如松柏般健康長壽", note: "會考應用文必背！女壽亦常用「萱草長春、福壽雙全」。" },
+        "杏林春暖": { term: "杏林春暖", phonetic: "ㄒㄧㄥˋ ㄌㄧㄣˊ ㄔㄨㄣ ㄋㄨㄢˇ", category: "易錯形音義", pos: "醫界題辭", zh: "頌揚醫師仁心仁術、醫德高尚", note: "必考區分：杏「林」＝醫界（董奉種杏樹）；杏「壇」＝教育界（孔子講學）！" },
+        "椿萱並茂": { term: "椿萱並茂", phonetic: "ㄔㄨㄣ ㄒㄩㄢ ㄅㄧㄥˋ ㄇㄠˋ", category: "易錯形音義", pos: "祝壽題辭", zh: "祝賀父母雙親皆健康長壽", note: "「椿」代稱父親，「萱」代稱母親，用於祝賀雙親！" },
+        "弄璋之喜": { term: "弄璋之喜", phonetic: "ㄋㄨㄥˋ ㄓㄤ ㄓ ㄒㄧˇ", category: "易錯形音義", pos: "生子題辭", zh: "祝賀別人生男孩", note: "「璋」是玉器（生男）；「弄瓦之喜」的「瓦」是紡磚（生女）。" },
+        "令尊": { term: "令尊", phonetic: "ㄌㄧㄥˋ ㄗㄨㄣ", category: "易錯形音義", pos: "敬詞稱謂", zh: "敬稱對方的父親", note: "稱對方家屬用「令」：令堂（對方母）、令兄、令嬡（對方女兒）。" },
+        "家父": { term: "家父", phonetic: "ㄐㄧㄚ ㄈㄨˋ", category: "易錯形音義", pos: "謙詞稱謂", zh: "謙稱自己的父親", note: "對長輩用「家」（家母、家兄）；對晚輩用「舍」（舍弟、舍妹）。" },
+        "杯中物": { term: "杯中物", phonetic: "ㄅㄟ ㄓㄨㄥ ㄨˋ", category: "易錯形音義", pos: "借代修辭", zh: "借代為「酒」", note: "常見借代：杜康／黃湯＝酒、杏壇＝教育界、布衣＝平民、干戈＝戰爭。" },
+        "海內": { term: "海內", phonetic: "ㄏㄞˇ ㄋㄟˋ", category: "易錯形音義", pos: "借代修辭", zh: "借代為「天下、全國境內」", note: "古人認為中國四面環海，故以「海內」稱天下，「海外」稱國外。" },
+        "陰晴圓缺": { term: "陰晴圓缺", phonetic: "ㄧㄣ ㄑㄧㄥˊ ㄩㄢˊ ㄑㄩㄝ", category: "易錯形音義", pos: "詩詞意象", zh: "月亮的變化，常比喻人生的悲歡離合", note: "蘇軾〈水調歌頭〉名句，表達豁達面對人生起伏。" },
+        "寥寥無幾": { term: "寥寥無幾", phonetic: "ㄌㄧㄠˊ ㄌㄧㄠˊ ㄨˊ ㄐㄧˇ", category: "易錯形音義", pos: "高頻詞彙", zh: "形容數量非常稀少，沒有幾個", note: "「寥」是宀部（寶蓋頭），常與「廖」姓混淆。" }
+      }
+    };
+
+    // =========================================================================
+    // 1.5 文言文精讀 (3篇)、白話素養閱讀 (3篇)、文句與詩詞重組 (6題)
+    // =========================================================================
+    const CLASSICAL_PASSAGES = [
+      {
+        id: "cls_115_owl",
+        year: "115年會考文言精選",
+        emoji: "🦉🌳",
+        title: "梟逢鳩（貓頭鷹搬家）",
+        paragraphs: [
+          {
+            original: "梟逢鳩。鳩曰：「子將安之？」梟曰：「我將東徙。」",
+            modern: "貓頭鷹遇見斑鳩。斑鳩問：「你要到哪裡去？」貓頭鷹說：「我打算往東邊搬家。」"
+          },
+          {
+            original: "鳩曰：「何故？」梟曰：「鄉人皆惡我鳴，以故東徙。」",
+            modern: "斑鳩問：「什麼原因呢？」貓頭鷹說：「鄉里的人都討厭我的叫聲，所以我要向東搬家。」"
+          },
+          {
+            original: "鳩曰：「子能更鳴，可矣；不能更鳴，東徙，猶惡子之聲。」",
+            modern: "斑鳩說：「如果你能改變叫聲，就可以了；如果不能改變叫聲，就算搬到東邊去，大家還是會討厭你的聲音啊！」"
+          }
+        ],
+        questions: [
+          {
+            id: "CL115_1",
+            stem: "1. 文中「子將安之？」這句話的意思為何？",
+            options: { A: "你打算怎麼安頓家裡？", B: "你要到哪裡去？", C: "你為什麼感到安心？", D: "你想要離開東邊嗎？" },
+            answer: "B",
+            clueParaIdx: 0,
+            tip: "【古文疑問詞＋「之」字技巧】「安」當疑問詞＝哪裡，「之」當動詞＝前往！合起來「安之」就是「去哪裡」，看下一句貓頭鷹回答「我將東徙（往東搬家）」立刻驗證選 B！",
+            explanation: "「子」是您，「安」是哪裡，「之」是往、去，且後方回應「我將東徙」，故選 (B)。"
+          },
+          {
+            id: "CL115_2",
+            stem: "2. 貓頭鷹想要向東搬家的真正原因是什麼？",
+            options: { A: "東邊的食物比較豐富", B: "牠不喜歡跟斑鳩當鄰居", C: "鄉里的人都討厭牠的叫聲", D: "原來的樹林被砍伐了" },
+            answer: "C",
+            clueParaIdx: 1,
+            tip: "【問答句定位技巧】斑鳩在第 2 段直接問「何故（什麼原因）？」答案就在貓頭鷹的回答「鄉人皆惡我鳴（大家都討厭我的叫聲）」！注意「惡」讀 ㄨˋ（討厭）。",
+            explanation: "第二段明言「鄉人皆惡我鳴，以故東徙」，可知是因為叫聲遭人厭惡，故選 (C)。"
+          },
+          {
+            id: "CL115_3",
+            stem: "3. 這則寓言故事最主要想傳達什麼道理？",
+            options: { A: "遇到困難時，換個新環境就能解決一切", B: "若不從根本改正缺點，光逃避換環境是沒用的", C: "人應該堅持做自己，不必理會他人看法", D: "搬家前應該先請教朋友的意見" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【寓言結尾破題技巧】文言寓言的主旨 90% 藏在最後一段智者說的話！斑鳩點破「不能更鳴，東徙猶惡子之聲」，意思是「不改本質缺點，換環境也沒用」，秒選 (B)！",
+            explanation: "斑鳩點出關鍵在於「更鳴（改變自身缺點）」而非「東徙（換環境）」，故選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "cls_114_monkey",
+        year: "114年會考文言精選",
+        emoji: "🐒🌰",
+        title: "朝三暮四（狙公賦芧）",
+        paragraphs: [
+          {
+            original: "宋有狙公者，愛狙，養之成群，能解狙之意；狙亦得公之心。",
+            modern: "宋國有位養猴子的老人（狙公），非常喜愛猴子，養了一大群，他能聽懂猴子的心意，猴子也能理解老人的想法。"
+          },
+          {
+            original: "損其家口，充狙之欲。俄而匱焉，將限其食。恐眾狙之不馴於己也，先誑之曰：「與若芧，朝三而暮四，足乎？」眾狙皆起而怒。",
+            modern: "他減少家人的口糧來滿足猴子。不久家裡糧食匱乏了，打算限制猴子的食量。他怕猴子不聽話，先哄騙牠們說：「給你們橡實，早上三顆、晚上四顆，夠嗎？」群猴全站起來生氣。"
+          },
+          {
+            original: "俄而曰：「與若芧，朝四而暮三，足乎？」眾狙皆伏而喜。",
+            modern: "過一會兒他說：「那改成早上四顆、晚上三顆，夠嗎？」群猴全都趴下來開心地答應了。"
+          }
+        ],
+        questions: [
+          {
+            id: "CL114_1",
+            stem: "1. 狙公為什麼打算限制猴子的食量（將限其食）？",
+            options: { A: "因為猴子吃太多生病了", B: "因為家裡糧食漸漸匱乏不足", C: "因為猴子不再聽從他的指揮", D: "因為他打算把猴子送給別人" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【因果緊鄰技巧】回第 2 段找「將限其食」的前面四個字「俄而匱焉」！「匱」就是缺乏、不足的意思（如：匱乏），直接鎖定家裡糧食不足 (B)！",
+            explanation: "第二段先說「損其家口，充狙之欲。俄而匱焉」，可知因家計糧食匱乏才要限食，故選 (B)。"
+          },
+          {
+            id: "CL114_2",
+            stem: "2. 猴子前後情緒從「起而怒」變成「伏而喜」，其實發生了什麼事？",
+            options: { A: "總共得到的橡實變多了", B: "總數根本沒變，只是分配順序不同", C: "狙公換了更好吃的食物", D: "猴子終於體諒主人的辛苦" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【數字對照技巧】比對第 2 段「朝三而暮四（3+4=7）」與第 3 段「朝四而暮三（4+3=7）」！總數一模一樣，只是話術調換順序就把猴子騙得團團轉！",
+            explanation: "朝三暮四與朝四暮三總數都是七顆，實質毫無改變，故選 (B)。"
+          },
+          {
+            id: "CL114_3",
+            stem: "3. 這個故事後來衍生出成語「朝三暮四」，原本用來比喻什麼？",
+            options: { A: "勤勞節儉，早晚努力工作", B: "善用花言巧語或手法欺騙愚弄他人", C: "對待動物應該充滿愛心與耐心", D: "一天之內天氣變化多端" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【原意 vs 現代意技巧】看第 2 段狙公的動機「先誑之曰（誑＝欺騙）」！可知「朝三暮四」最早是指「用詐術欺騙愚弄別人」（後來才引申為反覆無常）。",
+            explanation: "文中明確寫「先誑之曰」，原意指用手法哄騙愚弄他人，故選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "cls_112_bell",
+        year: "112年會考文言精選",
+        emoji: "🔔👂",
+        title: "掩耳盜鈴（自欺欺人）",
+        paragraphs: [
+          {
+            original: "范氏之亡也，百姓有得鐘者，欲負而走，則鐘大不可負。",
+            modern: "范氏家族敗亡時，有個老百姓撿到一口大鐘，想背著它逃跑，可是鐘太大了背不動。"
+          },
+          {
+            original: "以椎毀之，鐘況然有聲。恐人聞之而奪己也，遽掩其耳。",
+            modern: "於是他用槌子敲碎大鐘，結果大鐘發出洪亮的響聲。他害怕別人聽見聲音來搶走，竟然趕緊摀住自己的耳朵。"
+          },
+          {
+            original: "惡人聞之，可也；惡己自聞之，悖矣！",
+            modern: "討厭別人聽見聲音，還說得過去；害怕自己聽見就摀住自己的耳朵，那真是太荒謬糊塗了！"
+          }
+        ],
+        questions: [
+          {
+            id: "CL112_1",
+            stem: "1. 文中「欲負而走」的「走」字，意思為何？",
+            options: { A: "散步", B: "奔跑、逃跑", C: "離開家鄉", D: "運送" },
+            answer: "B",
+            clueParaIdx: 0,
+            tip: "【古今異義秒殺技巧】古文裡「走」永遠是「快跑、逃跑」，「行」才是慢慢走路！撿到寶物當然想背著「逃跑」，秒選 (B)！",
+            explanation: "「負」是背著，「走」是奔跑、逃跑，故選 (B)。"
+          },
+          {
+            id: "CL112_2",
+            stem: "2. 為什麼這個人要「遽掩其耳（趕緊摀住自己的耳朵）」？",
+            options: { A: "因為鐘聲太大震痛了他的耳朵", B: "因為他害怕別人聽見鐘聲來搶奪", C: "因為他不想聽見別人的責罵", D: "因為他以為大鐘壞掉了" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【直接找心理動詞「恐」】第 2 段「恐人聞之而奪己也」白話就是「怕別人聽到聲音來搶自己的鐘」，直接對應 (B)！",
+            explanation: "第二段明言「恐人聞之而奪己也」，可知他是怕人來搶，故選 (B)。"
+          },
+          {
+            id: "CL112_3",
+            stem: "3. 作者在最後一段評論「惡己自聞之，悖矣」，「悖」的意思最接近何者？",
+            options: { A: "聰明機智", B: "荒謬糊塗、違背常理", C: "非常幸運", D: "值得同情" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【上下文對比技巧】看第 3 段的強烈對比：前面「可也（還可以）」，後面「悖矣（與前面相反＋驚嘆號）」！摀住自己耳朵別人照樣聽得到，顯然是「荒謬違背常理」！",
+            explanation: "「悖」指違背道理、荒謬糊塗（如：背道而馳、悖離常理），故選 (B)。"
+          }
+        ]
+      }
+    ];
+
+    const MODERN_PASSAGES = [
+      {
+        id: "mod_115_memory",
+        year: "115年白話素養閱讀",
+        emoji: "🧠⏱️",
+        title: "為什麼「考前抱佛腳」總是忘得特別快？",
+        paragraphs: [
+          "許多學生習慣在段考前一晚熬夜背書，隔天考完卻發現腦袋一片空白。腦科學研究指出，人類的記憶可分為「短期工作記憶」與「長期記憶」，而大腦把資訊搬進長期記憶的關鍵步驟，其實發生在「睡眠」與「間隔提取」的過程中。",
+          "如果我們在短時間內瘋狂重複看同一頁課本，大腦會產生一種「流暢度錯覺」，誤以為自己已經記熟了。然而，這只是視覺上的熟悉感，一旦離開課本進到考場，缺乏自己「主動回想」的提取路徑，答案就會瞬間卡住。",
+          "因此，科學家建議改用「分散練習」搭配「自我測驗」：每天花十五分鐘把書本蓋起來，主動默背或做幾題測驗，答錯的地方再回頭補強。這種稍微費力的「主動提取」，才能在大腦裡刻下真正帶得走的長期記憶。"
+        ],
+        questions: [
+          {
+            id: "M115_1",
+            stem: "1. 根據本文，什麼是「流暢度錯覺」？",
+            options: { A: "睡眠不足導致閱讀速度變慢", B: "短時間反覆看課本，誤把視覺熟悉感當成真正記熟", C: "主動測驗後覺得題目太簡單", D: "寫字太流暢而忘記檢查錯別字" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【專有名詞鎖定技巧】題目問「流暢度錯覺」，立刻跳回第 2 段找引號內的「流暢度錯覺」！緊接在後面的「誤以為自己已經記熟了……只是視覺上的熟悉感」就是精準定義！",
+            explanation: "第二段明確解釋反覆看課本會讓人誤把視覺熟悉感當成已記熟，故選 (B)。"
+          },
+          {
+            id: "M115_2",
+            stem: "2. 為什麼「考前熬夜抱佛腳」很難形成長期記憶？",
+            options: { A: "因為課本字數太多，一晚看不完", B: "因為缺乏「睡眠」與「間隔主動提取」的固化過程", C: "因為熬夜會讓視覺熟悉感完全消失", D: "因為短期記憶無法容納任何文字" },
+            answer: "B",
+            clueParaIdx: 0,
+            tip: "【首段關鍵字定位】問長期記憶形成的原因，回第 1 段找「關鍵步驟」！文句直接點明關鍵在於「睡眠」與「間隔提取」，秒選 (B)！",
+            explanation: "第一段指出長期記憶的固化仰賴睡眠與間隔提取，熬夜死背剛好兩者皆缺，故選 (B)。"
+          },
+          {
+            id: "M115_3",
+            stem: "3. 下列哪一位同學的讀書方法最符合本文第三段的科學建議？",
+            options: { A: "小宇在考前一天連續看講義六小時不睡覺", B: "小晴把課本從頭到尾抄寫五遍但從不做測驗", C: "小傑每天花十五分鐘蓋上課本做小測驗，並複習錯題", D: "小安只背自己已經非常熟悉的簡單單字" },
+            answer: "C",
+            clueParaIdx: 2,
+            tip: "【實例應用配對技巧】看第 3 段「因此，科學家建議……」後面的具體做法：每天 15 分鐘＋蓋書自我測驗＋錯題補強！對照四位同學，小傑 100% 吻合！",
+            explanation: "第三段建議分散練習＋自我測驗＋錯題補強，與小傑的做法完全一致，故選 (C)。"
+          }
+        ]
+      },
+      {
+        id: "mod_114_urbanheat",
+        year: "114年白話素養閱讀",
+        emoji: "🏙️🌳",
+        title: "幫城市降溫！認識「都市熱島效應」",
+        paragraphs: [
+          "你有沒有發現，夏天的夜晚在市中心總是悶熱難耐，但只要開往郊區山邊，氣溫立刻涼爽許多？這種市區氣溫明顯高於周邊郊區的現象，在氣象學上稱為「都市熱島效應」。",
+          "造成熱島效應的主因有二：首先，柏油路面與鋼筋水泥大樓白天吸收大量太陽輻射熱，到了夜晚又緩慢釋放出來，讓城市像一座巨大的暖爐；其次，高樓林立阻擋了自然風的流動，加上冷氣排放的廢熱與汽機車尾氣，使熱氣更難散去。",
+          "為了替城市退燒，近年各國積極推動「海綿城市」與「立體綠化」：除了在屋頂與牆面種植植物、增加公園綠地外，也改用透水鋪面取代不透水的柏油，讓雨水能滲入地下並透過蒸發帶走熱量，還給居民涼爽的夏夜。"
+        ],
+        questions: [
+          {
+            id: "M114_1",
+            stem: "1. 下列何者「不是」本文第二段提到的都市熱島效應成因？",
+            options: { A: "柏油與水泥白天吸熱、夜晚放熱", B: "高樓林立阻擋自然風流動", C: "冷氣廢熱與汽機車尾氣", D: "郊區種植了太多高大的樹木" },
+            answer: "D",
+            clueParaIdx: 1,
+            tip: "【反向題核對技巧】題目問「不是」，逐一核對第 2 段「主因有二」列出的項目：A、B、C 全都原文出現，只有 D 沒提且樹木反而是降溫幫手，秒選 (D)！",
+            explanation: "第二段列出水泥吸熱放熱、高樓擋風與冷氣廢熱，未提及 (D)，故選 (D)。"
+          },
+          {
+            id: "M114_2",
+            stem: "2. 第三段提到的「透水鋪面」是如何幫助城市降溫的？",
+            options: { A: "把所有陽光直接反射回外太空", B: "讓雨水滲入地下並透過蒸發帶走熱量", C: "在馬路底下安裝大型冷氣機", D: "阻止汽機車進入市中心" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【關鍵詞往後找效果】在第 3 段圈出「透水鋪面」，緊接在後面的「讓雨水能滲入地下並透過蒸發帶走熱量」直接給出完整答案！",
+            explanation: "第三段清楚說明透水鋪面可讓雨水滲入並藉由蒸發散熱，故選 (B)。"
+          },
+          {
+            id: "M114_3",
+            stem: "3. 本文的寫作架構依序為何？",
+            options: { A: "提出現象定義 ➔ 分析造成原因 ➔ 介紹解決方案", B: "比較各國城市 ➔ 講述歷史故事 ➔ 提出未來預測", C: "介紹解決方案 ➔ 反駁錯誤觀念 ➔ 提出現象定義", D: "敘述個人旅行經驗 ➔ 介紹郊區景點 ➔ 呼籲多去爬山" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【三段式結構秒判技巧】快速掃描每段首句：第 1 段定義「都市熱島效應」、第 2 段「造成主因有二」、第 3 段「為了替城市退燒（對策）」➔ 標準「現象➔原因➔解方」三部曲！",
+            explanation: "全文依序為定義現象（段一）、說明成因（段二）、提出降溫對策（段三），故選 (A)。"
+          }
+        ]
+      },
+      {
+        id: "mod_113_bookshop",
+        year: "113年白話素養閱讀",
+        emoji: "🏮📚",
+        title: "巷弄裡的獨立書店：不只是賣書的地方",
+        paragraphs: [
+          "在網路書店標榜「今天下單、明天到貨」的時代，藏身巷弄裡的獨立書店似乎顯得步調緩慢。然而，近年來臺灣各地卻湧現越來越多充滿個性的獨立書店，吸引許多年輕人專程造訪。",
+          "與大型連鎖書店不同，獨立書店通常面積不大，卻擁有鮮明的「選書靈魂」。店主會依據自己的專業或在地特色挑選書籍，有的專攻生態自然，有的聚焦地方文史。對讀者而言，走進獨立書店就像拜訪一位品味獨到的朋友，常能在不經意間遇見演算法不會推薦的好書。",
+          "更重要的是，獨立書店逐漸轉型為社區的文化客廳。透過舉辦新書分享會、讀書會與親子說故事活動，它讓原本只存在於螢幕上的閱讀，重新回到人與人面對面的溫暖交流之中。"
+        ],
+        questions: [
+          {
+            id: "M113_1",
+            stem: "1. 根據第二段，獨立書店與大型連鎖書店最大的不同點在於？",
+            options: { A: "獨立書店只賣打折的暢銷書", B: "獨立書店擁有店主獨特的選書品味與主題靈魂", C: "獨立書店的面積通常比連鎖書店大很多", D: "獨立書店完全依靠網路演算法挑書" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【對比句定位技巧】看到題目問「與大型連鎖書店不同」，直接找第 2 段開頭「與大型連鎖書店不同……」後面的引號關鍵詞「選書靈魂」，秒鎖定 (B)！",
+            explanation: "第二段指出獨立書店面積雖小，卻具有鮮明的「選書靈魂」，能讓讀者遇見演算法之外的好書，故選 (B)。"
+          },
+          {
+            id: "M113_2",
+            stem: "2. 第三段將獨立書店比喻為「社區的文化客廳」，主要想強調什麼功能？",
+            options: { A: "提供免費的沙發讓路人睡午覺", B: "舉辦各式藝文活動，促進人與人面對面的溫暖交流", C: "販售社區居民種植的農產品", D: "取代學校成為學生上課的教室" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【比喻還原技巧】看第 3 段「文化客廳」後面的補充說明：舉辦分享會、讀書會，讓閱讀「重新回到人與人面對面的溫暖交流」，直接選 (B)！",
+            explanation: "客廳是待客與交流的空間，文末強調透過活動促成面對面的文化交流，故選 (B)。"
+          },
+          {
+            id: "M113_3",
+            stem: "3. 下列哪一個句子最適合作為本文的總結？",
+            options: { A: "獨立書店因為無法快速出貨，註定會被時代淘汰", B: "獨立書店以獨特選書與人情交流，在數位時代走出無可取代的價值", C: "網路書店的演算法比人類店主更懂得推薦好書", D: "年輕人去獨立書店只是為了拍照打卡，並不喜歡閱讀" },
+            answer: "B",
+            clueParaIdx: 0,
+            tip: "【全文情感基調技巧】第 1 段用「然而」轉折肯定獨立書店受歡迎，第 2、3 段全是正面讚美（選書靈魂＋文化客廳），四個選項只有 (B) 是正向且完整涵蓋兩大亮點！",
+            explanation: "全文肯定獨立書店在數位時代憑藉選書品味與人情互動展現獨特價值，故選 (B)。"
+          }
+        ]
+      }
+    ];
+
+    const REORDER_EXERCISES = [
+      {
+        id: "zh_re_01",
+        tag: "115年必考・絕句語序重組",
+        zh: "請排出王之渙〈登鸛雀樓〉最經典的四句順序：",
+        hint: "先寫眼前壯闊景色（白日、黃河），再寫向上登高的哲理（欲窮、更上）！",
+        answerOrder: ["白日依山盡，", "黃河入海流。", "欲窮千里目，", "更上一層樓。"],
+        scrambled: ["欲窮千里目，", "黃河入海流。", "更上一層樓。", "白日依山盡，"]
+      },
+      {
+        id: "zh_re_02",
+        tag: "114年必考・因果轉折句重組",
+        zh: "請排出最通順的現代文句邏輯（先讓步、再轉折、後結果）：",
+        hint: "先放「雖然」開頭，接著用「但是」轉折，最後接上成功的結果！",
+        answerOrder: ["雖然這場比賽", "強敵環伺，", "但是全隊上下", "齊心協力，", "終於贏得冠軍。"],
+        scrambled: ["終於贏得冠軍。", "但是全隊上下", "雖然這場比賽", "齊心協力，", "強敵環伺，"]
+      },
+      {
+        id: "zh_re_03",
+        tag: "113年必考・對聯上下聯配對",
+        zh: "請依「上聯仄聲尾、下聯平聲尾」排出完整春聯：",
+        hint: "「歲(ㄙㄨㄟˋ)」是四聲仄聲放上聯，「春(ㄔㄨㄣ)」是一聲平聲放下聯喔！",
+        answerOrder: ["上聯：爆竹聲中", "辭舊歲，", "下聯：梅花香裡", "報新春。"],
+        scrambled: ["下聯：梅花香裡", "辭舊歲，", "上聯：爆竹聲中", "報新春。"]
+      },
+      {
+        id: "zh_re_04",
+        tag: "112年必考・論語名句重組",
+        zh: "請排出孔子談論「學習與思考並重」的名言：",
+        hint: "先說「只學不思（罔）」，再說「只思不學（殆）」！",
+        answerOrder: ["學而不思", "則罔，", "思而不學", "則殆。"],
+        scrambled: ["則殆。", "思而不學", "學而不思", "則罔，"]
+      },
+      {
+        id: "zh_re_05",
+        tag: "111年必考・文言寓言因果重組",
+        zh: "請排出〈晏子使楚〉橘化為枳的經典推論句：",
+        hint: "先寫「淮南為橘」、再寫「淮北為枳」，最後自問自答點出「水土異也」！",
+        answerOrder: ["橘生淮南則為橘，", "生於淮北則為枳，", "所以然者何？", "水土異也。"],
+        scrambled: ["所以然者何？", "生於淮北則為枳，", "水土異也。", "橘生淮南則為橘，"]
+      },
+      {
+        id: "zh_re_06",
+        tag: "110年必考・現代哲理句重組",
+        zh: "請排出「不是……而是……」的經典排比論述句：",
+        hint: "先放主詞「真正的勇氣」，接「不是……」，再接「而是……」點出核心！",
+        answerOrder: ["真正的勇氣，", "不是從來不害怕，", "而是在恐懼中，", "依然選擇向前。"],
+        scrambled: ["依然選擇向前。", "不是從來不害怕，", "真正的勇氣，", "而是在恐懼中，"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 互動國文動畫微課程 (Tab 4)
+    // =========================================================================
+    const GRAMMAR_LESSONS = [
+      {
+        id: "zh_lesson_particles",
+        title: "文言文四大魔王虛詞秒懂",
+        subtitle: "之、其、以、而，3 秒看懂不卡關",
+        tag: "A++ 必考",
+        color: "from-sky-400 to-cyan-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 破除恐懼",
+            title: "文言文看不懂，80% 都是卡在這四個字！",
+            visualHTML: `
+              <div class="grid grid-cols-4 gap-2 text-center">
+                <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800"><div class="text-2xl font-black text-sky-600">之</div><div class="text-[10px] font-bold mt-1">往/的/他</div></div>
+                <div class="p-3 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800"><div class="text-2xl font-black text-cyan-600">其</div><div class="text-[10px] font-bold mt-1">他的/大概</div></div>
+                <div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800"><div class="text-2xl font-black text-indigo-600">以</div><div class="text-[10px] font-bold mt-1">因為/用/把</div></div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800"><div class="text-2xl font-black text-amber-600">而</div><div class="text-[10px] font-bold mt-1">卻/而且</div></div>
+              </div>`,
+            speechZh: "同學們最怕文言文裡的「之、其、以、而」四個字！其實只要記住位置口訣，考試就能像查字典一樣三秒翻出白話文！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 超神口訣",
+            title: "看前後字就能秒殺的 3 個黃金法則",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 space-y-2.5 text-xs font-bold text-left">
+                <p>🎯 <strong>「之」＋ 地點</strong> ➔ 必是動詞「前往」（例：之廣陵、之南海）。</p>
+                <p>🎯 <strong>「而」＋ 不（否定詞）</strong> ➔ 必是轉折「卻」（例：學而不思）。</p>
+                <p>🎯 <strong>「以」＋ 原因/工具</strong> ➔ 譯為「因為」或「用」（例：不以物喜＝不因為外物而喜）。</p>
+              </div>`,
+            speechZh: "記好這三條黃金法則：之字後面接地點就是去、而字後面有不就是卻、以字接原因就是因為！是不是超簡單？"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "小熊貓考考你！答對才能繼續 🐼",
+            question: "「吾欲『之』南海，何如？」這句話的「之」是什麼意思？",
+            options: [
+              { label: "前往、到（因為後面接地名南海！）", isCorrect: true },
+              { label: "的（所有格助詞）", isCorrect: false }
+            ],
+            speechZh: "暫停一下！吾欲之南海，何如？因為後面接著地名南海，這裡的之字應該是什麼意思呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 恭喜解鎖文言虛詞雷達！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1.5 text-xs font-bold text-left">
+                <div class="text-emerald-700 dark:text-emerald-300 font-black">✅ 考場實戰步驟：</div>
+                <p>以後考字義相同題，先看虛詞後面的詞性，再把白話「去／的／卻／因為」代進去唸順就 100% 拿分！</p>
+              </div>`,
+            speechZh: "太厲害了！趕快到刷題闖關挑「文言文」標籤，把歷屆虛詞題全部拿下吧！"
+          }
+        ]
+      },
+      {
+        id: "zh_lesson_couplet",
+        title: "對聯平仄與題辭秒殺技",
+        subtitle: "上仄下平＋杏林杏壇永不搞混",
+        tag: "必拿基礎分",
+        color: "from-rose-400 to-orange-400",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 對聯鐵則",
+            title: "貼春聯必考！怎麼一眼分出上聯和下聯？",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-center space-y-2">
+                <div class="text-2xl font-black text-rose-600 dark:text-rose-300">上聯尾字＝仄（三、四聲）</div>
+                <div class="text-2xl font-black text-sky-600 dark:text-sky-300">下聯尾字＝平（一、二聲）</div>
+                <p class="text-xs font-bold text-slate-500">口訣：「三四聲上去，一二聲下來（上仄下平）」</p>
+              </div>`,
+            speechZh: "會考對聯題超好拿分！只要看最後一個字的注音：三聲四聲是仄聲放上聯，一聲二聲是平聲放下聯，馬上就能刪掉一半錯誤選項！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 易混題辭雙胞胎",
+            title: "這 3 組題辭雙胞胎，會考每年輪流考！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold text-left">
+                <p>🩺 <strong>杏林</strong>（醫師：董奉種杏樹） vs. 🏫 <strong>杏壇</strong>（老師：孔子杏壇講學）</p>
+                <p>👶 <strong>弄璋</strong>（生男：拿玉器） vs. 👧 <strong>弄瓦</strong>（生女：拿紡磚）</p>
+                <p>👴 <strong>令尊</strong>（對方爸爸） vs. 🏠 <strong>家父</strong>（自己爸爸）</p>
+              </div>`,
+            speechZh: "記住三組雙胞胎：杏林是醫生、杏壇是老師；弄璋生男孩、弄瓦生女孩；問別人用令、說自己用家或舍！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "快問快答！祝賀朋友開診所該送哪個？",
+            question: "林醫師的新診所盛大開幕，送哪一塊匾額最恰當？",
+            options: [
+              { label: "杏林春暖（醫界專用）", isCorrect: true },
+              { label: "杏壇之光（教育界專用）", isCorrect: false }
+            ],
+            speechZh: "暫停挑戰！林醫師開診所，應該送杏林春暖，還是杏壇之光呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 應用文與對聯分數穩穩入袋！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-left">
+                ✅ 記得口訣：<strong>上仄下平、醫林教壇、男璋女瓦、敬令謙家</strong>，考場 10 秒拿分！
+              </div>`,
+            speechZh: "恭喜過關！這四句口訣背起來，應用文跟對聯題就能 10 秒滿分！"
+          }
+        ]
+      },
+      {
+        id: "zh_lesson_reading",
+        title: "A++ 白話閱讀「刪去法」心法",
+        subtitle: "抓轉折詞＋揪出極端選項地雷",
+        tag: "A++ 閱讀必殺",
+        color: "from-emerald-400 to-teal-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 讀文章別從頭盲讀",
+            title: "會考長文 70% 的考點，都藏在這 3 個訊號詞後面！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 space-y-2 text-xs font-bold text-left">
+                <p>⚡ <strong>轉折詞</strong>：然而、但是、卻、其實 ➔ <strong>重點永遠在後面！</strong></p>
+                <p>⚡ <strong>因果結論詞</strong>：因此、所以、總而言之 ➔ <strong>直接點破主旨！</strong></p>
+                <p>⚡ <strong>對比句型</strong>：不是 A，而是 B ➔ <strong>作者只支持 B！</strong></p>
+              </div>`,
+            speechZh: "寫會考長篇閱讀時，眼睛要像雷達一樣專抓「然而、但是、因此、不是而是」，出題老師幾乎都把答案藏在這些詞後面！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 極端詞地雷雷達",
+            title: "看到這些「太武斷」的選項字眼，立刻提高警覺！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 space-y-2 text-xs font-bold text-center">
+                <div class="flex flex-wrap justify-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">完全不</span>
+                  <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">全部都是</span>
+                  <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">絕對</span>
+                  <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">永遠</span>
+                  <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">唯一</span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 pt-1">除非文章原文真的這麼寫，否則極端詞選項大多是「過度推論」陷阱！</p>
+              </div>`,
+            speechZh: "遇到二選一猶豫不決時，檢查選項有沒有「完全、全部、絕對、永遠」這類過度武斷的字眼，刪掉極端選項，正確率立刻飆升！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "實戰演練！哪個選項最可能是正確推論？",
+            question: "「網路時代我們缺乏的往往不是找到答案的能力，而是提出好問題的眼光。」",
+            options: [
+              { label: "獨立思考與發問的能力在當代顯得更為珍貴", isCorrect: true },
+              { label: "因為網路很方便，我們已經完全不需要尋找答案", isCorrect: false }
+            ],
+            speechZh: "試試看用剛學的極端詞刪去法，選出最合理的推論吧！"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 閱讀 A++ 破題心法到手！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-left">
+                ✅ 馬上切換到「📚 閱讀文言」分頁，點點看每題下方的「🎯 解題技巧」，一邊聽語音一邊看段落高亮！
+              </div>`,
+            speechZh: "太棒了！現在就去閱讀文言單元實戰演練，把文章閱讀拿滿分！"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 應用程式狀態與 localStorage 持久化（獨立 cap2027_zh_ 命名空間，不與英文衝突）
+    // =========================================================================
+    const STORAGE_KEYS = {
+      MISTAKES: 'cap2027_zh_mistakes',
+      MISTAKE_META: 'cap2027_zh_mistake_meta',
+      SAVED_VOCAB: 'cap2027_zh_saved_vocab',
+      LEARNED_VOCAB: 'cap2027_zh_learned_vocab',
+      VOCAB_MISTAKES: 'cap2027_zh_vocab_mistakes',
+      DAILY_RECORD: 'cap2027_zh_daily_record',
+      THEME: 'cap2027_zh_theme'
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      activeTab: 'quiz',
+      quizFilter: 'all', // 'daily' | 'all' | '文言文' | '形音義成語' | '修辭文法' | '白話理解' | 'boss' | 'mistakes'
+      currentIndex: 0,
+      answers: {},
+      streak: 0,
+      score: 0,
+      speechRate: 1.0, // 0.8 or 1.0
+      // 閱讀文言與重組狀態
+      practiceSubTab: 'classical', // 'classical' | 'modern' | 'reorder'
+      classicalIdx: 0,
+      classicalPage: 1,
+      classicalShowModern: false,
+      classicalAnswers: {},
+      classicalActiveTip: null,
+      classicalHighlightPara: null,
+      modernIdx: 0,
+      modernPage: 1,
+      modernAnswers: {},
+      modernActiveTip: null,
+      modernHighlightPara: null,
+      pageSize3: 3,
+      reorderIdx: 0,
+      reorderPlaced: [],
+      reorderStatus: null,
+      // 詞庫與錯題本狀態
+      notebookSubTab: 'vocab', // 'vocab' | 'mistakes'
+      vocabFilter: 'all', // 'all' | 'review' | 'vocabMistakes' | 'unlearned' | '古文虛實詞' | '高頻成語' | '易錯形音義' | 'saved'
+      vocabSearch: '',
+      vocabPage: 1,
+      vocabPageSize: 10,
+      mistakes: loadStorage(STORAGE_KEYS.MISTAKES, []),
+      mistakeMeta: loadStorage(STORAGE_KEYS.MISTAKE_META, {}),
+      savedVocab: loadStorage(STORAGE_KEYS.SAVED_VOCAB, []),
+      learnedVocab: loadStorage(STORAGE_KEYS.LEARNED_VOCAB, []),
+      vocabMistakes: loadStorage(STORAGE_KEYS.VOCAB_MISTAKES, []),
+      dailyRecord: loadStorage(STORAGE_KEYS.DAILY_RECORD, { lastDate: null, streak: 0, totalRounds: 0 }),
+      // 詞彙測驗小遊戲
+      vocabGame: {
+        active: false,
+        title: '',
+        words: [],
+        currentIdx: 0,
+        results: [],
+        lastFeedback: null,
+        finished: false
+      },
+      // 每日 5 題快閃
+      dailyQuestions: [],
+      dailyAnswers: {},
+      dailyElapsed: 0,
+      dailyTimerId: null,
+      dailyFinished: false,
+      // 國文動畫課
+      activeLessonId: null,
+      lessonSlideIdx: 0,
+      lessonCheckpointPassed: false,
+      toastTimer: null
+    };
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+        localStorage.setItem(STORAGE_KEYS.MISTAKE_META, JSON.stringify(state.mistakeMeta));
+        localStorage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(state.savedVocab));
+        localStorage.setItem(STORAGE_KEYS.LEARNED_VOCAB, JSON.stringify(state.learnedVocab));
+        localStorage.setItem(STORAGE_KEYS.VOCAB_MISTAKES, JSON.stringify(state.vocabMistakes));
+        localStorage.setItem(STORAGE_KEYS.DAILY_RECORD, JSON.stringify(state.dailyRecord));
+      } catch (e) {
+        console.warn('localStorage 無法寫入', e);
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    // =========================================================================
+    // 4. 會考倒數、中文語音引擎、重點詞彙自動標註
+    // =========================================================================
+    function updateCountdown() {
+      const badge = document.getElementById('countdown-badge');
+      if (!badge) return;
+      const target = new Date('2027-05-15T00:00:00+08:00');
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      if (diffDays > 0) badge.textContent = `☁️ 距離會考倒數 ${diffDays} 天`;
+      else if (diffDays === 0) badge.textContent = '🔥 就是今天！會考 A++ 加油！';
+      else badge.textContent = '✨ 2027 會考國文衝刺模式';
+    }
+
+    function speakText(text, customRate = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音朗讀', '⚠️');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleaned = String(text || '').replace(/[「」『』]/g, '');
+        if (!cleaned.trim()) return;
+
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = 'zh-TW';
+        u.rate = customRate !== null ? customRate : state.speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang.startsWith('zh-TW')) || voices.find(v => v.lang.startsWith('zh'));
+        if (zhVoice) u.voice = zhVoice;
+        window.speechSynthesis.speak(u);
+      } catch (err) {
+        console.error('語音朗讀錯誤:', err);
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 1.0 ? 0.8 : 1.0;
+      showToast(`語速已切換為 ${state.speechRate === 0.8 ? '🐢 0.8x 慢速清晰' : '🐇 1.0x 標準語速'}`, '🎚️');
+      renderCurrentTab();
+    }
+
+    // 自動將文章/題幹中的國文重點詞彙加上可點擊虛線底線
+    function highlightVocabTerms(text) {
+      const keys = Object.keys(QUIZ_DATA.vocabulary).sort((a, b) => b.length - a.length);
+      // 僅對 2 字以上詞彙或古文單字在特定長度內做安全替換
+      const multiKeys = keys.filter(k => k.length >= 2);
+      if (multiKeys.length === 0) return text;
+      const pattern = new RegExp(`(${multiKeys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
+      return text.replace(pattern, (match) => {
+        const safe = match.replace(/'/g, "\\'");
+        return `<span role="button" onclick="handleTermClick('${safe}')" class="term-vocab">${match}</span>`;
+      });
+    }
+
+    function handleTermClick(term) {
+      speakText(term);
+      if (QUIZ_DATA.vocabulary[term]) openVocabSheet(term);
+      else showToast(`已朗讀：${term}`, '🔊');
+    }
+
+    // =========================================================================
+    // 5. 分頁路由
+    // =========================================================================
+    function switchTab(tabName) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      if (tabName !== 'quiz') stopDailyTimer();
+      state.activeTab = tabName;
+      if (tabName !== 'lessons') state.activeLessonId = null;
+
+      ['quiz', 'practice', 'notebook', 'lessons'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        if (t === tabName) {
+          btn.className = 'relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95';
+        } else {
+          btn.className = 'relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95';
+        }
+      });
+
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function updateMistakeBadge() {
+      const badge = document.getElementById('mistake-badge');
+      if (state.mistakes.length > 0) {
+        badge.textContent = state.mistakes.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCurrentTab() {
+      updateMistakeBadge();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'quiz') renderQuizTab(main);
+      else if (state.activeTab === 'practice') renderPracticeTab(main);
+      else if (state.activeTab === 'notebook') renderNotebookTab(main);
+      else renderLessonsTab(main);
+    }
+
+    // =========================================================================
+    // 6. TAB 1: 刷題闖關 + 每日 5 題快閃
+    // =========================================================================
+    function getActiveAnswers() {
+      return state.quizFilter === 'daily' ? state.dailyAnswers : state.answers;
+    }
+
+    function stopDailyTimer() {
+      if (state.dailyTimerId) {
+        clearInterval(state.dailyTimerId);
+        state.dailyTimerId = null;
+      }
+    }
+
+    function startDailyFlash() {
+      stopDailyTimer();
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      const mistakePool = shuffle(QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id))).slice(0, 2);
+      const pickedIds = new Set(mistakePool.map(q => q.id));
+      const restPool = shuffle(QUIZ_DATA.questions.filter(q => !pickedIds.has(q.id)));
+      const finalFive = shuffle([...mistakePool, ...restPool.slice(0, 5 - mistakePool.length)]);
+
+      state.dailyQuestions = finalFive;
+      state.dailyAnswers = {};
+      state.dailyElapsed = 0;
+      state.dailyFinished = false;
+      state.quizFilter = 'daily';
+      state.currentIndex = 0;
+
+      state.dailyTimerId = setInterval(() => {
+        state.dailyElapsed += 1;
+        const el = document.getElementById('daily-timer-display');
+        if (el) el.textContent = formatTimer(state.dailyElapsed);
+      }, 1000);
+
+      showToast('⚡ 國文每日 5 題快閃開跑！', '🐼');
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function finishDailyFlash() {
+      stopDailyTimer();
+      state.dailyFinished = true;
+      const today = getTodayStr();
+      if (state.dailyRecord.lastDate !== today) {
+        state.dailyRecord.streak = (state.dailyRecord.streak || 0) + 1;
+        state.dailyRecord.lastDate = today;
+      }
+      state.dailyRecord.totalRounds = (state.dailyRecord.totalRounds || 0) + 1;
+      saveStorage();
+      showToast('🏆 每日 5 題快閃通關！已自動存檔', '🎉');
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function getFilteredQuestions() {
+      if (state.quizFilter === 'daily') return state.dailyQuestions;
+      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++'));
+      if (state.quizFilter === 'mistakes') return QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id));
+      if (['文言文', '形音義成語', '修辭文法', '白話理解'].includes(state.quizFilter)) {
+        return QUIZ_DATA.questions.filter(q => q.category === state.quizFilter);
+      }
+      return QUIZ_DATA.questions;
+    }
+
+    function setQuizFilter(filter) {
+      if (filter === 'daily') {
+        if (state.dailyQuestions.length === 0 || state.dailyFinished) {
+          startDailyFlash();
+          return;
+        }
+      } else {
+        stopDailyTimer();
+      }
+      state.quizFilter = filter;
+      state.currentIndex = 0;
+      renderCurrentTab();
+    }
+
+    function getDifficultyBadge(diff) {
+      if (diff.includes('A++')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
+      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ A+ 進階</span>`;
+      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ A 精熟</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">🌱 基礎穩分</span>`;
+    }
+
+    function renderQuizTab(container) {
+      const list = getFilteredQuestions();
+      const countBy = (cat) => QUIZ_DATA.questions.filter(q => q.category === cat).length;
+      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++')).length;
+      const doneToday = state.dailyRecord.lastDate === getTodayStr();
+
+      const filterPills = `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setQuizFilter('daily')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'daily' ? 'bg-gradient-to-r from-sky-400 to-cyan-500 text-white shadow-md shadow-sky-300/60' : 'bg-white dark:bg-iosDarkCard text-sky-600 dark:text-sky-300 border-2 border-sky-200 dark:border-sky-800'}">
+            ⚡ 每日 5 題快閃 ${doneToday ? '✓' : ''}
+          </button>
+          <button onclick="setQuizFilter('all')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'all' ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-[#2D3436] dark:text-slate-200 border border-sky-200 dark:border-sky-800'}">
+            ☁️ 全部 (${QUIZ_DATA.questions.length})
+          </button>
+          <button onclick="setQuizFilter('文言文')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === '文言文' ? 'bg-cyan-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-cyan-700 dark:text-cyan-300 border border-sky-200 dark:border-sky-800'}">
+            📜 文言文 (${countBy('文言文')})
+          </button>
+          <button onclick="setQuizFilter('形音義成語')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === '形音義成語' ? 'bg-blue-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-blue-600 dark:text-blue-300 border border-sky-200 dark:border-sky-800'}">
+            🔤 形音義成語 (${countBy('形音義成語')})
+          </button>
+          <button onclick="setQuizFilter('修辭文法')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === '修辭文法' ? 'bg-teal-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-teal-700 dark:text-teal-300 border border-sky-200 dark:border-sky-800'}">
+            ✍️ 修辭對聯 (${countBy('修辭文法')})
+          </button>
+          <button onclick="setQuizFilter('白話理解')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === '白話理解' ? 'bg-indigo-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-indigo-600 dark:text-indigo-300 border border-sky-200 dark:border-sky-800'}">
+            📖 白話邏輯 (${countBy('白話理解')})
+          </button>
+          <button onclick="setQuizFilter('boss')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'boss' ? 'bg-rose-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-rose-500 dark:text-rose-300 border border-sky-200 dark:border-sky-800'}">
+            🔥 魔王題 (${bossCount})
+          </button>
+          <button onclick="setQuizFilter('mistakes')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'mistakes' ? 'bg-amber-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-amber-600 dark:text-amber-300 border border-sky-200 dark:border-sky-800'}">
+            🔁 錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      // 每日 5 題結算
+      if (state.quizFilter === 'daily' && state.dailyFinished) {
+        const correctCount = state.dailyQuestions.filter(item => state.dailyAnswers[item.id] === item.answer).length;
+        const wrongCount = state.dailyQuestions.length - correctCount;
+        const acc = Math.round((correctCount / state.dailyQuestions.length) * 100);
+        const rankText = acc === 100 ? '🏆 國文 A++ 滿分狀元！' : acc >= 80 ? '✨ A+ 精熟水準！' : '💪 錯題已自動存檔，複習一次就穩了！';
+
+        container.innerHTML = `
+          ${filterPills}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-6 border-2 border-sky-200 dark:border-sky-800 text-center space-y-5 mt-2">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white text-3xl flex items-center justify-center shadow-lg shadow-sky-300/60">
+              ${acc === 100 ? '👑' : '🐼'}
+            </div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-extrabold">每日 5 題快閃結算</span>
+              <h2 class="text-xl font-black mt-2">${rankText}</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">連續挑戰 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-[11px] font-bold text-emerald-600">答對題數</div>
+                <div class="text-xl font-black text-emerald-700 dark:text-emerald-300">${correctCount}/5</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                <div class="text-[11px] font-bold text-sky-600">作答用時</div>
+                <div class="text-xl font-black text-sky-700 dark:text-sky-300 tabular-nums">${formatTimer(state.dailyElapsed)}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+                <div class="text-[11px] font-bold text-rose-600">存檔錯題</div>
+                <div class="text-xl font-black text-rose-700 dark:text-rose-300">${wrongCount} 題</div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <button onclick="startDailyFlash()" class="cute-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">
+                ⚡ 再來一輪 5 題快閃
+              </button>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="switchTab('notebook')" class="py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-200 text-xs font-extrabold">🐼 查看錯題本</button>
+                <button onclick="setQuizFilter('all')" class="py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-extrabold">🎯 回全部題庫</button>
+              </div>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          ${filterPills}
+          <div class="bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-3 mt-4">
+            <div class="text-4xl">🐼🏆</div>
+            <h3 class="text-base font-black">目前沒有錯題！</h3>
+            <p class="text-xs text-slate-500">太棒了！答錯的國文題會自動收錄到這裡讓你重點複習。</p>
+            <button onclick="setQuizFilter('all')" class="cute-btn px-5 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black">回到全部題目</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const activeAnswers = getActiveAnswers();
+      const userAnswer = activeAnswers[q.id];
+      const isAnswered = Boolean(userAnswer);
+      const pct = Math.round(((state.currentIndex + 1) / list.length) * 100);
+      const allDailyAnswered = state.quizFilter === 'daily' && list.every(item => Boolean(state.dailyAnswers[item.id]));
+
+      let topStatusBar = '';
+      if (state.quizFilter === 'daily') {
+        const dotsHTML = list.map((item, idx) => {
+          const ans = state.dailyAnswers[item.id];
+          let cls = 'bg-sky-100 dark:bg-sky-900/60';
+          if (ans) cls = ans === item.answer ? 'bg-emerald-400' : 'bg-rose-400';
+          else if (idx === state.currentIndex) cls = 'bg-sky-500 ring-2 ring-sky-300';
+          return `<button onclick="state.currentIndex=${idx}; renderCurrentTab();" class="h-2.5 flex-1 rounded-full transition-all ${cls}"></button>`;
+        }).join('');
+        topStatusBar = `
+          <div class="bg-sky-100/80 dark:bg-sky-950/60 border-2 border-sky-200 dark:border-sky-800 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-sky-700 dark:text-sky-200">⚡ 每日 5 題快閃（第 ${state.currentIndex + 1}/5 題）</span>
+              <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-300 tabular-nums">⏱️ <span id="daily-timer-display">${formatTimer(state.dailyElapsed)}</span></span>
+            </div>
+            <div class="flex items-center gap-1.5">${dotsHTML}</div>
+          </div>
+        `;
+      } else {
+        topStatusBar = `
+          <div class="flex items-center justify-between gap-3 px-1">
+            <div class="flex-1 flex items-center gap-2">
+              <div class="flex-1 h-2.5 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 to-cyan-400 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+              <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300 tabular-nums">${state.currentIndex + 1}/${list.length}</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white dark:bg-iosDarkCard border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-full text-xs font-extrabold text-amber-600 dark:text-amber-300">
+              <span>🔥 ${state.streak}</span><span class="opacity-40">|</span><span>✓ ${state.score}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const optionsHTML = Object.entries(q.options).map(([key, text]) => {
+        let cardStyle = 'bg-white dark:bg-iosDarkCard border-sky-100 dark:border-sky-900 hover:border-sky-400';
+        let badgeStyle = 'bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300';
+        let statusIcon = '';
+
+        if (isAnswered) {
+          if (key === q.answer) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400';
+            badgeStyle = 'bg-emerald-500 text-white';
+            statusIcon = '<span class="text-emerald-600 dark:text-emerald-400 font-black text-lg">✓</span>';
+          } else if (key === userAnswer) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/40 border-rose-400';
+            badgeStyle = 'bg-rose-500 text-white';
+            statusIcon = '<span class="text-rose-600 dark:text-rose-400 font-black text-lg">✕</span>';
+          } else {
+            cardStyle = 'bg-white/60 dark:bg-iosDarkCard/50 border-slate-200/50 dark:border-slate-800 opacity-55';
+          }
+        }
+        return `
+          <div onclick="selectOption('${q.id}', '${key}')" class="w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] ${cardStyle}">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${badgeStyle}">${key}</span>
+              <span class="text-[15px] font-bold text-[#2D3436] dark:text-slate-100 leading-snug">${highlightVocabTerms(text)}</span>
+            </div>
+            ${statusIcon}
+          </div>
+        `;
+      }).join('');
+
+      const hotspotsHTML = q.hotspots.map((spot, idx) => `
+        <button onclick="openStrategyModal('${q.id}', ${idx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 text-xs font-black transition active:scale-95">
+          <span>🕵️‍♂️</span> 小熊貓破案技巧：${spot.tag}
+        </button>
+      `).join('');
+
+      let feedbackHTML = '';
+      if (isAnswered) {
+        const isCorrect = userAnswer === q.answer;
+        feedbackHTML = `
+          <div class="animate-pop rounded-2xl p-4 border-2 ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700'} space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${isCorrect ? '🎉' : '💡'}</span>
+              <h3 class="font-black text-sm ${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'}">
+                ${isCorrect ? '答對了！小熊貓給你拍拍手 🐼' : `正確答案是 (${q.answer})（已存進錯題本）`}
+              </h3>
+            </div>
+            <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.hotspots[0].explanation}</p>
+            <button onclick="openStrategyModal('${q.id}', 0, true)" class="w-full py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-300 active:scale-95">
+              🎯 查看完整解題技巧與語音教學
+            </button>
+          </div>
+        `;
+      }
+
+      const safeStem = q.stem.replace(/'/g, "\\'");
+
+      container.innerHTML = `
+        ${filterPills}
+        ${topStatusBar}
+
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200/80 dark:border-sky-900/70 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200">${q.year}年・${q.category}</span>
+              ${getDifficultyBadge(q.difficulty)}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="toggleSpeechRate()" class="px-2 py-1 rounded-full bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 text-[10px] font-extrabold text-sky-700 dark:text-sky-300 active:scale-95">
+                ${state.speechRate === 0.8 ? '🐢 慢速' : '🐇 標準'}
+              </button>
+              <button onclick="speakText('${safeStem}')" class="px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95 shadow-xs">🔊 朗讀</button>
+            </div>
+          </div>
+
+          <div class="text-[17px] leading-[1.85] font-bold text-[#2D3436] dark:text-slate-100">
+            ${highlightVocabTerms(q.stem)}
+          </div>
+
+          <p class="text-[11px] text-slate-400">🐼 點擊<span class="term-vocab">虛線灰黑詞</span>可立刻看注音、古今釋義與語音朗讀！</p>
+          <div class="flex flex-wrap gap-2">${hotspotsHTML}</div>
+        </section>
+
+        <section class="space-y-2.5">${optionsHTML}</section>
+        ${feedbackHTML}
+
+        <div class="flex items-center gap-3 pt-1">
+          <button onclick="moveQuestion(-1)" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-sm font-extrabold text-sky-700 dark:text-sky-200 disabled:opacity-40 active:scale-95">
+            ← 上一題
+          </button>
+          ${allDailyAnswered
+            ? `<button onclick="finishDailyFlash()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">🏆 查看 5 題快閃結算</button>`
+            : `<button onclick="moveQuestion(1)" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">${state.currentIndex === list.length - 1 ? '回到第 1 題 ↻' : '下一題 →'}</button>`
+          }
+        </div>
+      `;
+    }
+
+    function selectOption(qId, optKey) {
+      const activeAnswers = getActiveAnswers();
+      if (activeAnswers[qId]) return;
+      const q = QUIZ_DATA.questions.find(item => item.id === qId);
+      activeAnswers[qId] = optKey;
+
+      if (optKey === q.answer) {
+        state.score += 1;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(qId)) state.mistakes.unshift(qId);
+        const prev = state.mistakeMeta[qId] || { count: 0 };
+        state.mistakeMeta[qId] = { count: prev.count + 1, lastWrongAt: getTodayStr() };
+        saveStorage();
+        showToast('💾 錯題已自動存檔至錯題本', '📌');
+      }
+      renderCurrentTab();
+    }
+
+    function moveQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (state.currentIndex + delta < 0) return;
+      if (state.currentIndex + delta >= list.length) state.currentIndex = 0;
+      else state.currentIndex += delta;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 文言文精讀（附逐句白話對照）、白話閱讀（每頁3題＋語音高亮）、文句重組（每頁1題）
+    // =========================================================================
+    function selectClassical(idx) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      state.classicalIdx = idx;
+      state.classicalPage = 1;
+      state.classicalActiveTip = null;
+      state.classicalHighlightPara = null;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function changeClassicalPage(delta) {
+      const next = state.classicalIdx + delta;
+      if (next >= 0 && next < CLASSICAL_PASSAGES.length) selectClassical(next);
+    }
+
+    function toggleClassicalTip(qId, paraIdx) {
+      const p = CLASSICAL_PASSAGES[state.classicalIdx];
+      const q = p.questions.find(item => item.id === qId);
+      if (!q) return;
+      if (state.classicalActiveTip === qId) {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        state.classicalActiveTip = null;
+        state.classicalHighlightPara = null;
+        renderCurrentTab();
+        return;
+      }
+      state.classicalActiveTip = qId;
+      state.classicalHighlightPara = paraIdx;
+      renderCurrentTab();
+      speakText(q.tip, 1.0);
+      showToast(`🔊 語音教學中！已亮起第 ${paraIdx + 1} 段古文線索`, '🕵️‍♂️');
+    }
+
+    function selectModern(idx) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      state.modernIdx = idx;
+      state.modernPage = 1;
+      state.modernActiveTip = null;
+      state.modernHighlightPara = null;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function changeModernPage(delta) {
+      const next = state.modernIdx + delta;
+      if (next >= 0 && next < MODERN_PASSAGES.length) selectModern(next);
+    }
+
+    function toggleModernTip(qId, paraIdx) {
+      const p = MODERN_PASSAGES[state.modernIdx];
+      const q = p.questions.find(item => item.id === qId);
+      if (!q) return;
+      if (state.modernActiveTip === qId) {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        state.modernActiveTip = null;
+        state.modernHighlightPara = null;
+        renderCurrentTab();
+        return;
+      }
+      state.modernActiveTip = qId;
+      state.modernHighlightPara = paraIdx;
+      renderCurrentTab();
+      speakText(q.tip, 1.0);
+      showToast(`🔊 語音教學中！已亮起第 ${paraIdx + 1} 段線索`, '🕵️‍♂️');
+    }
+
+    function scrollToCluePara(prefix, paraIdx) {
+      const el = document.getElementById(`${prefix}-para-${paraIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function changeReorderPage(delta) {
+      const next = state.reorderIdx + delta;
+      if (next < 0 || next >= REORDER_EXERCISES.length) return;
+      state.reorderIdx = next;
+      state.reorderPlaced = [];
+      state.reorderStatus = null;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function renderPracticeTab(container) {
+      const subTabs = `
+        <div class="grid grid-cols-3 p-1 gap-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.practiceSubTab='classical'; renderCurrentTab();" class="py-2 rounded-xl text-[11px] font-black transition ${state.practiceSubTab === 'classical' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            📜 文言精讀 (${CLASSICAL_PASSAGES.length})
+          </button>
+          <button onclick="state.practiceSubTab='modern'; renderCurrentTab();" class="py-2 rounded-xl text-[11px] font-black transition ${state.practiceSubTab === 'modern' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            📰 白話閱讀 (${MODERN_PASSAGES.length})
+          </button>
+          <button onclick="state.practiceSubTab='reorder'; renderCurrentTab();" class="py-2 rounded-xl text-[11px] font-black transition ${state.practiceSubTab === 'reorder' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🧩 文句重組 (${REORDER_EXERCISES.length})
+          </button>
+        </div>
+      `;
+
+      if (state.practiceSubTab === 'classical') {
+        const p = CLASSICAL_PASSAGES[state.classicalIdx];
+        const fullAudio = p.paragraphs.map(x => x.original).join(' ').replace(/'/g, "\\'");
+
+        const switcher = CLASSICAL_PASSAGES.map((item, idx) => `
+          <button onclick="selectClassical(${idx})" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${idx === state.classicalIdx ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-200 border border-sky-200 dark:border-sky-800'}">
+            ${item.emoji} ${item.title.slice(0, 6)}
+          </button>
+        `).join('');
+
+        const parasHTML = p.paragraphs.map((para, pIdx) => {
+          const isHL = state.classicalHighlightPara === pIdx;
+          return `
+            <div id="cls-para-${pIdx}" class="${isHL ? 'clue-highlight' : 'transition-all'} space-y-1.5">
+              ${isHL ? `<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black">📍 古文線索段落（第 ${pIdx + 1} 段）</div>` : ''}
+              <p class="text-[16px] leading-[1.9] font-bold text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(para.original)}</p>
+              ${state.classicalShowModern ? `<p class="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50/90 dark:bg-sky-950/60 p-2.5 rounded-xl border border-sky-200/70 dark:border-sky-800">💬 白話：${para.modern}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const qCards = p.questions.slice(0, state.pageSize3).map(q => {
+          const picked = state.classicalAnswers[q.id];
+          const isAnswered = Boolean(picked);
+          const isTipOpen = state.classicalActiveTip === q.id;
+          const safeTip = q.tip.replace(/'/g, "\\'");
+
+          const opts = Object.entries(q.options).map(([k, txt]) => {
+            let cls = 'bg-sky-50/50 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900 hover:border-sky-400';
+            if (isAnswered) {
+              if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-700 dark:text-emerald-300';
+              else if (k === picked) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-600 dark:text-rose-300';
+              else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+            }
+            return `
+              <button onclick="answerClassical('${q.id}', '${k}', '${q.answer}')" class="w-full p-3 rounded-2xl border-2 text-left text-sm font-bold flex items-center gap-2.5 transition active:scale-[0.99] ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-700 flex items-center justify-center text-xs font-black shrink-0">${k}</span>
+                <span class="text-[#2D3436] dark:text-slate-100">${txt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900/70 space-y-3">
+              <h4 class="text-sm font-black text-[#2D3436] dark:text-white">${q.stem}</h4>
+              <div class="space-y-2">${opts}</div>
+              <button onclick="toggleClassicalTip('${q.id}', ${q.clueParaIdx})" class="w-full py-2 px-3 rounded-xl text-xs font-black transition active:scale-95 flex items-center justify-center gap-1.5 ${isTipOpen ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200'}">
+                <span>🎯</span> ${isTipOpen ? '收合解題技巧（已高亮第 ' + (q.clueParaIdx + 1) + ' 段）' : '解題技巧（語音教學＋高亮段落）'}
+              </button>
+              ${isTipOpen ? `
+                <div class="animate-pop p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-800 dark:text-amber-200">🕵️‍♂️ 小熊貓古文解題技巧</span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="speakText('${safeTip}', 1.0)" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 重聽語音</button>
+                      <button onclick="scrollToCluePara('cls', ${q.clueParaIdx})" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-amber-300 text-amber-700 dark:text-amber-200 text-[11px] font-extrabold active:scale-95">📍 看第 ${q.clueParaIdx + 1} 段</button>
+                    </div>
+                  </div>
+                  <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.tip}</p>
+                </div>
+              ` : ''}
+              ${isAnswered ? `
+                <div class="animate-pop p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-900 dark:text-sky-100 leading-relaxed">
+                  ${picked === q.answer ? '🎉 答對了！' : `💡 正解是 (${q.answer})！`} ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          ${subTabs}
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900/70 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${p.year}</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="state.classicalShowModern=!state.classicalShowModern; renderCurrentTab();" class="px-2.5 py-1 rounded-full text-xs font-extrabold active:scale-95 transition ${state.classicalShowModern ? 'bg-emerald-500 text-white' : 'bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-200'}">
+                  ${state.classicalShowModern ? '🙈 隱藏白話' : '💬 顯示白話翻譯'}
+                </button>
+                <button onclick="speakText('${fullAudio}')" class="px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+              </div>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${p.emoji} ${p.title}</h3>
+            <div class="space-y-3">${parasHTML}</div>
+          </article>
+          <div class="space-y-3">${qCards}</div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="changeClassicalPage(-1)" ${state.classicalIdx <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40 active:scale-95">← 上一篇</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.classicalIdx + 1}/${CLASSICAL_PASSAGES.length} 篇・每頁 3 題</span>
+            <button onclick="changeClassicalPage(1)" ${state.classicalIdx >= CLASSICAL_PASSAGES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一篇 →</button>
+          </div>
+        `;
+      } else if (state.practiceSubTab === 'modern') {
+        const p = MODERN_PASSAGES[state.modernIdx];
+        const fullAudio = p.paragraphs.join(' ').replace(/'/g, "\\'");
+
+        const switcher = MODERN_PASSAGES.map((item, idx) => `
+          <button onclick="selectModern(${idx})" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${idx === state.modernIdx ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-200 border border-sky-200 dark:border-sky-800'}">
+            ${item.emoji} ${item.title.slice(0, 7)}
+          </button>
+        `).join('');
+
+        const parasHTML = p.paragraphs.map((para, pIdx) => {
+          const isHL = state.modernHighlightPara === pIdx;
+          return `
+            <div id="mod-para-${pIdx}" class="${isHL ? 'clue-highlight' : 'transition-all'}">
+              ${isHL ? `<div class="inline-flex items-center gap-1 px-2.5 py-0.5 mb-1.5 rounded-full bg-amber-500 text-white text-[10px] font-black">📍 解題線索段落（第 ${pIdx + 1} 段）</div>` : ''}
+              <p class="text-[15px] leading-[1.9] font-semibold text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(para)}</p>
+            </div>
+          `;
+        }).join('');
+
+        const qCards = p.questions.slice(0, state.pageSize3).map(q => {
+          const picked = state.modernAnswers[q.id];
+          const isAnswered = Boolean(picked);
+          const isTipOpen = state.modernActiveTip === q.id;
+          const safeTip = q.tip.replace(/'/g, "\\'");
+
+          const opts = Object.entries(q.options).map(([k, txt]) => {
+            let cls = 'bg-sky-50/50 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900 hover:border-sky-400';
+            if (isAnswered) {
+              if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-700 dark:text-emerald-300';
+              else if (k === picked) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-600 dark:text-rose-300';
+              else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+            }
+            return `
+              <button onclick="answerModern('${q.id}', '${k}', '${q.answer}')" class="w-full p-3 rounded-2xl border-2 text-left text-sm font-bold flex items-center gap-2.5 transition active:scale-[0.99] ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-700 flex items-center justify-center text-xs font-black shrink-0">${k}</span>
+                <span class="text-[#2D3436] dark:text-slate-100">${txt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900/70 space-y-3">
+              <h4 class="text-sm font-black text-[#2D3436] dark:text-white">${q.stem}</h4>
+              <div class="space-y-2">${opts}</div>
+              <button onclick="toggleModernTip('${q.id}', ${q.clueParaIdx})" class="w-full py-2 px-3 rounded-xl text-xs font-black transition active:scale-95 flex items-center justify-center gap-1.5 ${isTipOpen ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200'}">
+                <span>🎯</span> ${isTipOpen ? '收合解題技巧（已高亮第 ' + (q.clueParaIdx + 1) + ' 段）' : '解題技巧（語音教學＋高亮段落）'}
+              </button>
+              ${isTipOpen ? `
+                <div class="animate-pop p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-800 dark:text-amber-200">🕵️‍♂️ 小熊貓閱讀解題技巧</span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="speakText('${safeTip}', 1.0)" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 重聽語音</button>
+                      <button onclick="scrollToCluePara('mod', ${q.clueParaIdx})" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-amber-300 text-amber-700 dark:text-amber-200 text-[11px] font-extrabold active:scale-95">📍 看第 ${q.clueParaIdx + 1} 段</button>
+                    </div>
+                  </div>
+                  <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.tip}</p>
+                </div>
+              ` : ''}
+              ${isAnswered ? `
+                <div class="animate-pop p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-900 dark:text-sky-100 leading-relaxed">
+                  ${picked === q.answer ? '🎉 答對囉！' : `💡 正解是 (${q.answer})！`} ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          ${subTabs}
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900/70 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${p.year}</span>
+              <button onclick="speakText('${fullAudio}')" class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold active:scale-95">🔊 朗讀全文</button>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${p.emoji} ${p.title}</h3>
+            <div class="space-y-3">${parasHTML}</div>
+          </article>
+          <div class="space-y-3">${qCards}</div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="changeModernPage(-1)" ${state.modernIdx <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40 active:scale-95">← 上一篇</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.modernIdx + 1}/${MODERN_PASSAGES.length} 篇・每頁 3 題</span>
+            <button onclick="changeModernPage(1)" ${state.modernIdx >= MODERN_PASSAGES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一篇 →</button>
+          </div>
+        `;
+      } else {
+        // 文句與詩詞重組（每頁 1 題）
+        const ex = REORDER_EXERCISES[state.reorderIdx];
+        const placedHTML = state.reorderPlaced.length === 0
+          ? `<span class="text-xs font-bold text-sky-400">👆 點選下方中文積木，排出正確順序吧！</span>`
+          : state.reorderPlaced.map((chipIdx, pos) => `
+              <button onclick="removeReorderChip(${pos})" class="animate-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-sm font-extrabold shadow-xs active:scale-95">
+                ${ex.scrambled[chipIdx]}
+              </button>
+            `).join('');
+
+        const bankHTML = ex.scrambled.map((chunk, idx) => {
+          const isUsed = state.reorderPlaced.includes(idx);
+          return `
+            <button onclick="placeReorderChip(${idx})" ${isUsed ? 'disabled' : ''} class="px-3.5 py-2 rounded-2xl border-2 text-sm font-extrabold transition active:scale-95 ${isUsed ? 'bg-slate-100 dark:bg-slate-800/50 border-dashed border-slate-300 dark:border-slate-700 text-transparent select-none' : 'bg-white dark:bg-iosDarkCard border-sky-200 dark:border-sky-800 text-[#2D3436] dark:text-slate-100 hover:border-sky-400 shadow-2xs'}">
+              ${chunk}
+            </button>
+          `;
+        }).join('');
+
+        let resultBanner = '';
+        if (state.reorderStatus === 'correct') {
+          const full = ex.answerOrder.join('');
+          resultBanner = `
+            <div class="animate-pop p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 dark:border-emerald-700 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black text-emerald-700 dark:text-emerald-300">🎉 太棒了！語序完全正確！</span>
+                <button onclick="speakText('${full}')" class="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+              </div>
+              <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${full}</p>
+            </div>
+          `;
+        } else if (state.reorderStatus === 'wrong') {
+          resultBanner = `
+            <div class="animate-pop p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-200">
+              🐼 順序差一點點喔！點上方積木可拿下重排。提示：${ex.hint}
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          ${subTabs}
+          <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900/70 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">🧩 第 ${state.reorderIdx + 1}/${REORDER_EXERCISES.length} 題 ・ ${ex.tag}</span>
+              <button onclick="showToast('💡 ${ex.hint}', '🐼'); speakText('${ex.hint}', 1.0);" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 text-xs font-extrabold active:scale-95">🔊 語音提示</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800">
+              <p class="text-sm font-black text-[#2D3436] dark:text-white">${ex.zh}</p>
+            </div>
+            <div class="min-h-[82px] p-3.5 rounded-2xl bg-sky-50/40 dark:bg-slate-900/60 border-2 border-dashed border-sky-300 dark:border-sky-700 flex flex-wrap gap-2 items-center">
+              ${placedHTML}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">${bankHTML}</div>
+            ${resultBanner}
+            <div class="flex items-center gap-2 pt-2">
+              <button onclick="resetReorder()" class="px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 text-xs font-extrabold text-sky-700 dark:text-sky-300 active:scale-95">🔄 重排</button>
+              <button onclick="checkReorder()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">✨ 檢查順序</button>
+            </div>
+          </section>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="changeReorderPage(-1)" ${state.reorderIdx <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40 active:scale-95">← 上一頁</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.reorderIdx + 1}/${REORDER_EXERCISES.length} 頁（每頁 1 題）</span>
+            <button onclick="changeReorderPage(1)" ${state.reorderIdx >= REORDER_EXERCISES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+          </div>
+        `;
+      }
+    }
+
+    function answerClassical(qId, picked, correct) {
+      if (state.classicalAnswers[qId]) return;
+      state.classicalAnswers[qId] = picked;
+      showToast(picked === correct ? '文言文答對！超厲害 🐼' : '沒關係，看解析再記起來！', picked === correct ? '🎉' : '💡');
+      renderCurrentTab();
+    }
+
+    function answerModern(qId, picked, correct) {
+      if (state.modernAnswers[qId]) return;
+      state.modernAnswers[qId] = picked;
+      showToast(picked === correct ? '白話閱讀答對！🐼' : '差一點！看看段落線索吧', picked === correct ? '🎉' : '💡');
+      renderCurrentTab();
+    }
+
+    function placeReorderChip(idx) {
+      if (state.reorderPlaced.includes(idx)) return;
+      state.reorderPlaced.push(idx);
+      state.reorderStatus = null;
+      speakText(REORDER_EXERCISES[state.reorderIdx].scrambled[idx]);
+      renderCurrentTab();
+    }
+    function removeReorderChip(pos) { state.reorderPlaced.splice(pos, 1); state.reorderStatus = null; renderCurrentTab(); }
+    function resetReorder() { state.reorderPlaced = []; state.reorderStatus = null; renderCurrentTab(); }
+    function checkReorder() {
+      const ex = REORDER_EXERCISES[state.reorderIdx];
+      if (state.reorderPlaced.length < ex.answerOrder.length) { showToast('還有積木沒放上去喔！', '🐼'); return; }
+      const attempt = state.reorderPlaced.map(i => ex.scrambled[i]).join('');
+      const target = ex.answerOrder.join('');
+      if (attempt === target) {
+        state.reorderStatus = 'correct';
+        speakText(target);
+        showToast('太棒了！文句重組過關 🎉', '🏆');
+      } else {
+        state.reorderStatus = 'wrong';
+        showToast('順序不太對喔，再調一下試試！', '🐼');
+      }
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 國文必考詞庫（每頁 10 組、複習區、完成 10 組自動觸發測驗小遊戲、錯題本）
+    // =========================================================================
+    function getFilteredVocabList() {
+      const allList = Object.values(QUIZ_DATA.vocabulary);
+      let list = allList;
+      if (state.vocabFilter === 'review') list = allList.filter(v => state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'vocabMistakes') list = state.vocabMistakes.map(k => QUIZ_DATA.vocabulary[k]).filter(Boolean);
+      else if (state.vocabFilter === 'unlearned') list = allList.filter(v => !state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'saved') list = state.savedVocab.map(k => QUIZ_DATA.vocabulary[k]).filter(Boolean);
+      else if (['古文虛實詞', '高頻成語', '易錯形音義'].includes(state.vocabFilter)) {
+        list = allList.filter(v => v.category === state.vocabFilter);
+      }
+
+      if (state.vocabSearch && state.vocabSearch.trim()) {
+        const kw = state.vocabSearch.trim();
+        list = list.filter(v => v.term.includes(kw) || v.zh.includes(kw) || v.note.includes(kw));
+      }
+      return list;
+    }
+
+    function setVocabFilter(f) {
+      state.vocabFilter = f;
+      state.vocabPage = 1;
+      state.vocabGame.active = false;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function onVocabSearchInput(val) {
+      state.vocabSearch = val;
+      state.vocabPage = 1;
+      renderCurrentTab();
+      const el = document.getElementById('vocab-search-input');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+
+    function changeVocabPage(delta) {
+      const list = getFilteredVocabList();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.vocabPageSize));
+      const next = Math.min(totalPages, Math.max(1, state.vocabPage + delta));
+      if (next === state.vocabPage) return;
+      state.vocabPage = next;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function removeVocabMistake(term) {
+      state.vocabMistakes = state.vocabMistakes.filter(k => k !== term);
+      saveStorage();
+      showToast(`已將「${term}」移出詞彙錯題區 🎉`, '✅');
+      renderCurrentTab();
+    }
+
+    function toggleLearnedVocab(term, reopenSheet = false) {
+      const wasLearned = state.learnedVocab.includes(term);
+      if (wasLearned) {
+        state.learnedVocab = state.learnedVocab.filter(k => k !== term);
+        showToast('已移回「尚未學習」清單', '🌱');
+      } else {
+        state.learnedVocab.unshift(term);
+        showToast('學習完成！已加入「🔄 複習區」🎉', '✅');
+      }
+      saveStorage();
+      if (reopenSheet) openVocabSheet(term);
+
+      if (state.activeTab === 'notebook') {
+        renderCurrentTab();
+        if (!wasLearned && state.notebookSubTab === 'vocab' && !state.vocabGame.active && state.vocabFilter !== 'unlearned' && state.vocabFilter !== 'review') {
+          const list = getFilteredVocabList();
+          const startIdx = (state.vocabPage - 1) * state.vocabPageSize;
+          const pageItems = list.slice(startIdx, startIdx + state.vocabPageSize);
+          if (pageItems.length > 0 && pageItems.every(v => state.learnedVocab.includes(v.term))) {
+            showToast(`🎉 第 ${state.vocabPage} 頁 ${pageItems.length} 組詞彙全完成！啟動測驗小遊戲！`, '🎮');
+            setTimeout(() => startVocabGame(pageItems, `第 ${state.vocabPage} 頁國文詞彙大挑戰`), 450);
+          }
+        }
+      }
+    }
+
+    // --- 國文詞彙測驗小遊戲 ---
+    function startVocabGame(wordList, title = '國文詞彙小遊戲') {
+      if (!wordList || wordList.length === 0) { showToast('目前沒有可測驗的詞彙喔！', '🐼'); return; }
+      const shuffled = [...wordList].sort(() => Math.random() - 0.5);
+      state.vocabGame = { active: true, title, words: shuffled, currentIdx: 0, results: [], lastFeedback: null, finished: false };
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+      setTimeout(() => {
+        speakText(shuffled[0].term);
+        const inp = document.getElementById('vocab-game-input');
+        if (inp) inp.focus();
+      }, 200);
+    }
+
+    function startCurrentPageGame() {
+      const list = getFilteredVocabList();
+      const startIdx = (state.vocabPage - 1) * state.vocabPageSize;
+      const pageItems = list.slice(startIdx, startIdx + state.vocabPageSize);
+      startVocabGame(pageItems, `第 ${state.vocabPage} 頁詞彙測驗 (${pageItems.length}組)`);
+    }
+
+    function startReviewRandomGame() {
+      const learned = Object.values(QUIZ_DATA.vocabulary).filter(v => state.learnedVocab.includes(v.term));
+      startVocabGame([...learned].sort(() => Math.random() - 0.5).slice(0, 10), '🔄 複習區隨機抽考');
+    }
+
+    function startVocabMistakesGame() {
+      const list = state.vocabMistakes.map(k => QUIZ_DATA.vocabulary[k]).filter(Boolean);
+      startVocabGame(list.slice(0, 10), '🚨 詞彙錯題特訓');
+    }
+
+    function verifyMeaning(userInput, vocabObj) {
+      const clean = userInput.trim().replace(/[；;、,，。！？!?.\s（）()]/g, '');
+      if (!clean) return false;
+      const parts = vocabObj.zh.replace(/（[^）]*）/g, '').split(/[；;、,，/]/).map(s => s.trim()).filter(Boolean);
+      return parts.some(p => p.includes(clean) || clean.includes(p)) || vocabObj.zh.includes(clean);
+    }
+
+    function submitVocabGameAnswer(forceSkip = false) {
+      const g = state.vocabGame;
+      if (!g.active || g.finished || g.lastFeedback) return;
+      const curr = g.words[g.currentIdx];
+      const inp = document.getElementById('vocab-game-input');
+      const userText = forceSkip ? '' : (inp ? inp.value.trim() : '');
+      if (!forceSkip && !userText) { showToast('請輸入這個詞的意思，或點「看答案」喔！', '✏️'); return; }
+
+      const isCorrect = !forceSkip && verifyMeaning(userText, curr);
+      g.results.push({ term: curr.term, userInput: userText || '（跳過）', isCorrect, correctZh: curr.zh });
+      g.lastFeedback = { isCorrect, userInput: userText || '（跳過）', correctZh: curr.zh, note: curr.note };
+
+      if (isCorrect) {
+        showToast('答對了！小熊貓幫你加分 🎉', '✨');
+      } else {
+        if (!state.vocabMistakes.includes(curr.term)) {
+          state.vocabMistakes.unshift(curr.term);
+          saveStorage();
+        }
+        showToast(`已記錄「${curr.term}」到詞彙錯題區`, '📌');
+      }
+      renderCurrentTab();
+    }
+
+    function nextVocabGameQuestion() {
+      const g = state.vocabGame;
+      if (!g.active) return;
+      if (g.currentIdx + 1 >= g.words.length) { g.finished = true; g.lastFeedback = null; renderCurrentTab(); return; }
+      g.currentIdx += 1;
+      g.lastFeedback = null;
+      renderCurrentTab();
+      setTimeout(() => {
+        speakText(g.words[g.currentIdx].term);
+        const inp = document.getElementById('vocab-game-input');
+        if (inp) inp.focus();
+      }, 150);
+    }
+
+    function closeVocabGame(targetFilter = null) {
+      state.vocabGame.active = false;
+      if (targetFilter) { state.vocabFilter = targetFilter; state.vocabPage = 1; }
+      renderCurrentTab();
+    }
+
+    function renderVocabGame(subTabs) {
+      const g = state.vocabGame;
+      if (g.finished) {
+        const total = g.words.length;
+        const ok = g.results.filter(r => r.isCorrect).length;
+        const wrong = g.results.filter(r => !r.isCorrect);
+        const acc = Math.round((ok / total) * 100);
+        return `
+          ${subTabs}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 dark:border-sky-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white text-3xl flex items-center justify-center shadow-lg">${acc === 100 ? '🏆' : '🎮'}</div>
+            <h2 class="text-lg font-black">${acc === 100 ? '👑 滿分通關！國文小狀元！' : '✨ 挑戰完成！錯字已存進錯題區！'}</h2>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[10px] font-bold text-emerald-600">答對</div><div class="text-xl font-black text-emerald-700">${ok}/${total}</div></div>
+              <div class="p-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40"><div class="text-[10px] font-bold text-sky-600">正確率</div><div class="text-xl font-black text-sky-700">${acc}%</div></div>
+              <div class="p-2.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[10px] font-bold text-rose-600">錯題</div><div class="text-xl font-black text-rose-700">${wrong.length}</div></div>
+            </div>
+            ${wrong.length > 0 ? `<button onclick="closeVocabGame('vocabMistakes')" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-rose-400 to-orange-400 text-white text-sm font-black">🚨 前往詞彙錯題區複習</button>` : ''}
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="startVocabGame(state.vocabGame.words, state.vocabGame.title)" class="py-2.5 rounded-2xl bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black">🔄 再測一次</button>
+              <button onclick="closeVocabGame()" class="py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-black">← 回詞彙列表</button>
+            </div>
+          </section>
+        `;
+      }
+
+      const w = g.words[g.currentIdx];
+      const dots = g.words.map((_, idx) => {
+        const res = g.results[idx];
+        let cls = 'bg-sky-100 dark:bg-sky-900/60';
+        if (res) cls = res.isCorrect ? 'bg-emerald-400' : 'bg-rose-400';
+        else if (idx === g.currentIdx) cls = 'bg-sky-500 ring-2 ring-sky-300';
+        return `<div class="h-2 flex-1 rounded-full ${cls}"></div>`;
+      }).join('');
+
+      return `
+        ${subTabs}
+        <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 dark:border-sky-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black">🎮 ${g.title}</span>
+            <button onclick="closeVocabGame()" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs font-bold">✕ 離開</button>
+          </div>
+          <div class="flex items-center gap-1">${dots}</div>
+          <div class="p-5 rounded-3xl bg-sky-50/90 dark:bg-sky-950/50 border-2 border-sky-200/80 dark:border-sky-800 text-center space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-sky-600 dark:text-sky-300 text-[11px] font-extrabold border border-sky-200">${w.category} ・ ${w.pos}</span>
+            <div class="text-3xl font-black text-[#2D3436] dark:text-white tracking-widest">${w.term}</div>
+            <div class="text-xs font-bold text-slate-400">${w.phonetic}</div>
+            <button onclick="speakText('${w.term}')" class="px-4 py-1.5 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 聽讀音</button>
+          </div>
+          ${!g.lastFeedback ? `
+            <div class="space-y-2.5">
+              <input id="vocab-game-input" type="text" onkeydown="if(event.key==='Enter'){submitVocabGameAnswer(false);}" placeholder="輸入白話意思關鍵字（例：前往、邀請、堅持）..." class="w-full px-4 py-3 rounded-2xl bg-sky-50/60 dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 text-sm font-bold text-[#2D3436] dark:text-white focus:outline-none focus:border-sky-500" />
+              <div class="flex items-center gap-2">
+                <button onclick="submitVocabGameAnswer(true)" class="px-3.5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold">💡 看答案</button>
+                <button onclick="submitVocabGameAnswer(false)" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">✨ 驗證答案</button>
+              </div>
+            </div>
+          ` : `
+            <div class="animate-pop p-4 rounded-2xl border-2 space-y-2 ${g.lastFeedback.isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300'}">
+              <div class="text-sm font-black ${g.lastFeedback.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${g.lastFeedback.isCorrect ? '🎉 答對了！' : `😅 再記一次（你填：${g.lastFeedback.userInput}）`}</div>
+              <div class="text-xs font-bold text-[#2D3436] dark:text-slate-100">📖 釋義：${g.lastFeedback.correctZh}</div>
+              <div class="text-[11px] font-bold text-sky-700 dark:text-sky-300">💡 ${g.lastFeedback.note}</div>
+              <button onclick="nextVocabGameQuestion()" class="cute-btn w-full mt-2 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black">${g.currentIdx + 1 >= g.words.length ? '🏆 查看結算' : '下一題 →'}</button>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderNotebookTab(container) {
+      const allList = Object.values(QUIZ_DATA.vocabulary);
+      const totalCount = allList.length;
+      const learnedCount = allList.filter(v => state.learnedVocab.includes(v.term)).length;
+      const unlearnedCount = totalCount - learnedCount;
+      const pct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+
+      const subTabs = `
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.notebookSubTab='vocab'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'vocab' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🐼 國文詞庫 (${learnedCount}/${totalCount})
+          </button>
+          <button onclick="state.notebookSubTab='mistakes'; state.vocabGame.active=false; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'mistakes' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🔁 題目錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      if (state.notebookSubTab === 'mistakes') {
+        if (state.mistakes.length === 0) {
+          container.innerHTML = `${subTabs}<div class="bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-2 mt-2"><div class="text-4xl">🐼✨</div><h3 class="font-black">題目錯題本目前空空的！</h3><p class="text-xs text-slate-500">刷題答錯的國文題目都會自動存檔到這裡喔！</p></div>`;
+          return;
+        }
+        const cards = state.mistakes.map(qId => {
+          const q = QUIZ_DATA.questions.find(i => i.id === qId);
+          if (!q) return '';
+          const meta = state.mistakeMeta[qId];
+          return `
+            <div class="bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900/70 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-sky-600 dark:text-sky-300">${q.year}年・${q.category} ${meta ? `(錯 ${meta.count} 次)` : ''}</span>
+                ${getDifficultyBadge(q.difficulty)}
+              </div>
+              <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.stem}</p>
+              <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl">正解：(${q.answer}) ${q.options[q.answer]}</div>
+              <div class="flex items-center gap-2">
+                <button onclick="practiceSingleMistake('${q.id}')" class="cute-btn flex-1 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold">立即重練</button>
+                <button onclick="removeMistake('${q.id}')" class="px-3.5 py-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-200 text-xs font-extrabold">✓ 已學會移除</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML = `${subTabs}<div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      if (state.vocabGame.active) {
+        container.innerHTML = renderVocabGame(subTabs);
+        return;
+      }
+
+      const dashboard = `
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-4 border-2 border-sky-200/90 dark:border-sky-900 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-sky-700 dark:text-sky-300">☁️ 必考形音義・成語・古文詞庫（每頁 10 組）</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-[11px] font-black text-emerald-700 dark:text-emerald-300">完成率 ${pct}%</span>
+          </div>
+          <div class="h-3.5 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden p-0.5 border border-sky-200/70">
+            <div class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 rounded-full transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <button onclick="setVocabFilter('all')" class="p-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border-2 border-sky-200/80"><div class="text-[10px] font-extrabold text-sky-600">📚 全部詞彙</div><div class="text-xl font-black text-[#2D3436] dark:text-white">${totalCount}</div></button>
+            <button onclick="setVocabFilter('review')" class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200/80"><div class="text-[10px] font-extrabold text-emerald-600">🔄 複習區</div><div class="text-xl font-black text-emerald-700 dark:text-emerald-300">${learnedCount}</div></button>
+            <button onclick="setVocabFilter('unlearned')" class="p-2.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200/80"><div class="text-[10px] font-extrabold text-amber-600">🌱 尚未學習</div><div class="text-xl font-black text-amber-700 dark:text-amber-300">${unlearnedCount}</div></button>
+          </div>
+          <div class="relative">
+            <input id="vocab-search-input" type="text" value="${state.vocabSearch || ''}" oninput="onVocabSearchInput(this.value)" placeholder="🔍 搜尋成語、古文字詞或解釋..." class="w-full pl-3.5 pr-8 py-2 rounded-xl bg-sky-50/70 dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-bold text-[#2D3436] dark:text-white focus:outline-none focus:border-sky-400" />
+            ${state.vocabSearch ? `<button onclick="onVocabSearchInput('')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-bold">✕</button>` : ''}
+          </div>
+        </section>
+      `;
+
+      const vmCount = state.vocabMistakes.filter(k => Boolean(QUIZ_DATA.vocabulary[k])).length;
+      const filterBar = `
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setVocabFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === 'all' ? 'bg-sky-500 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-sky-700'}">📚 全部 (${totalCount})</button>
+          <button onclick="setVocabFilter('review')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === 'review' ? 'bg-emerald-500 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-emerald-700'}">🔄 複習區 (${learnedCount})</button>
+          <button onclick="setVocabFilter('vocabMistakes')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === 'vocabMistakes' ? 'bg-rose-500 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-rose-600'}">🚨 詞彙錯題 (${vmCount})</button>
+          <button onclick="setVocabFilter('古文虛實詞')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === '古文虛實詞' ? 'bg-cyan-500 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-cyan-700'}">📜 古文虛實詞</button>
+          <button onclick="setVocabFilter('高頻成語')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === '高頻成語' ? 'bg-orange-400 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-orange-600'}">🏮 高頻成語</button>
+          <button onclick="setVocabFilter('易錯形音義')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === '易錯形音義' ? 'bg-indigo-400 text-white' : 'bg-white dark:bg-iosDarkCard border border-sky-200 text-indigo-600'}">🔤 易錯形音義</button>
+        </div>
+      `;
+
+      const displayList = getFilteredVocabList();
+      if (displayList.length === 0) {
+        container.innerHTML = `${subTabs}${dashboard}${filterBar}<div class="bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 space-y-2"><div class="text-4xl">🐼✨</div><p class="text-sm font-black">目前沒有符合的詞彙</p></div>`;
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(displayList.length / state.vocabPageSize));
+      if (state.vocabPage > totalPages) state.vocabPage = totalPages;
+      const startIdx = (state.vocabPage - 1) * state.vocabPageSize;
+      const pageItems = displayList.slice(startIdx, startIdx + state.vocabPageSize);
+      const pageDone = pageItems.filter(v => state.learnedVocab.includes(v.term)).length;
+
+      const actionBanner = `
+        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200/80 dark:border-sky-800">
+          <div class="text-xs font-extrabold">📄 第 <span class="text-sky-600 font-black">${state.vocabPage}/${totalPages}</span> 頁 <span class="text-[11px] text-slate-400">（完成 ${pageDone}/${pageItems.length}）</span></div>
+          <button onclick="${state.vocabFilter === 'review' ? 'startReviewRandomGame()' : state.vocabFilter === 'vocabMistakes' ? 'startVocabMistakesGame()' : 'startCurrentPageGame()'}" class="px-3 py-1.5 rounded-xl bg-sky-500 text-white text-[11px] font-black active:scale-95">
+            🎮 測驗本頁 ${pageItems.length} 組
+          </button>
+        </div>
+      `;
+
+      const cards = pageItems.map((v, idx) => {
+        const isLearned = state.learnedVocab.includes(v.term);
+        const isMistake = state.vocabMistakes.includes(v.term);
+        return `
+          <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 ${isLearned ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/20' : 'border-sky-100 dark:border-sky-900/70'} space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-6 h-6 rounded-lg bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-[11px] font-black flex items-center justify-center">${startIdx + idx + 1}</span>
+                <span class="text-lg font-black text-[#2D3436] dark:text-slate-100">${v.term}</span>
+                <span class="text-xs font-bold text-slate-400">${v.phonetic}</span>
+                ${isMistake ? '<span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-600 text-[10px] font-black">錯詞</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="speakText('${v.term}')" class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold active:scale-95">🔊</button>
+                <button onclick="toggleLearnedVocab('${v.term}')" class="px-2.5 py-1 rounded-full text-xs font-extrabold active:scale-95 ${isLearned ? 'bg-emerald-500 text-white' : 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200'}">
+                  ${isLearned ? '✅ 已學習完成' : '○ 標記學會'}
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-[10px] font-black">${v.category}</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">${v.pos}</span>
+            </div>
+            <p class="text-xs font-extrabold text-[#2D3436] dark:text-slate-100">${v.zh}</p>
+            <p class="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50/80 dark:bg-sky-950/40 p-2.5 rounded-xl">💡 ${v.note}</p>
+            ${state.vocabFilter === 'vocabMistakes' ? `<button onclick="removeVocabMistake('${v.term}')" class="w-full py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-extrabold">✓ 我記住了，移出錯題區</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const pagination = `
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button onclick="changeVocabPage(-1)" ${state.vocabPage <= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 disabled:opacity-40">← 上一頁</button>
+          <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.vocabPage}/${totalPages} 頁</span>
+          <button onclick="changeVocabPage(1)" ${state.vocabPage >= totalPages ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+        </div>
+      `;
+
+      container.innerHTML = `${subTabs}${dashboard}${filterBar}${actionBanner}<div class="space-y-3">${cards}</div>${pagination}`;
+    }
+
+    function practiceSingleMistake(qId) {
+      delete state.answers[qId];
+      state.quizFilter = 'all';
+      state.currentIndex = QUIZ_DATA.questions.findIndex(q => q.id === qId);
+      switchTab('quiz');
+    }
+
+    function removeMistake(qId) {
+      state.mistakes = state.mistakes.filter(id => id !== qId);
+      saveStorage();
+      showToast('已從錯題本移除 🎉', '✅');
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 9. TAB 4: 互動國文動畫微課程
+    // =========================================================================
+    function renderLessonsTab(container) {
+      if (!state.activeLessonId) {
+        const cards = GRAMMAR_LESSONS.map(lesson => `
+          <div onclick="startLesson('${lesson.id}')" class="cursor-pointer cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900/70 transition active:scale-[0.99] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r ${lesson.color}">${lesson.tag}</span>
+              <span class="text-xs font-extrabold text-sky-500">60秒 互動語音卡 →</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${lesson.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${lesson.subtitle}</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-extrabold text-sky-600 dark:text-sky-300">
+              <span>🔊 中文語音導讀</span><span>•</span><span>⏸️ 課中暫停闖關</span>
+            </div>
+          </div>
+        `).join('');
+        container.innerHTML = `<div class="px-1"><h2 class="text-lg font-black">🎬 互動國文微課程</h2><p class="text-xs text-slate-500">60 秒動畫圖卡＋語音口訣，把會考國文大魔王一次破解</p></div><div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      const lesson = GRAMMAR_LESSONS.find(l => l.id === state.activeLessonId);
+      const slide = lesson.slides[state.lessonSlideIdx];
+      const isLocked = slide.type === 'checkpoint' && !state.lessonCheckpointPassed;
+
+      let bodyHTML = slide.visualHTML || '';
+      if (slide.type === 'checkpoint') {
+        const opts = slide.options.map((opt, idx) => `
+          <button onclick="answerCheckpoint(${opt.isCorrect})" class="w-full p-3.5 rounded-2xl border-2 text-left text-sm font-bold transition ${state.lessonCheckpointPassed && opt.isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-700' : 'bg-white dark:bg-slate-800 border-sky-200 dark:border-sky-800 hover:border-sky-400'}">
+            ${idx === 0 ? 'A.' : 'B.'} ${opt.label}
+          </button>
+        `).join('');
+        bodyHTML = `
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-800 space-y-3">
+            <div class="text-xs font-black text-amber-700 dark:text-amber-300">⏸️ 暫停闖關題（答對才能繼續）</div>
+            <p class="text-base font-bold text-[#2D3436] dark:text-slate-100">${slide.question}</p>
+            <div class="space-y-2">${opts}</div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between">
+          <button onclick="state.activeLessonId=null; window.speechSynthesis.cancel(); renderCurrentTab();" class="text-xs font-extrabold text-sky-600">← 返回課程列表</button>
+          <span class="text-xs font-black text-sky-600">${slide.badge}</span>
+        </div>
+        <div class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200/80 dark:border-sky-900 space-y-4">
+          <h3 class="text-lg font-black leading-snug">${slide.title}</h3>
+          ${bodyHTML}
+          <button onclick="speakText('${slide.speechZh.replace(/'/g, '')}', 1.0)" class="w-full py-2.5 rounded-xl bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black active:scale-95">🔊 重聽小熊貓語音講解</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="moveLessonSlide(-1)" ${state.lessonSlideIdx === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 text-sm font-extrabold disabled:opacity-40">← 上一步</button>
+          <button onclick="moveLessonSlide(1)" ${isLocked ? 'disabled' : ''} class="cute-btn flex-1 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black disabled:opacity-40">
+            ${state.lessonSlideIdx === lesson.slides.length - 1 ? '🎉 完成課程' : (isLocked ? '🔒 請先答對闖關題' : '下一步 →')}
+          </button>
+        </div>
+      `;
+    }
+
+    function startLesson(id) {
+      state.activeLessonId = id;
+      state.lessonSlideIdx = 0;
+      state.lessonCheckpointPassed = false;
+      renderCurrentTab();
+      const l = GRAMMAR_LESSONS.find(x => x.id === id);
+      if (l) speakText(l.slides[0].speechZh, 1.0);
+    }
+
+    function answerCheckpoint(ok) {
+      if (ok) { state.lessonCheckpointPassed = true; showToast('答對了！解鎖下一步 🎉', '🐼'); renderCurrentTab(); }
+      else showToast('再想一下口訣喔！', '💡');
+    }
+
+    function moveLessonSlide(delta) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      const lesson = GRAMMAR_LESSONS.find(l => l.id === state.activeLessonId);
+      const next = state.lessonSlideIdx + delta;
+      if (next < 0) return;
+      if (next >= lesson.slides.length) { state.activeLessonId = null; showToast('恭喜完成國文微課程 🏆', '🐼'); renderCurrentTab(); return; }
+      state.lessonSlideIdx = next;
+      renderCurrentTab();
+      speakText(lesson.slides[next].speechZh, 1.0);
+    }
+
+    // =========================================================================
+    // 10. 國文詞卡 Bottom Sheet、小熊貓破案彈窗、安裝教學、一鍵下載
+    // =========================================================================
+    function openVocabSheet(term) {
+      const v = QUIZ_DATA.vocabulary[term];
+      if (!v) return;
+      const isLearned = state.learnedVocab.includes(term);
+
+      document.getElementById('vocab-sheet-content').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-2xl font-black text-[#2D3436] dark:text-white">${v.term}</h3>
+              <button onclick="speakText('${v.term}')" class="px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+              <button onclick="toggleLearnedVocab('${v.term}', true)" class="px-3 py-1 rounded-full text-xs font-extrabold border ${isLearned ? 'bg-emerald-100 border-emerald-400 text-emerald-700' : 'bg-sky-50 border-sky-200 text-sky-700'}">
+                ${isLearned ? '✅ 已學習完成' : '○ 標記已學會'}
+              </button>
+            </div>
+            <p class="text-sm font-bold text-slate-400 mt-1">${v.phonetic} ・ ${v.category}（${v.pos}）</p>
+          </div>
+          <button onclick="closeVocabSheet()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 font-bold text-sm">✕</button>
+        </div>
+        <div class="mt-4 p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 space-y-2">
+          <div class="text-xs font-black text-sky-700 dark:text-sky-300">📖 核心釋義</div>
+          <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${v.zh}</p>
+        </div>
+        <div class="mt-3 p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 space-y-1.5">
+          <div class="text-xs font-black text-amber-800 dark:text-amber-200">🐼 會考陷阱與記憶重點</div>
+          <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.note}</p>
+        </div>
+      `;
+
+      const container = document.getElementById('vocab-sheet-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('vocab-backdrop').classList.remove('opacity-0');
+        document.getElementById('vocab-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeVocabSheet() {
+      document.getElementById('vocab-backdrop').classList.add('opacity-0');
+      document.getElementById('vocab-panel').classList.add('translate-y-full');
+      setTimeout(() => document.getElementById('vocab-sheet-container').classList.add('hidden', 'pointer-events-none'), 300);
+    }
+
+    function openCenterModal(innerHTML) {
+      document.getElementById('center-modal-content').innerHTML = innerHTML;
+      const container = document.getElementById('center-modal-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('center-backdrop').classList.remove('opacity-0');
+        document.getElementById('center-panel').classList.remove('opacity-0', 'scale-95');
+      });
+    }
+
+    function closeCenterModal() {
+      document.getElementById('center-backdrop').classList.add('opacity-0');
+      document.getElementById('center-panel').classList.add('opacity-0', 'scale-95');
+      setTimeout(() => document.getElementById('center-modal-container').classList.add('hidden', 'pointer-events-none'), 220);
+    }
+
+    function openStrategyModal(qId, spotIdx, autoExpand = false) {
+      const q = QUIZ_DATA.questions.find(i => i.id === qId);
+      const spot = q.hotspots[spotIdx];
+      const safeStrategy = spot.strategy.replace(/'/g, "\\'");
+
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🕵️‍♂️</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black">國文破案：${spot.tag}</span>
+          </div>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-50 text-sky-600 font-bold text-sm">✕</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 mb-3 text-sm font-black text-[#2D3436] dark:text-slate-100">
+          🔎 關鍵線索：「${spot.phrase}」
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 mb-3">
+          <div class="text-xs font-black text-rose-600 mb-1">🚨 常見陷阱</div>
+          <p class="text-sm font-bold text-rose-800 dark:text-rose-200">${spot.trapAlert}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300/80 mb-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-amber-800 dark:text-amber-300">🎯 解題技巧步驟</span>
+            <button onclick="speakText('${safeStrategy}', 1.0)" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 語音教學</button>
+          </div>
+          <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${spot.strategy}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200 mb-3">
+          <div class="text-xs font-black text-sky-600 mb-1">💡 小熊貓提示</div>
+          <p class="text-sm font-bold text-[#2D3436] dark:text-slate-200">${spot.hint}</p>
+        </div>
+        <button onclick="document.getElementById('zh-exp-box').classList.toggle('hidden')" class="cute-btn w-full py-2.5 px-3.5 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-100 text-xs font-black flex items-center justify-between">
+          <span>📖 打開完整解析（防暴雷）</span><span>▼</span>
+        </button>
+        <div id="zh-exp-box" class="${autoExpand ? '' : 'hidden'} mt-2.5 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 text-sm font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">
+          ${spot.explanation}
+        </div>
+      `);
+    }
+
+    function openInstallModal() {
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-[#2D3436] dark:text-white">📲 下載國文 App & 裝到 iPhone</h3>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 text-sky-600 font-bold text-sm">✕</button>
+        </div>
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <button onclick="downloadAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
+            <span>⬇️</span> 一鍵下載乾淨版 index.html
+          </button>
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200 space-y-2 text-xs font-bold text-[#2D3436] dark:text-slate-200">
+            <div class="text-sky-700 font-black">📱 獨立上架 GitHub Pages（建議新開專案 cap2027-chinese）：</div>
+            <div>1️⃣ 點上方按鈕下載乾淨版 <code>index.html</code>。</div>
+            <div>2️⃣ 在 GitHub 建一個新專案 <code>cap2027-chinese</code> ➔ 上傳 <code>index.html</code> ➔ 開啟 Pages。</div>
+            <div>3️⃣ 用 iPhone <strong>Safari</strong> 打開網址 ➔ 分享 ➔ <strong>「加入主畫面」</strong>，桌面就會同時有英文小柴 🐶 和國文熊貓 🐼！</div>
+          </div>
+        </div>
+      `);
+    }
+
+    function downloadAppHTML() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        clone.className = 'light';
+        clone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
+
+        const mainEl = clone.querySelector('#main-content');
+        if (mainEl) mainEl.innerHTML = '';
+
+        ['vocab-sheet-container', 'center-modal-container'].forEach(id => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.classList.add('hidden', 'pointer-events-none');
+        });
+        const vb = clone.querySelector('#vocab-backdrop'); if (vb) vb.classList.add('opacity-0');
+        const vp = clone.querySelector('#vocab-panel'); if (vp) vp.classList.add('translate-y-full');
+        const cb = clone.querySelector('#center-backdrop'); if (cb) cb.classList.add('opacity-0');
+        const cp = clone.querySelector('#center-panel'); if (cp) cp.classList.add('opacity-0', 'scale-95');
+        const toastEl = clone.querySelector('#toast'); if (toastEl) toastEl.classList.add('opacity-0', 'translate-y-2');
+
+        const fullHTML = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('🎉 已下載國文版乾淨 index.html！', '⬇️');
+      } catch (err) {
+        console.error(err);
+        showToast('下載受瀏覽器限制，請由編輯器匯出檔案', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '🔊') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 1800);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+      updateCountdown();
+      switchTab('quiz');
+    };
+  </script>
+
+</body></html>
