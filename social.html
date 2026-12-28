@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>2027 會考社會 A++ 衝刺</title>
+
+  <!-- iOS PWA 主畫面全螢幕設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="會考社會A++">
+  <meta name="theme-color" content="#E0F2FE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B192C" media="(prefers-color-scheme: dark)">
+
+  <!-- 可愛圓體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Nunito"', 'ui-rounded', '"SF Pro Rounded"', '"PingFang TC"', 'sans-serif'],
+          },
+          colors: {
+            iosBg: '#EAF6FF',
+            iosCard: '#FFFFFF',
+            iosDarkBg: '#0B192C',
+            iosDarkCard: '#132742',
+            vocabInk: '#2D3436',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    /* 可愛淺天空藍波點背景 */
+    .cute-sky-bg {
+      background-color: #E0F2FE;
+      background-image: radial-gradient(#BAE6FD 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .dark .cute-sky-bg {
+      background-color: #081322;
+      background-image: radial-gradient(#1E3A5F 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    .safe-top { padding-top: max(12px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(10px, var(--sab)); }
+
+    .sheet-backdrop { transition: opacity 0.25s ease; }
+    .sheet-panel { transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1); }
+    .modal-panel { transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.94) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes floatCute {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    .animate-float { animation: floatCute 2.6s infinite ease-in-out; }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-soft { animation: pulseSoft 2s infinite ease-in-out; }
+
+    /* 可愛立體泡泡按鈕 */
+    .cute-btn {
+      box-shadow: 0 4px 0 rgba(14, 165, 233, 0.32), 0 6px 14px rgba(56, 189, 248, 0.22);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cute-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(14, 165, 233, 0.32);
+    }
+
+    /* 淺天空藍立體浮雕卡片 */
+    .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(125, 211, 252, 0.55), 0 10px 20px -6px rgba(56, 189, 248, 0.18);
+    }
+    .dark .cute-card-3d {
+      box-shadow: 0 5px 0 rgba(12, 74, 110, 0.6), 0 10px 20px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 社會科重點專有名詞：灰黑色主色 (#2D3436) 搭淺藍虛線 */
+    .word-vocab {
+      color: #2D3436;
+      border-bottom: 2.5px dotted #38BDF8;
+      font-weight: 900;
+      padding: 0 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .word-vocab:hover { background-color: rgba(186, 230, 253, 0.55); }
+    .dark .word-vocab {
+      color: #F1F5F9;
+      border-bottom-color: #7DD3FC;
+    }
+    .dark .word-vocab:hover { background-color: rgba(14, 165, 233, 0.25); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 跨科題組解題線索段落 Highlight */
+    .clue-highlight {
+      background: linear-gradient(120deg, rgba(254, 240, 138, 0.92), rgba(253, 224, 71, 0.65));
+      border: 2px solid #F59E0B;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.25);
+      transition: all 0.28s ease;
+    }
+    .dark .clue-highlight {
+      background: rgba(180, 83, 9, 0.35);
+      border-color: #FBBF24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Zen Maru Gothic", "Nunito", ui-rounded, "SF Pro Rounded", "PingFang TC", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.bottom-24{bottom:6rem}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.right-3{right:0.75rem}.top-0{top:0px}.top-0\.5{top:0.125rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-7{height:1.75rem}.h-full{height:100%}.max-h-\[85\%\]{max-height:85%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-8{width:2rem}.w-full{width:100%}.w-7{width:1.75rem}.min-w-0{min-width:0px}.min-w-\[16px\]{min-width:16px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-full{--tw-translate-y:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-t-\[2\.2rem\]{border-top-left-radius:2.2rem;border-top-right-radius:2.2rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t-2{border-top-width:2px}.border-dotted{border-style:dotted}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-200\/80{border-color:rgb(186 230 253 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-sky-400{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.bg-\[\#2D3436\]\/95{background-color:rgb(45 52 54 / 0.95)}.bg-iosBg{--tw-bg-opacity:1;background-color:rgb(234 246 255 / var(--tw-bg-opacity, 1))}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133 / var(--tw-bg-opacity, 1))}.bg-sky-100\/85{background-color:rgb(224 242 254 / 0.85)}.bg-sky-200{--tw-bg-opacity:1;background-color:rgb(186 230 253 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-950\/35{background-color:rgb(8 47 73 / 0.35)}.bg-sky-950\/40{background-color:rgb(8 47 73 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-sky-100\/90{background-color:rgb(224 242 254 / 0.9)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:rgb(125 211 252 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(56 189 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-sky-400{--tw-gradient-to:rgb(56 189 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #38bdf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.to-cyan-500{--tw-gradient-to:#06b6d4 var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pb-1{padding-bottom:0.25rem}.pt-1{padding-top:0.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[16\.5px\]{font-size:16.5px}.font-black{font-weight:900}.font-extrabold{font-weight:800}.font-bold{font-weight:700}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-\[1\.85\]{line-height:1.85}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-\[\#2D3436\]{--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-30{opacity:0.3}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sky-300\/60{--tw-shadow-color:rgb(125 211 252 / 0.6);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:bg-sky-50:hover{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:opacity-40:disabled{opacity:0.4}.dark\:border-sky-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(3 105 161 / var(--tw-border-opacity, 1))}.dark\:border-sky-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(7 89 133 / var(--tw-border-opacity, 1))}.dark\:border-sky-900\/60:is(.dark *){border-color:rgb(12 74 110 / 0.6)}.dark\:border-amber-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(180 83 9 / var(--tw-border-opacity, 1))}.dark\:border-sky-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(12 74 110 / var(--tw-border-opacity, 1))}.dark\:bg-iosDarkBg:is(.dark *){--tw-bg-opacity:1;background-color:rgb(11 25 44 / var(--tw-bg-opacity, 1))}.dark\:bg-iosDarkCard:is(.dark *){--tw-bg-opacity:1;background-color:rgb(19 39 66 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-100:is(.dark *){--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(7 89 133 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-950\/70:is(.dark *){background-color:rgb(8 47 73 / 0.7)}.dark\:bg-sky-950\/80:is(.dark *){background-color:rgb(8 47 73 / 0.8)}.dark\:bg-slate-900\/85:is(.dark *){background-color:rgb(15 23 42 / 0.85)}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-emerald-950\/70:is(.dark *){background-color:rgb(2 44 34 / 0.7)}.dark\:bg-sky-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(12 74 110 / var(--tw-bg-opacity, 1))}.dark\:bg-sky-900\/50:is(.dark *){background-color:rgb(12 74 110 / 0.5)}.dark\:bg-sky-900\/70:is(.dark *){background-color:rgb(12 74 110 / 0.7)}.dark\:bg-sky-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(8 47 73 / var(--tw-bg-opacity, 1))}.dark\:text-\[\#2D3436\]:is(.dark *){--tw-text-opacity:1;color:rgb(45 52 54 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-cyan-300:is(.dark *){--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-rose-300:is(.dark *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.dark\:text-sky-200:is(.dark *){--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:absolute{position:absolute}.sm\:max-h-\[900px\]{max-height:900px}.sm\:min-h-\[844px\]{min-height:844px}.sm\:rounded-\[2\.75rem\]{border-radius:2.75rem}.sm\:border-2{border-width:2px}.sm\:border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}.sm\:shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.sm\:shadow-sky-300\/40{--tw-shadow-color:rgb(125 211 252 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.dark\:sm\:border-sky-900\/70:is(.dark *){border-color:rgb(12 74 110 / 0.7)}.dark\:sm\:shadow-black\/60:is(.dark *){--tw-shadow-color:rgb(0 0 0 / 0.6);--tw-shadow:var(--tw-shadow-colored)}}</style></head>
+<body class="cute-sky-bg text-[#2D3436] dark:text-slate-100 min-h-screen flex justify-center items-start sm:py-5 sm:px-4 transition-colors duration-300">
+
+  <!-- 可愛淺藍 iOS App 外殼 -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[844px] sm:max-h-[900px] bg-iosBg dark:bg-iosDarkBg sm:rounded-[2.75rem] sm:shadow-2xl sm:shadow-sky-300/40 dark:sm:shadow-black/60 sm:border-2 sm:border-sky-200 dark:sm:border-sky-900/70 flex flex-col relative overflow-hidden">
+
+    <!-- 頂部淺藍毛玻璃導覽列 -->
+    <header class="sticky top-0 z-30 safe-top bg-sky-100/85 dark:bg-slate-900/85 backdrop-blur-xl border-b-2 border-sky-200/80 dark:border-sky-900/60 px-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-300 via-sky-400 to-cyan-400 text-white font-black text-lg flex items-center justify-center shadow-md shadow-sky-300/60 border-2 border-white dark:border-sky-700 shrink-0 animate-float">
+            🐧
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-black tracking-tight text-[#2D3436] dark:text-white truncate">2027 會考社會小企鵝衝刺 ✨</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 shadow-2xs">☁️ 距離會考倒數 138 天</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="downloadAppHTML()" class="px-2.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-extrabold transition active:scale-95 shadow-sm shadow-sky-300/60">
+            ⬇️ 下載
+          </button>
+          <button onclick="openInstallModal()" class="px-2.5 py-1.5 rounded-full bg-white dark:bg-sky-950/70 hover:bg-sky-50 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-extrabold transition active:scale-95 shadow-2xs">
+            📲 裝手機
+          </button>
+          <button onclick="toggleTheme()" aria-label="切換深淺模式" class="w-8 h-8 rounded-full bg-white dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800 flex items-center justify-center text-sm transition active:scale-90">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要內容捲動區 -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-28 space-y-4"></main>
+
+    <!-- 底部可愛淺藍 4 頁籤 Tab Bar -->
+    <nav class="sticky bottom-0 z-30 safe-bottom bg-white/92 dark:bg-slate-900/92 backdrop-blur-xl border-t-2 border-sky-100 dark:border-sky-900/60 px-2 pt-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎯</span>
+        <span class="text-[11px] font-extrabold">刷題闖關</span>
+      </button>
+      <button onclick="switchTab('practice')" id="tab-btn-practice" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">📚</span>
+        <span class="text-[11px] font-extrabold">題組排序</span>
+      </button>
+      <button onclick="switchTab('notebook')" id="tab-btn-notebook" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🐧</span>
+        <span class="text-[11px] font-extrabold">名詞錯題</span>
+        <span id="mistake-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-400 text-white text-[10px] font-black flex items-center justify-center shadow-xs">0</span>
+      </button>
+      <button onclick="switchTab('lessons')" id="tab-btn-lessons" class="relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎬</span>
+        <span class="text-[11px] font-extrabold">社會動畫</span>
+      </button>
+    </nav>
+
+    <!-- 輕量提示條 (Toast) -->
+    <div id="toast" class="fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+      <div class="bg-[#2D3436]/95 dark:bg-sky-100 text-white dark:text-[#2D3436] text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+        <span id="toast-icon">🔊</span>
+        <span id="toast-text">已朗讀</span>
+      </div>
+    </div>
+
+    <!-- iOS Bottom Sheet：社會科名詞記憶卡 -->
+    <div id="vocab-sheet-container" class="fixed sm:absolute inset-0 z-40 pointer-events-none hidden">
+      <div id="vocab-backdrop" onclick="closeVocabSheet()" class="sheet-backdrop absolute inset-0 bg-sky-950/35 backdrop-blur-[2px] opacity-0"></div>
+      <div id="vocab-panel" class="sheet-panel absolute bottom-0 left-0 right-0 bg-white dark:bg-iosDarkCard rounded-t-[2.2rem] shadow-2xl border-t-2 border-sky-200 dark:border-sky-800 p-5 safe-bottom translate-y-full max-h-[85%] overflow-y-auto">
+        <div class="w-12 h-1.5 bg-sky-200 dark:bg-sky-800 rounded-full mx-auto mb-4"></div>
+        <div id="vocab-sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- 置中彈窗 (Modal)：小企鵝破案 / 下載與安裝教學 -->
+    <div id="center-modal-container" class="fixed sm:absolute inset-0 z-50 pointer-events-none hidden flex items-center justify-center p-4">
+      <div id="center-backdrop" onclick="closeCenterModal()" class="sheet-backdrop absolute inset-0 bg-sky-950/40 backdrop-blur-[2px] opacity-0"></div>
+      <div id="center-panel" class="modal-panel relative z-10 w-full max-w-sm bg-white dark:bg-iosDarkCard rounded-[2rem] shadow-2xl border-2 border-sky-200 dark:border-sky-800 p-5 opacity-0 scale-95 max-h-[85%] overflow-y-auto">
+        <div id="center-modal-content"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 110–115 年會考社會真題精選資料庫（地理 8 題 + 歷史 8 題 + 公民 8 題 = 24 題）
+    // =========================================================================
+    const QUIZ_DATA = {
+      questions: [
+        // --- 115 年精選（地、歷、公） ---
+        {
+          id: "SOC115_G01", year: 115, number: 4, subject: "地理", difficulty: "A",
+          stem: "臺灣冬季盛行東北季風，當潮溼氣流受到中央山脈與雪山山脈阻擋抬升時，容易在迎風面形成豐富的地形雨。下列哪一組縣市在冬季最常出現陰雨綿綿的天氣？",
+          options: {
+            A: "基隆市、宜蘭縣",
+            B: "臺南市、高雄市",
+            C: "彰化縣、雲林縣",
+            D: "屏東縣、臺中市"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "東北季風……迎風面形成豐富的地形雨",
+            tag: "臺灣季風與地形雨",
+            trapAlert: "別把冬季（東北季風）跟夏季（西南季風）的迎風面搞反了！",
+            strategy: "步驟1：畫出臺灣地圖，東北風從右上方吹進來！步驟2：右上方首當其衝的「基隆、宜蘭（蘭陽平原）」就是冬季迎風面（竹風蘭雨），西南部則是背風面乾燥少雨，秒選 (A)！",
+            hint: "諺語「竹風蘭雨」正是形容宜蘭冬季受東北季風影響而多雨。",
+            explanation: "臺灣冬季吹東北季風，東北部（基隆、宜蘭）位於迎風面，潮溼氣流受山脈抬升形成地形雨；中南部位於背風面，冬季多晴朗乾燥，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC115_H01", year: 115, number: 15, subject: "歷史", difficulty: "A+",
+          stem: "17 世紀大航海時代，荷蘭東印度公司在臺灣南部建立熱蘭遮城作為轉口貿易據點，並招募大量漢人前來開墾。當時荷蘭人主要從臺灣輸出哪兩項商品運往日本與波斯獲利？",
+          options: {
+            A: "茶葉與樟腦",
+            B: "稻米與煤礦",
+            C: "蔗糖與鹿皮",
+            D: "香蕉與鳳梨罐頭"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "荷蘭東印度公司……熱蘭遮城",
+            tag: "臺灣史出口商品對照",
+            trapAlert: "「茶葉、樟腦」是清末開港通商後（1860年代）的北部出口品，不是荷治時期！",
+            strategy: "步驟1：背熟臺灣三時期出口黃金口訣：荷治「糖鹿」、清末開港「茶糖樟」、日治「米糖」！步驟2：題目問 17 世紀荷蘭時期，直接秒選「蔗糖與鹿皮」(C)！",
+            hint: "荷蘭人把臺灣的鹿皮賣到日本做武士甲冑，把蔗糖運往日本與波斯。",
+            explanation: "荷治時期（1624–1662）臺灣主要出口商品為蔗糖與鹿皮；(A)茶葉樟腦為清末開港後，(D)鳳梨罐頭為日治至戰後，故選 (C)。"
+          }]
+        },
+        {
+          id: "SOC115_C01", year: 115, number: 36, subject: "公民", difficulty: "A++ 魔王",
+          stem: "小宇週六下午有三個行程可選：去打工可賺 800 元、去聽音樂會願付價值 1,000 元（門票免費）、或在家看書可獲得滿足感價值 700 元。若小宇最後決定「去打工」，則他這個決定的「機會成本」是多少？",
+          options: {
+            A: "700 元",
+            B: "800 元",
+            C: "1,000 元",
+            D: "1,700 元"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "這個決定的「機會成本」是多少",
+            tag: "機會成本（放棄中價值最高者）",
+            trapAlert: "大魔王陷阱：千萬不要把放棄的兩個項目加起來（1000+700=1700）！",
+            strategy: "步驟1：記住定義——機會成本＝「沒有選擇的選項中，價值最高的那一個」！步驟2：小宇選了打工（800），放棄了音樂會（1000）與看書（700），兩者中最高的是 1,000 元，秒選 (C)！",
+            hint: "機會成本只算放棄選項中「最高的那一項」，不會全部相加。",
+            explanation: "放棄的選項為音樂會（1,000 元）與看書（700 元），其中價值最高者為 1,000 元，即為選擇打工的機會成本，故選 (C)。"
+          }]
+        },
+        {
+          id: "SOC115_G02", year: 115, number: 10, subject: "地理", difficulty: "A+",
+          stem: "某地的氣候圖顯示：7 月均溫約 26°C 且降水量極少，1 月均溫約 10°C 且降水量最多。此地最可能位於下列哪一個地區，並盛產橄欖與葡萄？",
+          options: {
+            A: "南歐義大利（地中海型氣候）",
+            B: "西歐英國（溫帶海洋性氣候）",
+            C: "東亞臺灣（副熱帶季風氣候）",
+            D: "南亞印度（熱帶季風氣候）"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "7 月均溫約 26°C 且降水量極少，1 月……降水量最多",
+            tag: "地中海型氣候（夏乾冬雨）",
+            trapAlert: "先看最熱月是 7 月（北半球）還是 1 月（南半球），再看雨季是不是「夏乾冬雨」！",
+            strategy: "步驟1：7 月最熱 ➔ 北半球！步驟2：夏天乾旱、冬天多雨（夏乾冬雨）＋種橄欖葡萄 ➔ 100% 是北半球的「地中海型氣候」（南歐義大利），秒選 (A)！",
+            hint: "「夏乾冬雨」是地中海型氣候的獨家招牌，適合耐旱的橄欖、葡萄與柑橘。",
+            explanation: "7 月高溫代表北半球，夏季乾燥、冬季多雨為標準「地中海型氣候」，分布於南歐地中海沿岸，故選 (A)。"
+          }]
+        },
+
+        // --- 114 年精選（地、歷、公） ---
+        {
+          id: "SOC114_G01", year: 114, number: 2, subject: "地理", difficulty: "基礎",
+          stem: "臺灣各地的傳統地名常反映當地的自然地形特徵，例如「挖仔尾」、「牛埔挖」中的「挖」字，最常出現在下列哪一種地形環境？",
+          options: {
+            A: "高聳陡峭的火山錐頂",
+            B: "靠近溪流轉彎、低窪積水或河岸凹處",
+            C: "珊瑚礁隆起的離岸小島",
+            D: "終年積雪的冰河槽谷"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "「挖仔尾」、「牛埔挖」",
+            tag: "臺灣地名與地形",
+            trapAlert: "會考超愛考臺語地名：崙＝沙丘、埔＝平地、坑＝谷地、挖/灣＝低窪或河曲凹處！",
+            strategy: "步驟1：從字形與生活經驗聯想「挖」就是凹下去的地方！步驟2：淡水河口的「挖仔尾」正是河口轉彎低窪處，穩選 (B)！",
+            hint: "臺灣沒有冰河槽谷，且「挖」對應低窪凹地或溪流轉彎處。",
+            explanation: "114會考真題考點：「挖」在臺灣傳統地名中多指溪流彎曲或低窪積水之處（如新北八里挖仔尾），故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC114_H01", year: 114, number: 18, subject: "歷史", difficulty: "A",
+          stem: "日治時期臺灣總督府推動「工業日本、農業臺灣」政策，並在嘉南平原興建大型水利工程，使原本缺水的看天田變成良田，大幅提升稻米與甘蔗產量。這項水利工程與主持技師分別是？",
+          options: {
+            A: "瑠公圳 ／ 郭錫瑠",
+            B: "八堡圳 ／ 施世榜",
+            C: "嘉南大圳 ／ 八田與一",
+            D: "曹公圳 ／ 曹謹"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "日治時期……嘉南平原興建大型水利工程",
+            tag: "清代 vs. 日治水利工程",
+            trapAlert: "瑠公圳（臺北）、八堡圳（彰化）、曹公圳（高雄）全都是「清領時期」蓋的！",
+            strategy: "步驟1：抓時代關鍵字「日治時期」＋地點「嘉南平原」。步驟2：立刻對應烏山頭水庫與「嘉南大圳／八田與一」，秒選 (C)！",
+            hint: "八田與一設計的嘉南大圳搭配「三年輪作制」，解決嘉南平原缺水問題。",
+            explanation: "日治時期由八田與一主持興建嘉南大圳與烏山頭水庫；其餘三項皆為清領時期民間或官員興建的水圳，故選 (C)。"
+          }]
+        },
+        {
+          id: "SOC114_C01", year: 114, number: 40, subject: "公民", difficulty: "A+",
+          stem: "15 歲的阿明因為一時好玩，在便利商店偷了一瓶飲料，被店員當場抓到並報警處理。依據我國《少年事件處理法》，這起案件後續會如何處理？",
+          options: {
+            A: "因阿明未滿 18 歲，完全免除任何法律處遇",
+            B: "移送少年法院（庭），以「保護優先」原則審理，可能裁定訓誡或保護管束",
+            C: "直接依成年人標準判處死刑或無期徒刑",
+            D: "只能由學校記過處分，警方無權介入"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "15 歲……《少年事件處理法》",
+            tag: "少年事件處理法（12–18歲）",
+            trapAlert: "未滿 14 歲才是刑法無責任能力人；14–18 歲屬限制責任能力人，且 12–18 歲適用少年事件處理法！",
+            strategy: "步驟1：確認年齡 15 歲 ➔ 落在 12 歲以上未滿 18 歲的「少年」區間！步驟2：核心精神是「保護優先（保護處分為主）」，不是免責也不是重刑，秒選 (B)！",
+            hint: "《少年事件處理法》強調以教育與保護代替懲罰，常見保護處分為訓誡、保護管束、安置輔導等。",
+            explanation: "12 歲以上未滿 18 歲少年觸法，依《少年事件處理法》由少年法院審理，採保護優先原則，故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC114_H02", year: 114, number: 25, subject: "歷史", difficulty: "A++ 魔王",
+          stem: "18 世紀歐洲出現一波思想運動，學者主張人類應運用「理性」檢視一切制度，反對君主專制與教會權威，並提出「天賦人權」與「三權分立」等概念，直接啟發了美國獨立革命與法國大革命。這場運動是？",
+          options: {
+            A: "文藝復興",
+            B: "宗教改革",
+            C: "啟蒙運動",
+            D: "地理大發現"
+          },
+          answer: "C",
+          hotspots: [{
+            phrase: "18 世紀……理性……天賦人權……三權分立",
+            tag: "近代歐洲四大運動辨析",
+            trapAlert: "文藝復興＝14–16世紀「人文主義」；科學革命＝16–17世紀自然法則；啟蒙運動＝18世紀「理性、政治人權」！",
+            strategy: "步驟1：看到「18 世紀＋三權分立（孟德斯鳩）＋天賦人權（洛克）＋影響美法革命」四大關鍵字！步驟2：直接鎖定「啟蒙運動」(C)！",
+            hint: "啟蒙運動代表人物：洛克（天賦人權）、孟德斯鳩（三權分立）、盧梭（主權在民）。",
+            explanation: "18 世紀的啟蒙運動將科學革命的「理性」精神推廣到政治與社會領域，深刻影響美國獨立與法國大革命，故選 (C)。"
+          }]
+        },
+
+        // --- 113 年精選（地、歷、公） ---
+        {
+          id: "SOC113_H01", year: 113, number: 14, subject: "歷史", difficulty: "A",
+          stem: "清領時期臺灣移墾社會初期，由於渡臺禁令造成男多女少，加上資源競爭激烈，不同祖籍的移民常為了爭奪土地與水源爆發衝突（如「漳泉械鬥」、「閩粵械鬥」）。當時民間為求自保與團結，最常透過何種方式凝聚群體認同？",
+          options: {
+            A: "興建供奉原鄉神明（如開漳聖王、三山國王）的廟宇",
+            B: "向荷蘭東印度公司申請派遣軍隊駐守",
+            C: "成立現代化的政黨並舉辦總統直選",
+            D: "全部遷回中國大陸不再來臺開墾"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "漳泉械鬥……閩粵械鬥……凝聚群體認同",
+            tag: "清領臺灣移墾社會與原鄉信仰",
+            trapAlert: "記住原鄉神明配對：漳州＝開漳聖王、泉州＝保生大帝/清水祖師、客家＝三山國王！",
+            strategy: "步驟1：鎖定「清領初期」＋「祖籍分類械鬥」。步驟2：移民以原鄉神明廟宇作為信仰與團結中心，秒選 (A)！",
+            hint: "原鄉信仰廟宇不只是祭祀場所，更是當時聯庄自衛與調解糾紛的社會中心。",
+            explanation: "113會考考點：清領時期臺灣移民常以原鄉信仰（如開漳聖王、三山國王）凝聚同鄉認同，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC113_G01", year: 113, number: 6, subject: "地理", difficulty: "A+",
+          stem: "臺灣位於東經 120 度時區（UTC+8），英國倫敦位於本初經線（0 度，UTC+0）。若臺灣時間為週六晚上 20:00，此時英國倫敦的標準時間應為？",
+          options: {
+            A: "週六中午 12:00",
+            B: "週日凌晨 04:00",
+            C: "週六下午 16:00",
+            D: "週五晚上 20:00"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "東經 120 度……0 度……標準時間",
+            tag: "經度與時區換算（15度＝1小時）",
+            trapAlert: "黃金口訣：「東加西減」！英國在臺灣的西邊，時間一定比臺灣慢！",
+            strategy: "步驟1：算經度差 120° − 0° = 120°，除以 15° = 差 8 小時！步驟2：英國在臺灣西邊 ➔ 用減法：20:00 − 8 小時 = 週六中午 12:00，秒選 (A)！",
+            hint: "地球每 15 度經度相差 1 小時，越往東邊越早看到日出（時間越快）。",
+            explanation: "120 ÷ 15 = 8 小時；倫敦位於臺灣西方，時間較慢，20:00 − 8 = 12:00（同日中午），故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC113_C01", year: 113, number: 42, subject: "公民", difficulty: "A++ 魔王",
+          stem: "阿華開車闖紅燈撞傷路人小美，導致小美住院並花費醫藥費 5 萬元。請問阿華的行為可能同時觸犯哪三種法律責任？",
+          options: {
+            A: "僅須負擔行政責任（繳紅燈罰單），其餘免責",
+            B: "民事責任（賠償醫藥費）、刑事責任（過失傷害罪）、行政責任（闖紅燈罰鍰）",
+            C: "僅須負擔刑事責任，不須賠償醫藥費",
+            D: "只需向小美道歉即可，屬於道德規範範圍"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "闖紅燈撞傷路人……住院並花費醫藥費",
+            tag: "民事／刑事／行政三責合一",
+            trapAlert: "記住罰金 vs. 罰鍰：「罰金」是刑事責任（法院判），「罰鍰」是行政責任（政府開單）！",
+            strategy: "步驟1：拆解三個動作！①闖紅燈＝違反交通法規（行政罰鍰）；②撞傷人＝過失傷害（刑事責任）；③賠 5 萬醫藥費＝損害賠償（民事責任）。步驟2：三責並存，秒選 (B)！",
+            hint: "同一行為可能同時產生民事、刑事與行政三種責任，彼此獨立不互相抵銷。",
+            explanation: "闖紅燈受行政罰鍰、撞傷人涉刑事過失傷害罪、賠償醫藥費屬民事損害賠償，三者同時成立，故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC113_G02", year: 113, number: 12, subject: "地理", difficulty: "A",
+          stem: "在等高線地形圖上，若某一區段的等高線排列得「非常密集」，這代表該處的地形坡度具有什麼特徵？",
+          options: {
+            A: "坡度非常陡峭，登山時較費力",
+            B: "坡度非常平緩，適合興建大型機場",
+            C: "一定是平坦的沖積平原",
+            D: "該處海拔高度低於海平面"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "等高線排列得「非常密集」",
+            tag: "等高線判讀黃金口訣",
+            trapAlert: "口訣背起來：「密陡疏緩」！等高線越密越陡，越稀疏越平緩！",
+            strategy: "步驟1：想像在短短水平距離內爬升了好幾條高度線 ➔ 坡度超陡！步驟2：套用「密陡疏緩」口訣，1 秒選出 (A)！",
+            hint: "等高線密集＝陡坡；等高線稀疏＝緩坡；V字尖端指高處＝河谷。",
+            explanation: "等高線愈密集，表示單位水平距離內高度變化愈大，坡度愈陡峭，故選 (A)。"
+          }]
+        },
+
+        // --- 112 年精選（地、歷、公） ---
+        {
+          id: "SOC112_G01", year: 112, number: 7, subject: "地理", difficulty: "A+",
+          stem: "非洲撒哈拉沙漠以南的「薩赫爾（Sahel）」地區，近年來因過度放牧、濫墾農地加上氣候變遷降雨減少，導致土地植被消失、沙塵暴頻傳。此現象稱為什麼環境問題？",
+          options: {
+            A: "土地沙漠化（荒漠化）",
+            B: "地層下陷",
+            C: "土石流災害",
+            D: "珊瑚白化"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "撒哈拉沙漠以南……過度放牧……植被消失",
+            tag: "非洲薩赫爾與沙漠化",
+            trapAlert: "看到「撒哈拉南緣 / 薩赫爾 / 過度放牧」，立刻聯想「沙漠化」！",
+            strategy: "步驟1：抓地理區位「撒哈拉沙漠南緣」＋人為因素「過度放牧、濫墾」。步驟2：原本半乾燥草原退化成沙漠，正是「土地沙漠化」，選 (A)！",
+            hint: "薩赫爾是熱帶沙漠與熱帶莽原的過渡帶，生態脆弱極易沙漠化。",
+            explanation: "薩赫爾地區因人口壓力過度放牧、濫墾與乾旱，造成嚴重的土地沙漠化問題，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC112_H01", year: 112, number: 21, subject: "歷史", difficulty: "A+",
+          stem: "19 世紀中葉，英國因工業革命產能大增，亟欲打開中國市場，最後以林則徐銷毀鴉片為導火線爆發「鴉片戰爭」。戰後清朝被迫簽訂《南京條約》，下列何者是該條約帶來的重大影響？",
+          options: {
+            A: "臺灣與澎湖被割讓給日本",
+            B: "開啟「五口通商」、割讓香港島，成為中國近代第一個不平等條約",
+            C: "外國軍隊進駐北京使館區（辛丑和約）",
+            D: "清朝立刻實行君主立憲並召開國會"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "鴉片戰爭……《南京條約》",
+            tag: "晚清不平等條約對照",
+            trapAlert: "別搞混四大條約：南京條約（割香港、五口通商）、天津/北京條約（臺灣開港）、馬關條約（割臺澎）、辛丑和約（八國聯軍）！",
+            strategy: "步驟1：確認主角「1842 南京條約（鴉片戰爭）」。步驟2：對應「香港島＋廣廈福寧上五口通商＋協定關稅」，秒選 (B)！",
+            hint: "割讓臺澎是 1895 年甲午戰爭後的《馬關條約》；八國聯軍是《辛丑和約》。",
+            explanation: "1842 年《南京條約》割讓香港島、開放五口通商，打破清朝一口通商政策，故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC112_C01", year: 112, number: 45, subject: "公民", difficulty: "A",
+          stem: "依據我國《憲法》與權力分立制衡原則，中央政府設有五院。若民眾對行政院提出的年度中央政府總預算案有意見，應由下列哪一個機關負責審查與監督？",
+          options: {
+            A: "立法院",
+            B: "司法院",
+            C: "考試院",
+            D: "監察院"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "行政院提出的年度中央政府總預算案……審查",
+            tag: "五權分立與制衡",
+            trapAlert: "預算案由「立法院」審查；決算審計才是「監察院（審計部）」！",
+            strategy: "步驟1：區分「預算（花錢前）」vs.「決算（花錢後）」！步驟2：行政院編預算 ➔ 立法院審預算（幫人民看緊荷包），秒選 (A)！",
+            hint: "立法院職權：制定法律、審查預算、質詢行政院長、提出不信任案。",
+            explanation: "我國採五權分立，行政院負責提出預算案，立法院負責審議預算案並監督行政機關，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC112_H02", year: 112, number: 28, subject: "歷史", difficulty: "A",
+          stem: "1987 年中華民國政府宣布解除實施長達 38 年的《戒嚴令》，臺灣政治與社會隨即迎來重大轉變。下列哪一項現象是在「解嚴後」才陸續實現的？",
+          options: {
+            A: "實施耕者有其田與三七五減租",
+            B: "開放黨禁與報禁，並於 1996 年舉行首次總統直選",
+            C: "開始推動十大建設與成立新竹科學園區",
+            D: "國民政府撤退來臺並實施新臺幣發行"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "1987 年……解除《戒嚴令》",
+            tag: "戰後臺灣民主化時間軸",
+            trapAlert: "土地改革（1950年代）、十大建設（1970年代）全都是在「戒嚴時期」完成的！",
+            strategy: "步驟1：記住 1987 解嚴分水嶺！解嚴後才「解除黨禁、報禁、終止動員戡亂、國會全面改選、1996 總統直選」。步驟2：直接秒選 (B)！",
+            hint: "戒嚴時期限制人民集會結社與言論出版自由，解嚴後才全面走向民主化。",
+            explanation: "1987 年解嚴後陸續解除黨禁、報禁，並於 1996 年完成首次人民直選總統，故選 (B)。"
+          }]
+        },
+
+        // --- 111 年精選（地、歷、公） ---
+        {
+          id: "SOC111_G01", year: 111, number: 9, subject: "地理", difficulty: "A",
+          stem: "近年來臺灣面對「少子化」與「高齡化」雙重衝擊，當一國 65 歲以上老年人口占總人口比例超過 20% 時，即邁入「超高齡社會」。這種人口結構變化最可能造成下列哪一項影響？",
+          options: {
+            A: "幼年人口暴增，國小教室嚴重不足",
+            B: "扶養比上升，青壯年人口的經濟與長照負擔加重",
+            C: "壯年勞動力過剩，基本工資大幅下跌",
+            D: "自然增加率快速飆升至正數新高"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "少子化……高齡化……超高齡社會",
+            tag: "人口結構與扶養比",
+            trapAlert: "記住高齡化門檻：7% 高齡化社會、14% 高齡社會、20% 超高齡社會！",
+            strategy: "步驟1：想一想「扶養比 ＝ (幼年+老年) ÷ 壯年」！步驟2：老年人口變多、壯年勞動力變少 ➔ 每個年輕人要養的長輩變多（扶養比上升、長照壓力大），秒選 (B)！",
+            hint: "臺灣已於 2025 年前後邁入超高齡社會，長照與勞動力短缺是重大課題。",
+            explanation: "高齡化與少子化導致壯年勞動力減少、老年依賴人口增加，使扶養比與長照負擔加重，故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC111_H01", year: 111, number: 19, subject: "歷史", difficulty: "A+",
+          stem: "西漢時期，漢武帝為了聯合西域國家夾擊匈奴，派遣張騫兩度出使西域。這項軍事外交行動意外促成了哪一條重要國際貿易路線的開通？",
+          options: {
+            A: "絲綢之路（陸上絲路）",
+            B: "三角貿易航線",
+            C: "大運河漕運路線",
+            D: "跨太平洋鐵路"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "漢武帝……張騫兩度出使西域",
+            tag: "陸上絲路與文化交流",
+            trapAlert: "張騫出使西域的「原本目的」是軍事結盟（夾擊匈奴），「意外結果」才是開通絲路！",
+            strategy: "步驟1：看到「漢武帝＋張騫＋西域」，立刻連結「陸上絲路」！步驟2：中國絲綢西傳、西域葡萄核桃與印度佛教東傳，秒選 (A)！",
+            hint: "陸上絲路以長安為起點，經河西走廊通往中亞與西亞，促進東西文化交流。",
+            explanation: "漢武帝派張騫通西域後，促成連接長安與中亞、西亞的「絲綢之路」暢通，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC111_C01", year: 111, number: 48, subject: "公民", difficulty: "A++ 魔王",
+          stem: "夏天連日高溫加上颱風侵襲產地，導致市場上的西瓜產量大幅減少。依據經濟學的「供給與需求法則」，在其他條件不變的情況下，西瓜的市場均衡價格與交易量最可能出現何種變化？",
+          options: {
+            A: "供給減少 ➔ 價格上漲、交易量減少",
+            B: "供給增加 ➔ 價格下跌、交易量增加",
+            C: "需求減少 ➔ 價格下跌、交易量減少",
+            D: "供給不變 ➔ 價格與交易量完全不變"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "颱風侵襲產地……西瓜產量大幅減少",
+            tag: "市場供需法則（供給減少）",
+            trapAlert: "看清楚變動的是「供給（農夫種出來變少）」還是「需求（消費者不想買）」！",
+            strategy: "步驟1：颱風毀損農田 ➔ 西瓜變少（供給減少，供給線左移）！步驟2：物以稀為貴 ➔ 價格上漲、市面上能賣出的數量變少，秒選 (A)！",
+            hint: "颱風菜價漲就是生活中最經典的「供給減少 ➔ 價漲量縮」！",
+            explanation: "天災使農產品供給減少，在需求未減的情況下造成供不應求，導致市場價格上漲、成交量減少，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC111_C02", year: 111, number: 51, subject: "公民", difficulty: "A",
+          stem: "小美向網拍賣家購買一雙球鞋，收到後發現是假貨且賣家拒絕退款。若小美想透過「不需上法院、較省時省錢」的訴訟外管道解決這起消費糾紛，她最適合採取下列哪種方式？",
+          options: {
+            A: "向鄉鎮市區調解委員會申請調解，或向消保官申訴",
+            B: "直接向司法院憲法法庭聲請釋憲",
+            C: "向監察院提出彈劾案",
+            D: "要求立法院為這雙球鞋重新立法"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "訴訟外管道解決這起消費糾紛",
+            tag: "民事權利救濟（和解／調解）",
+            trapAlert: "看到「省時省錢、不上法院解決私人間糾紛」，首選「和解」或「調解」！",
+            strategy: "步驟1：確認這是「民事消費糾紛」。步驟2：訴訟外途徑包含自行和解、向調解委員會調解、找消保官申訴；憲法法庭與監察院都不是處理買賣糾紛的機關，秒選 (A)！",
+            hint: "調解委員會經法院核定後的調解書，具有與法院確定判決相同的法律效力。",
+            explanation: "消費糾紛屬民事爭議，可透過消保官申訴或鄉鎮市區調解委員會調解，省時省費且具法律效力，故選 (A)。"
+          }]
+        },
+
+        // --- 110 年精選（地、歷、公） ---
+        {
+          id: "SOC110_G01", year: 110, number: 5, subject: "地理", difficulty: "基礎",
+          stem: "臺灣西部沿海地區河川坡度較緩、泥沙淤積旺盛，加上潮汐與沿岸流作用，形成了許多沙洲、潟湖與寬廣的潮間帶。這種海岸類型屬於下列何者？",
+          options: {
+            A: "沙岸（如臺南七股潟湖）",
+            B: "斷層海岸（如花蓮清水斷崖）",
+            C: "珊瑚礁海岸（如屏東墾丁）",
+            D: "岬灣海岸（如基隆、北海岸）"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "臺灣西部沿海……沙洲、潟湖",
+            tag: "臺灣四大海岸類型",
+            trapAlert: "背熟臺灣海岸順時針口訣：北岬灣、東斷層、南珊瑚礁、西沙岸！",
+            strategy: "步驟1：對照口訣「西沙岸（平直、多沙洲潟湖、適合養殖蚵田與曬鹽）」！步驟2：臺南七股潟湖正是西部沙岸代表，秒選 (A)！",
+            hint: "臺灣四面海岸各具特色：北基隆岬灣、東清水斷崖、南墾丁珊瑚礁、西七股沙岸。",
+            explanation: "臺灣西部多為河川沖積形成的沙岸，海岸線平直、多沙洲與潟湖，適合水產養殖，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC110_H01", year: 110, number: 22, subject: "歷史", difficulty: "A+",
+          stem: "18 世紀後半葉始於英國的「工業革命」，以蒸汽機改良與工廠制度取代傳統手工生產，大幅改變了人類的生活方式。下列哪一項是工業革命帶來的深遠影響？",
+          options: {
+            A: "都市人口大量外移回農村務農",
+            B: "交通運輸革新（火車、汽船），加速歐洲列強對外殖民與資本主義發展",
+            C: "世界各國全面廢除工廠，改回家庭手工業",
+            D: "歐洲重新退回中古世紀封建莊園制度"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "英國……工業革命……蒸汽機改良",
+            tag: "工業革命的歷史影響",
+            trapAlert: "工業革命讓人口是「從農村湧入都市（都市化）」，不是從都市逃回農村！",
+            strategy: "步驟1：聯想蒸汽機帶動的連鎖反應：工廠大量生產 ➔ 需要原料與市場 ➔ 火車汽船加速殖民擴張＋都市化＋勞資對立！步驟2：立刻鎖定 (B)！",
+            hint: "瓦特改良蒸汽機後，紡織業、火車、汽船相繼革新，並催生了社會主義思潮。",
+            explanation: "工業革命帶來機械化大量生產、交通革新、都市化與資本主義興盛，也促使列強加速海外殖民尋找原料與市場，故選 (B)。"
+          }]
+        },
+        {
+          id: "SOC110_C01", year: 110, number: 44, subject: "公民", difficulty: "A",
+          stem: "我國在各項公職人員選舉中，規定年滿 20 歲的國民（無受監護宣告者）皆享有投票權，且「一人一票、票票等值」，不會因性別、財富或學歷而有差別待遇。這體現了選舉的哪兩項原則？",
+          options: {
+            A: "普通原則、平等原則",
+            B: "直接原則、無記名原則",
+            C: "公開唱票原則、連任限制原則",
+            D: "世襲原則、財產資格原則"
+          },
+          answer: "A",
+          hotspots: [{
+            phrase: "不因性別、財富或學歷……一人一票、票票等值",
+            tag: "選舉四大原則（普、平、直、無）",
+            trapAlert: "記住一對一關鍵字：普通（不分性別財富皆可投）、平等（一人一票票票等值）、直接（親自投票不假手他人）、無記名（秘密投票）！",
+            strategy: "步驟1：看到「不分性別財富」➔ 普通原則！步驟2：看到「一人一票、票票等值」➔ 平等原則！合體秒選 (A)！",
+            hint: "我國憲法第 129 條明定選舉以普通、平等、直接及無記名投票之方法行之。",
+            explanation: "不設性別、財產等不當限制為「普通原則」；一人一票、每票價值相等為「平等原則」，故選 (A)。"
+          }]
+        },
+        {
+          id: "SOC110_H02", year: 110, number: 30, subject: "歷史", difficulty: "A+",
+          stem: "二戰結束後，世界形成以美國為首的民主陣營，與以蘇聯為首的共產陣營長期對峙的「冷戰」格局。在冷戰期間，雖然美蘇未直接全面開戰，但在亞洲卻爆發了哪兩場影響臺灣局勢深遠的區域熱戰？",
+          options: {
+            A: "鴉片戰爭與甲午戰爭",
+            B: "韓戰與越戰",
+            C: "英法百年戰爭與十字軍東征",
+            D: "美國獨立戰爭與南北戰爭"
+          },
+          answer: "B",
+          hotspots: [{
+            phrase: "冷戰……在亞洲卻爆發了……影響臺灣局勢",
+            tag: "冷戰時期與臺灣（韓戰美援）",
+            trapAlert: "1950 年「韓戰」爆發是臺灣命運的大轉折：美國派第七艦隊協防臺灣海峽並提供美援！",
+            strategy: "步驟1：鎖定時間「二戰後（1945–1991 冷戰）」＋地點「亞洲」。步驟2：冷戰亞洲兩大熱戰就是 1950 韓戰與 1960s 越戰，秒選 (B)！",
+            hint: "韓戰爆發後，美國將臺灣納入西太平洋防線，簽訂《中美共同防禦條約》並提供美援。",
+            explanation: "冷戰時期美蘇在亞洲的代理人戰爭以韓戰（1950）與越戰為主，其中韓戰直接促成美國協防臺灣與提供美援，故選 (B)。"
+          }]
+        }
+      ],
+
+      // 40 組 110–115 會考必考社會專有名詞庫（每頁 10 組，共 4 頁）
+      vocabulary: {
+        // 第 1 頁：臺灣地理與世界地理 (10組)
+        "東北季風": { term: "東北季風", subject: "地理", tag: "臺灣氣候", zh: "臺灣冬季盛行風向，使東北部（基隆、宜蘭）迎風面多地形雨，西南部乾燥少雨", note: "口訣「竹風蘭雨」！夏季則是西南季風，中南部進入雨季。" },
+        "地形雨": { term: "地形雨", subject: "地理", tag: "氣候成因", zh: "潮溼氣流受山脈阻擋被迫抬升，冷卻凝結而在迎風面降下的雨水", note: "背風面氣流下沉增溫乾燥，常形成焚風（如臺東夏季焚風）。" },
+        "地中海型氣候": { term: "地中海型氣候", subject: "地理", tag: "世界氣候", zh: "分布於南北緯 30°–40° 大陸西岸，特徵為「夏乾冬雨」，盛產橄欖、葡萄與柑橘", note: "會考氣候圖最常考！看到夏天雨量柱超短、冬天雨量柱高，立刻鎖定地中海型！" },
+        "等高線": { term: "等高線", subject: "地理", tag: "地圖判讀", zh: "地圖上連接相同海拔高度各點的閉合曲線，用來表示地形高低起伏", note: "必背口訣：「密陡疏緩」（線密坡陡、線疏坡緩）；V字尖端指高處為河谷。" },
+        "時區": { term: "時區", subject: "地理", tag: "經緯度", zh: "全球以每 15 度經度劃分為一個時區，相鄰時區相差 1 小時，臺灣位於東經 120°（UTC+8）", note: "黃金口訣：「東加西減」！東邊時間較快，西邊時間較慢。" },
+        "沙岸": { term: "沙岸", subject: "地理", tag: "臺灣海岸", zh: "由泥沙堆積而成的平直海岸，多沙洲、潟湖與潮間帶（如臺灣西部、七股潟湖）", note: "四大海岸口訣：北岬灣、東斷層、南珊瑚礁、西沙岸。" },
+        "土地沙漠化": { term: "土地沙漠化", subject: "地理", tag: "環境議題", zh: "半乾燥地區因過度放牧、濫墾與乾旱，導致植被消失、土地退化為沙漠的現象", note: "代表區域：非洲撒哈拉南緣「薩赫爾地區」、中國西北黃土與草原帶。" },
+        "超高齡社會": { term: "超高齡社會", subject: "地理", tag: "人口結構", zh: "65 歲以上老年人口占總人口比例達 20% 以上之社會", note: "門檻數字：7% 高齡化、14% 高齡、20% 超高齡；會導致扶養比上升。" },
+        "扶養比": { term: "扶養比", subject: "地理", tag: "人口結構", zh: "（幼年人口＋老年人口）÷ 壯年人口 × 100%，衡量每百位壯年人須負擔的依賴人口數", note: "壯年人口指 15–64 歲；扶養比越高代表青壯年經濟負擔越重。" },
+        "溫帶海洋性氣候": { term: "溫帶海洋性氣候", subject: "地理", tag: "世界氣候", zh: "受西風與暖流影響，全年有雨、冬暖夏涼、年溫差小（如西歐英國、荷蘭）", note: "因日照少多雲霧，較適合牧草生長，酪農業發達。" },
+
+        // 第 2 頁：臺灣史核心考點 (10組)
+        "荷蘭東印度公司": { term: "荷蘭東印度公司", subject: "歷史", tag: "大航海時代", zh: "17 世紀以臺南熱蘭遮城為據點統治南臺灣，進行轉口貿易並招募漢人開墾", note: "出口兩大王牌：「蔗糖」與「鹿皮」，並以新港文書教導西拉雅族拼寫。" },
+        "熱蘭遮城": { term: "熱蘭遮城", subject: "歷史", tag: "荷治時期", zh: "荷蘭人建於臺南安平（今安平古堡）的貿易與軍事總部，後為鄭成功攻下", note: "市鎮行政中心是「普羅民遮城（赤崁樓）」，別跟熱蘭遮城搞混！" },
+        "開港通商": { term: "開港通商", subject: "歷史", tag: "清領後期", zh: "1860 年代因英法聯軍簽訂《天津／北京條約》，臺灣開放淡水、基隆、安平、打狗四港", note: "經濟重心因此「由南轉北」，出口三大商品：茶葉、蔗糖、樟腦！" },
+        "分類械鬥": { term: "分類械鬥", subject: "歷史", tag: "清領社會", zh: "清領時期臺灣移民因祖籍（漳泉、閩粵）或職業利益衝突爆發的群體武力爭鬥", note: "促成原鄉神明廟宇（開漳聖王、保生大帝、三山國王）興盛。" },
+        "馬關條約": { term: "馬關條約", subject: "歷史", tag: "日治開端", zh: "1895 年清朝甲午戰敗後與日本簽訂，將臺灣與澎湖割讓給日本", note: "引發臺灣士紳成立「臺灣民主國」抗日，開啟 50 年日治時期。" },
+        "嘉南大圳": { term: "嘉南大圳", subject: "歷史", tag: "日治建設", zh: "日治時期由技師八田與一主持興建的大型水利工程，搭配三年輪作制灌溉嘉南平原", note: "清代水圳是八堡圳、瑠公圳、曹公圳；日治代表則是嘉南大圳！" },
+        "皇民化運動": { term: "皇民化運動", subject: "歷史", tag: "日治後期", zh: "1937 年中日戰爭爆發後，日本在臺推行的同化政策（改日本姓氏、說國語、拜神社）", note: "日治三時期口訣：無方針（武官）➔ 內地延長（文官同化）➔ 皇民化（二戰動員）。" },
+        "三七五減租": { term: "三七五減租", subject: "歷史", tag: "戰後經濟", zh: "1949 年起政府推行的第一階段土地改革，將地租上限降至主要農作物收穫量的 37.5%", note: "土地改革三部曲：三七五減租 ➔ 公地放領 ➔ 耕者有其田。" },
+        "韓戰": { term: "韓戰", subject: "歷史", tag: "冷戰與臺灣", zh: "1950 年爆發的冷戰熱戰，促使美國派第七艦隊協防臺海並提供臺灣大量「美援」", note: "臺灣戰後經濟起飛與局勢穩定的關鍵轉折點！" },
+        "戒嚴令": { term: "戒嚴令", subject: "歷史", tag: "戰後政治", zh: "1949 至 1987 年間臺灣實施長達 38 年的軍事管制，限制集會、組黨與言論自由", note: "1987 年解嚴後開放黨禁、報禁，1996 年舉行首次總統直選。" },
+
+        // 第 3 頁：東亞史與世界史核心考點 (10組)
+        "絲綢之路": { term: "絲綢之路", subject: "歷史", tag: "東西交流", zh: "漢武帝派張騫通西域後開通的陸上貿易路線，連通長安與中亞、西亞", note: "中國絲綢造紙西傳，胡蘿蔔、葡萄與佛教東傳中國。" },
+        "科舉制度": { term: "科舉制度", subject: "歷史", tag: "中國制度", zh: "始於隋唐、廢於清末（1905），以公開考試選拔官員，打破魏晉世族門第壟斷", note: "促進社會階級流動，並影響東亞（朝鮮、越南）與現代文官考試。" },
+        "南京條約": { term: "南京條約", subject: "歷史", tag: "晚清變局", zh: "1842 年鴉片戰爭戰敗簽訂，割讓香港島、五口通商、協定關稅，為近代首個不平等條約", note: "五口通商口訣：「廣廈福寧上」（廣州、廈門、福州、寧波、上海）。" },
+        "自強運動": { term: "自強運動", subject: "歷史", tag: "晚清改革", zh: "1860年代起以「師夷長技以制夷」為口號，重點引進西方船堅砲利與軍工器物", note: "晚清改革三層次：自強（器物）➔ 戊戌變法（制度）➔ 新文化（思想）。" },
+        "文藝復興": { term: "文藝復興", subject: "歷史", tag: "近代歐洲", zh: "14–16 世紀發源於義大利，復興希臘羅馬古典文化，強調「人文主義」與現世價值", note: "代表人物：達文西、米開朗基羅、莎士比亞（方言文學）。" },
+        "宗教改革": { term: "宗教改革", subject: "歷史", tag: "近代歐洲", zh: "16 世紀馬丁路德反對教會販售贖罪券，主張「因信稱義」，導致基督教分裂出新教", note: "印刷術普及讓《聖經》德文版快速流傳，削弱羅馬教廷權威。" },
+        "啟蒙運動": { term: "啟蒙運動", subject: "歷史", tag: "近代歐洲", zh: "18 世紀主張以「理性」檢視政治社會，提倡天賦人權、三權分立與主權在民", note: "直接啟發 1776 美國獨立戰爭與 1789 法國大革命！" },
+        "工業革命": { term: "工業革命", subject: "歷史", tag: "近代歐洲", zh: "18 世紀後半始於英國，瓦特改良蒸汽機帶動機械化工廠生產與交通運輸革新", note: "帶來都市化、資本主義興盛、勞資對立與新帝國主義海外殖民。" },
+        "冷戰": { term: "冷戰", subject: "歷史", tag: "現代世界", zh: "1945–1991 年間以美國（民主）與蘇聯（共產）為首的兩大陣營意識形態與軍備對峙", note: "未直接全面開戰，但有柏林圍牆、古巴飛彈危機、韓戰與越戰，1991 蘇聯解體結束。" },
+        "全球化": { term: "全球化", subject: "歷史", tag: "當代議題", zh: "交通與資訊科技進步使各國商品、資金、文化高度交流互動，形成地球村", note: "優點：商品多元便利；隱憂：文化同質化、貧富差距擴大與跨國疫情。" },
+
+        // 第 4 頁：公民政治、法律與經濟核心考點 (10組)
+        "機會成本": { term: "機會成本", subject: "公民", tag: "經濟核心", zh: "做出一項選擇時，所放棄的其他選項中「價值最高的那一個」", note: "會考年年必考！千萬別把所有放棄的選項加總，只取「最高的那一個」！" },
+        "供給與需求法則": { term: "供給與需求法則", subject: "公民", tag: "市場經濟", zh: "價格上升時需求量減少、供給量增加；供不應求價漲，供過於求價跌", note: "颱風菜價上漲＝「供給減少 ➔ 價格上漲、交易量減少」！" },
+        "比較利益": { term: "比較利益", subject: "公民", tag: "國際貿易", zh: "每個人或國家應專業生產自己「機會成本較低」的商品，再透過交換互利雙贏", note: "口訣：算出誰做某件事的機會成本比較低，就由他專業分工！" },
+        "權力分立": { term: "權力分立", subject: "公民", tag: "憲政體制", zh: "將政府權力分散給不同機關（我國為行政、立法、司法、考試、監察五院），相互制衡防濫權", note: "立法院審預算與法律、司法院掌審判與釋憲、監察院掌彈劾糾舉與審計。" },
+        "普通原則": { term: "普通原則", subject: "公民", tag: "選舉制度", zh: "凡達法定年齡（20歲）之國民，不分性別、財富、種族與學歷皆享有投票權", note: "選舉四大原則：普通、平等（一人一票）、直接、無記名（秘密投票）。" },
+        "平等原則": { term: "平等原則", subject: "公民", tag: "選舉制度", zh: "每一位選舉人「一人一票、票票等值」，每張選票的法律效力完全相同", note: "與普通原則常一起出題，看到「一人一票、票票等值」立刻選平等原則！" },
+        "少年事件處理法": { term: "少年事件處理法", subject: "公民", tag: "法律常識", zh: "專門處理 12 歲以上未滿 18 歲少年觸法或曝險事件，核心精神為「保護優先」", note: "常見保護處分：訓誡、假日生活輔導、保護管束、安置輔導、感化教育。" },
+        "民事責任": { term: "民事責任", subject: "公民", tag: "法律責任", zh: "侵害他人私權（如欠債、違約、撞壞車）時所須負擔的損害賠償或回復原狀責任", note: "可透過訴訟外「和解」或「調解」解決，省時又省錢！" },
+        "刑事責任": { term: "刑事責任", subject: "公民", tag: "法律責任", zh: "觸犯刑法罪名（如竊盜、傷害、詐欺）須接受國家科處刑罰（有期徒刑、拘役、罰金）", note: "注意「罰金」是刑事責任（法院判），「罰鍰」才是行政責任！" },
+        "行政責任": { term: "行政責任", subject: "公民", tag: "法律責任", zh: "違反行政法規（如闖紅燈、亂丟垃圾、未戴安全帽）須受行政機關裁處罰鍰、吊扣駕照等", note: "不服行政處分之救濟順序：訴願 ➔ 行政訴訟！" }
+      }
+    };
+
+    // =========================================================================
+    // 2. 6 篇 110–115 年跨科素養題組（每篇 3 題，含解題技巧＋語音＋段落高亮）
+    // =========================================================================
+    const CROSS_PASSAGES = [
+      {
+        id: "soc_set_115_energy",
+        year: "115年跨科題組",
+        emoji: "🌬️⚡",
+        title: "離岸風電與臺灣能源轉型（地理＋公民）",
+        paragraphs: [
+          "臺灣西部彰化外海的臺灣海峽，由於海峽地形產生「狹管效應」，加上秋冬季節強勁的東北季風吹拂，成為全球公認風力資源最優良的離岸風場之一，吸引許多歐洲再生能源企業前來投資設廠。",
+          "然而，大型離岸風機在海域打樁施工時，水下噪音可能干擾白海豚的生態棲地，也與在地漁民原本的傳統捕魚海域重疊，引發漁民抗議生計受損與環保團體的關切。",
+          "為化解衝突，政府透過公開聽證會協調開發商、漁會與環保團體，要求廠商在施工期間採取減噪氣泡幕工法，並編列漁業補償與轉型基金，希望在「綠能發展（外部效益）」與「生態漁業保護」之間取得平衡。"
+        ],
+        questions: [
+          {
+            id: "S115_1",
+            stem: "1. 【地理】臺灣海峽彰化外海特別適合發展離岸風電，主要受哪兩項自然條件影響？",
+            options: { A: "海峽狹管效應與強勁的東北季風", B: "終年無風的赤道無風帶與珊瑚礁地形", C: "高山冰河融雪與強烈地震活動", D: "副熱帶高壓籠罩與沙漠沙塵暴" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【地理線索定位技巧】回到第 1 段找因果詞「由於……加上……」，明確寫出「狹管效應」與「東北季風」，一秒選出 (A)！",
+            explanation: "第一段明言臺灣海峽具狹管效應加上秋冬強勁東北季風，使彰化外海成為優良風場，故選 (A)。"
+          },
+          {
+            id: "S115_2",
+            stem: "2. 【公民】風機施工噪音干擾白海豚棲地與影響漁民捕魚，在經濟學上最符合下列哪一個概念？",
+            options: { A: "外部成本（負外部性）", B: "比較利益原則", C: "通貨緊縮現象", D: "無記名投票原則" },
+            answer: "A",
+            clueParaIdx: 1,
+            tip: "【公民經濟概念秒判】第 2 段描述廠商施工卻讓「第三者（白海豚與漁民）」承受噪音與生計損失，這正是標準的「外部成本（負外部性）」！",
+            explanation: "生產行為對無關第三人（生態、漁民）造成未補償的損害，稱為外部成本（外部不經濟），故選 (A)。"
+          },
+          {
+            id: "S115_3",
+            stem: "3. 【公民】政府舉辦聽證會並要求廠商採減噪工法與補償基金，展現了現代民主政府的哪種角色？",
+            options: { A: "忽略少數人意見，強行單方面動工", B: "透過公共參與協調多元利益，落實外部成本內部化", C: "禁止所有企業在臺灣投資綠能", D: "將行政權全部交給民間環保團體行使" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【第 3 段結尾總結技巧】看第 3 段「透過公開聽證會協調……減噪工法與補償基金」，讓廠商負擔環保與補償費用，就是「外部成本內部化」與公共參與！",
+            explanation: "透過聽證會促進公共參與，並以補償基金與環保工法讓開發商承擔外部成本，兼顧經濟與永續，故選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "soc_set_114_tea",
+        year: "114年跨科題組",
+        emoji: "🍵🚢",
+        title: "大稻埕的茶香歲月：從清末開港到世界貿易（歷史＋地理）",
+        paragraphs: [
+          "1860 年代臺灣開港通商後，原本偏重南部蔗糖稻米的經濟版圖出現巨變。由於臺灣北部丘陵地多雨、排水良好且酸性土壤適合種茶，加上淡水開港便利外銷，烏龍茶與包種茶迅速成為臺灣最大宗的出口商品。",
+          "英國商人陶德（John Dodd）引進福建茶苗鼓勵農民種植，並在臺北「大稻埕」設立精製茶廠，將標榜「Formosa Tea」的臺灣烏龍茶直接運往美國紐約與歐洲銷售，大受歡迎。",
+          "隨著茶葉與樟腦外銷帶進龐大外匯，臺灣的政治與經濟重心逐漸從南部的臺南府城北移至臺北，清朝政府也在 1885 年正式將臺灣建省，並由首任巡撫劉銘傳在臺北展開鐵路與電報等現代化建設。"
+        ],
+        questions: [
+          {
+            id: "S114_1",
+            stem: "1. 【地理】根據第 1 段，臺灣北部成為重要產茶區，與當地的哪一項地形氣候條件最相關？",
+            options: { A: "乾燥少雨的盆地與鹽鹼地", B: "丘陵地排水良好且氣候多雨", C: "終年結冰的高山寒原", D: "低窪積水的西部沿海沙洲" },
+            answer: "B",
+            clueParaIdx: 0,
+            tip: "【地理農業區位技巧】茶樹最怕積水！看第 1 段明確列出「北部丘陵地多雨、排水良好且酸性土壤」，直接鎖定 (B)！",
+            explanation: "第一段說明北部丘陵排水良好、氣候多雨適合茶樹生長，故選 (B)。"
+          },
+          {
+            id: "S114_2",
+            stem: "2. 【歷史】清末臺灣開港通商促成臺北大稻埕繁榮，並使全臺經濟重心出現何種變化？",
+            options: { A: "由北部南移至臺南", B: "由南部北移至臺北，帶動北部市鎮崛起", C: "全面移往東部花蓮與臺東", D: "因茶葉滯銷而全面衰落" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【歷史空間轉移技巧】鎖定第 3 段關鍵句「政治與經濟重心逐漸從南部的臺南府城北移至臺北」，這也是清領後期最愛考的空間變化！",
+            explanation: "茶葉與樟腦多產於中北部，開港後外銷暢旺促使臺灣經濟與政治重心由南轉北，故選 (B)。"
+          },
+          {
+            id: "S114_3",
+            stem: "3. 【歷史】1885 年臺灣正式建省後，負責在臺北興建基隆至臺北鐵路與架設電報線的首任巡撫是誰？",
+            options: { A: "沈葆楨", B: "劉銘傳", C: "鄭成功", D: "後藤新平" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【清末治臺雙雄區分】1874 牡丹社事件後是「沈葆楨（開山撫番、億載金城）」；1884 清法戰爭後建省首任巡撫才是「劉銘傳（鐵路、郵政、電報）」！",
+            explanation: "第三段明言 1885 年臺灣建省由首任巡撫劉銘傳展開鐵路與電報等現代化建設，故選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "soc_set_113_ai",
+        year: "113年跨科題組",
+        emoji: "🤖⚖️",
+        title: "網路購物、個資保護與假訊息（公民＋地理）",
+        paragraphs: [
+          "隨著全球化與網際網路普及，跨國電商平台讓臺灣消費者在手機上就能輕鬆買到來自日本、韓國與歐美的商品，大幅縮短了實體空間距離，也改變了傳統零售業的經營模式。",
+          "然而，不法詐騙集團也利用網路匿名的特性，竊取民眾的個人資料，或透過假冒名人投資廣告騙取錢財。若嫌犯以虛構投資方案騙走被害人積蓄，不僅須賠償被害人金錢損失，更將面臨國家最重五年以上的刑罰制裁。",
+          "此外，面對網路社群流傳的未經查證訊息，現代公民應具備「媒體識讀」能力，多方查證來源與事實，避免隨意轉傳不實謠言而觸犯《社會秩序維護法》受行政罰鍰處分。"
+        ],
+        questions: [
+          {
+            id: "S113_1",
+            stem: "1. 【地理】跨國電商讓世界各地商品快速流通、大幅縮短人與人的空間距離，最能體現下列哪種概念？",
+            options: { A: "全球化與時空收斂", B: "土地沙漠化", C: "人口老齡化", D: "板塊擠壓作用" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【地理概念關鍵字技巧】第 1 段出現「全球化、網際網路普及、縮短實體空間距離」，標準對應地理學的「全球化與時空收斂」！",
+            explanation: "網際網路與物流革新拉近世界各地的距離，正是全球化與時空收斂的體現，故選 (A)。"
+          },
+          {
+            id: "S113_2",
+            stem: "2. 【公民】第 2 段詐騙嫌犯「須賠償被害人金錢」與「面臨國家刑罰制裁」，分別屬於何種法律責任？",
+            options: { A: "行政責任、道義責任", B: "民事責任、刑事責任", C: "刑事責任、行政責任", D: "皆屬於學校校規處分" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【法律責任快速對照】賠償被害人金錢＝「民事責任（私人間損害賠償）」；國家判刑罰＝「刑事責任（詐欺罪）」，順序對應 (B)！",
+            explanation: "賠償被害人損失屬民事損害賠償責任；受國家科處刑罰屬刑事責任，故選 (B)。"
+          },
+          {
+            id: "S113_3",
+            stem: "3. 【公民】隨意轉傳未查證的網路謠言若違反《社會秩序維護法》而被處以「罰鍰」，這屬於哪種責任？",
+            options: { A: "民事責任", B: "刑事責任", C: "行政責任", D: "國際法責任" },
+            answer: "C",
+            clueParaIdx: 2,
+            tip: "【一字秒殺技巧】看到「罰鍰（金字旁換）」就是「行政責任」！看到「罰金」才是刑事責任！第 3 段也明寫「行政罰鍰處分」，穩拿 (C)！",
+            explanation: "違反行政法規（如社維法）受罰鍰處分，屬於行政責任，故選 (C)。"
+          }
+        ]
+      },
+      {
+        id: "soc_set_112_rail",
+        year: "112年跨科題組",
+        emoji: "🚂🌾",
+        title: "縱貫鐵路通車：一日生活圈的誕生（歷史＋地理）",
+        paragraphs: [
+          "1908 年，臺灣總督府完成基隆到高雄的「西部縱貫鐵路」全線通車，將原本從臺北到臺南需要跋涉數日的陸路旅程，大幅縮短為一天內即可抵達，徹底改變了臺灣人的時間觀念與生活節奏。",
+          "這條鐵路沿著地勢平坦、人口稠密的臺灣西部平原鋪設，有效串聯了中南部的稻米、甘蔗產區與南北兩大深水港口（基隆港、高雄港），加速農產品運往日本本土的效率。",
+          "然而，臺灣東部因中央山脈與海岸山脈阻隔、地勢陡峭且腹地狹小，花東地區的鐵路建設相對困難且完工較晚，這也使得臺灣長期呈現「西密東疏」的人口與交通分布格局。"
+        ],
+        questions: [
+          {
+            id: "S112_1",
+            stem: "1. 【歷史】1908 年西部縱貫鐵路全線通車，是在臺灣史的哪一個時期完成的重大基礎建設？",
+            options: { A: "荷治時期", B: "清領時期", C: "日治時期", D: "戰後民國時期" },
+            answer: "C",
+            clueParaIdx: 0,
+            tip: "【年份鎖定時期技巧】記住 1895–1945 年是「日治時期」！1908 年落在日治前期，由臺灣總督府完成全線通車，秒選 (C)！",
+            explanation: "清末劉銘傳僅修至新竹，1908 年日治時期臺灣總督府才完成基隆至高雄的縱貫鐵路全線通車，故選 (C)。"
+          },
+          {
+            id: "S112_2",
+            stem: "2. 【地理】臺灣鐵路與人口長期呈現「西密東疏」的空間分布，最主要的自然限制因素為何？",
+            options: { A: "東部地勢多山陡峭、平原腹地狹小", B: "東部氣候乾燥屬於熱帶沙漠", C: "西部沒有任何河川經過", D: "東部終年結冰無法通車" },
+            answer: "A",
+            clueParaIdx: 2,
+            tip: "【第 3 段因果定位技巧】看第 3 段開頭「然而，臺灣東部因中央山脈與海岸山脈阻隔、地勢陡峭且腹地狹小」，直接對應 (A)！",
+            explanation: "第三段指出東部受山脈阻隔、地勢陡峭、平原狹小，導致交通建設困難與人口稀疏，故選 (A)。"
+          },
+          {
+            id: "S112_3",
+            stem: "3. 【歷史】日治時期興建縱貫鐵路並整建基隆港與高雄港，最主要配合當時哪一項經濟政策？",
+            options: { A: "工業日本、農業臺灣（加速米糖外運日本）", B: "鎖國政策、禁止一切海上貿易", C: "推動十大建設發展重工業", D: "發展竹科半導體代工產業" },
+            answer: "A",
+            clueParaIdx: 1,
+            tip: "【經濟動機回找技巧】看第 2 段結尾「串聯稻米、甘蔗產區與兩大港口，加速農產品運往日本本土」，正是「工業日本、農業臺灣」的核心目的！",
+            explanation: "縱貫鐵路與港口整建大幅提升米、糖運往日本的效率，配合「工業日本、農業臺灣」政策，故選 (A)。"
+          }
+        ]
+      },
+      {
+        id: "soc_set_111_silk",
+        year: "111年跨科題組",
+        emoji: "🐪🕌",
+        title: "沙漠中的綠洲商道：古絲路與伊斯蘭文化（歷史＋地理）",
+        paragraphs: [
+          "橫越亞洲內陸的古代絲綢之路，沿線經過新疆塔里木盆地與中亞乾燥地區。由於深居內陸、距海遙遠加上高山阻隔水氣，此區年降水量極少，屬於標準的「溫帶沙漠氣候」，日夜溫差極大。",
+          "為了在乾旱沙漠中生存並招待往來商旅，當地居民善用高山融雪的水源，開鑿地下渠道「坎兒井」以減少水分蒸發，在山麓沖積扇形成一處處生機盎然的「綠洲」城鎮。",
+          "隨著唐宋以後阿拉伯與波斯商人頻繁沿著陸海絲路東來貿易，伊斯蘭教也隨之傳入中亞與中國西北。今日新疆維吾爾族與中亞多國居民仍普遍信仰伊斯蘭教，飲食嚴格遵守「清真（不吃豬肉）」規範。"
+        ],
+        questions: [
+          {
+            id: "S111_1",
+            stem: "1. 【地理】中亞與新疆塔里木盆地形成溫帶沙漠氣候，最主要的原因是什麼？",
+            options: { A: "深居內陸距海遙遠，且高山阻隔海洋水氣", B: "位於赤道正下方終年上升氣流旺盛", C: "受強勁暖流與西風終年吹拂", D: "海拔高度低於海平面一萬公尺" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【沙漠成因分類技巧】熱帶沙漠（如撒哈拉）多因副熱帶高壓；溫帶沙漠（如中亞、新疆）則因「距海遙遠＋高山阻隔水氣」！第 1 段直接給出答案！",
+            explanation: "第一段明言因深居內陸、距海遙遠加上高山阻隔水氣，導致年降水量極少形成溫帶沙漠，故選 (A)。"
+          },
+          {
+            id: "S111_2",
+            stem: "2. 【地理】當地居民開鑿地下灌溉渠道「坎兒井」引高山雪水，最主要的考量是？",
+            options: { A: "讓觀光客在地下划船遊覽", B: "避免酷熱乾燥氣候造成水分大量蒸發", C: "用來防止海嘯倒灌農田", D: "為了開採地底石油" },
+            answer: "B",
+            clueParaIdx: 1,
+            tip: "【人地互動理解技巧】沙漠太陽毒辣、蒸發量大，把水渠蓋在地下就是為了「減少水分蒸發」！第 2 段直接點明答案！",
+            explanation: "第二段指出開鑿地下渠道坎兒井是為了減少高山融雪在輸送過程中的水分蒸發，故選 (B)。"
+          },
+          {
+            id: "S111_3",
+            stem: "3. 【歷史】透過絲路商旅傳入中亞與中國西北、且規範信徒不吃豬肉（清真飲食）的宗教是？",
+            options: { A: "印度教", B: "伊斯蘭教", C: "基督教", D: "道教" },
+            answer: "B",
+            clueParaIdx: 2,
+            tip: "【宗教文化特徵速記】阿拉伯商人＋清真飲食（不吃豬肉）＋禮拜真主阿拉 ➔ 100% 是「伊斯蘭教」！",
+            explanation: "第三段指出阿拉伯與波斯商人將伊斯蘭教傳入中亞與中國西北，清真飲食為其重要文化特色，故選 (B)。"
+          }
+        ]
+      },
+      {
+        id: "soc_set_110_vote",
+        year: "110年跨科題組",
+        emoji: "🗳️🏛️",
+        title: "走進投票所：地方自治與選舉制度（公民＋歷史）",
+        paragraphs: [
+          "每逢地方公職人員「九合一」選舉，臺灣各地的學校與活動中心都會化身投票所。年滿 20 歲的合格公民攜帶身分證、印章與投票通知單，親自走進圈票處蓋下神聖一票，選出縣市長、縣市議員與里長。",
+          "在臺灣民主化歷程中，地方自治早在 1950 年即開始實施縣市長與議員選舉；但中央級的「總統」則直到 1996 年才首度由全體臺灣人民直接選舉產生，象徵「主權在民」的全面落實。",
+          "在地方政府體制中，縣市政府屬於「地方行政機關」，負責規劃與執行各項市政建設；縣市議會則是「地方立法機關」，負責制定地方法規、審查地方政府預算與質詢縣市長，形成地方層級的權力制衡。"
+        ],
+        questions: [
+          {
+            id: "S110_1",
+            stem: "1. 【公民】合格公民必須「親自走進圈票處」秘密蓋章投票，不可託人代投也不可亮票，這體現了哪兩項選舉原則？",
+            options: { A: "直接原則、無記名原則", B: "世襲原則、公開原則", C: "比例原則、不溯及既往原則", D: "罪刑法定原則、保護優先原則" },
+            answer: "A",
+            clueParaIdx: 0,
+            tip: "【選舉四原則精準配對】「親自去投（不可代投）」＝直接原則；「進圈票處秘密投（不可亮票）」＝無記名原則，秒選 (A)！",
+            explanation: "親自投票為直接原則，秘密圈票不記名不亮票為無記名原則，故選 (A)。"
+          },
+          {
+            id: "S110_2",
+            stem: "2. 【歷史】根據第 2 段，中華民國首次由全體人民「直接選舉總統」是在哪一年？",
+            options: { A: "1949 年", B: "1950 年", C: "1987 年", D: "1996 年" },
+            answer: "D",
+            clueParaIdx: 1,
+            tip: "【臺灣民主里程碑數字技巧】1949 戒嚴、1950 地方自治、1987 解嚴、1996 首次總統直選！第 2 段直接寫出 1996 年！",
+            explanation: "第二段明言臺灣於 1996 年首度舉行總統直選，落實主權在民，故選 (D)。"
+          },
+          {
+            id: "S110_3",
+            stem: "3. 【公民】若臺北市政府想興建一座新的捷運線並編列工程預算，依法應送交哪一個機關審查通過？",
+            options: { A: "臺北市議會", B: "司法院大法官", C: "考試院", D: "全國里長聯誼會" },
+            answer: "A",
+            clueParaIdx: 2,
+            tip: "【地方分權對應技巧】看第 3 段：地方行政機關（縣市政府）編預算 ➔ 送給地方立法機關（縣市議會）審查監督！臺北市政府對應臺北市議會，秒選 (A)！",
+            explanation: "第三段指出縣市議會為地方立法機關，職掌審查地方政府預算與監督市政，故選 (A)。"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2.5 6 關歷史時序與公民流程排序（每頁 1 題，延續積木互動玩法）
+    // =========================================================================
+    const TIMELINE_EXERCISES = [
+      {
+        id: "soc_tl_01",
+        tag: "臺灣史・政權先後時間軸",
+        zh: "請依「先 ➔ 後」歷史時間順序，排好臺灣歷代統治時期：",
+        hint: "口訣：荷西 ➔ 鄭氏 ➔ 清領 ➔ 日治 ➔ 戰後中華民國！",
+        answerOrder: ["① 荷西時期 (1624)", "② 鄭氏時期 (1662)", "③ 清領時期 (1683)", "④ 日治時期 (1895)", "⑤ 戰後時期 (1945)"],
+        scrambled: ["③ 清領時期 (1683)", "⑤ 戰後時期 (1945)", "① 荷西時期 (1624)", "④ 日治時期 (1895)", "② 鄭氏時期 (1662)"]
+      },
+      {
+        id: "soc_tl_02",
+        tag: "臺灣史・戰後民主化歷程",
+        zh: "請依時間先後，排好臺灣戰後重大政治轉折：",
+        hint: "先戒嚴 (1949) ➔ 美援韓戰 (1950) ➔ 解嚴 (1987) ➔ 首次總統直選 (1996)！",
+        answerOrder: ["① 頒布戒嚴令 (1949)", "② 韓戰爆發與美援 (1950)", "③ 宣布解除戒嚴 (1987)", "④ 首次總統直選 (1996)"],
+        scrambled: ["③ 宣布解除戒嚴 (1987)", "① 頒布戒嚴令 (1949)", "④ 首次總統直選 (1996)", "② 韓戰爆發與美援 (1950)"]
+      },
+      {
+        id: "soc_tl_03",
+        tag: "中國史・晚清救亡三階段",
+        zh: "請依「器物 ➔ 制度 ➔ 思想」順序，排好晚清至民初的改革浪潮：",
+        hint: "先學船堅砲利（自強）➔ 再改君主立憲（戊戌變法）➔ 推翻帝制（辛亥革命）➔ 提倡民主科學（新文化）！",
+        answerOrder: ["① 自強運動（器物）", "② 戊戌變法（制度）", "③ 辛亥革命（建民國）", "④ 新文化運動（思想）"],
+        scrambled: ["③ 辛亥革命（建民國）", "① 自強運動（器物）", "④ 新文化運動（思想）", "② 戊戌變法（制度）"]
+      },
+      {
+        id: "soc_tl_04",
+        tag: "世界史・近代歐洲四大運動",
+        zh: "請依 14 至 18 世紀時間先後，排好近代歐洲思想與社會巨變：",
+        hint: "14世紀文藝復興 ➔ 16世紀宗教改革 ➔ 17世紀科學革命 ➔ 18世紀啟蒙運動！",
+        answerOrder: ["① 文藝復興（人文）", "② 宗教改革（新教）", "③ 科學革命（法則）", "④ 啟蒙運動（理性）"],
+        scrambled: ["③ 科學革命（法則）", "④ 啟蒙運動（理性）", "① 文藝復興（人文）", "② 宗教改革（新教）"]
+      },
+      {
+        id: "soc_tl_05",
+        tag: "公民科・行政處分救濟流程",
+        zh: "若民眾認為政府開出的罰單（行政處分）違法，請排好正確的救濟順序：",
+        hint: "先收到處分 ➔ 向原機關的上級提「訴願」➔ 不服再打「行政訴訟」➔ 終局確定仍有違憲疑義可聲請「憲法訴訟」！",
+        answerOrder: ["① 收到違法行政處分", "② 向上級機關提起「訴願」", "③ 向行政法院提「行政訴訟」", "④ 必要時聲請「憲法訴訟」"],
+        scrambled: ["③ 向行政法院提「行政訴訟」", "① 收到違法行政處分", "④ 必要時聲請「憲法訴訟」", "② 向上級機關提起「訴願」"]
+      },
+      {
+        id: "soc_tl_06",
+        tag: "公民科・我國法律制定三讀程序",
+        zh: "請排出立法院制定一部新法律的正確流程：",
+        hint: "提案 ➔ 委員會審查 ➔ 院會三讀通過 ➔ 最後由總統公布施行！",
+        answerOrder: ["① 立委或行政院提案", "② 立法院委員會審查", "③ 立法院院會三讀通過", "④ 總統依法公布施行"],
+        scrambled: ["③ 立法院院會三讀通過", "① 立委或行政院提案", "④ 總統依法公布施行", "② 立法院委員會審查"]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 社會互動語音微課程 (Tab 4)
+    // =========================================================================
+    const SOCIAL_LESSONS = [
+      {
+        id: "soc_lesson_geo",
+        title: "地理必殺：氣候圖與時區秒判法",
+        subtitle: "3 步驟破解會考最常考的圖表題",
+        tag: "地理必考",
+        color: "from-sky-400 to-cyan-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 氣候圖三步法",
+            title: "看到氣候圖別慌張！用「溫、雨、半球」3 秒破題",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 space-y-2 text-xs font-bold">
+                <p>1️⃣ <strong>看曲線高點判半球</strong>：7月最熱＝北半球；1月最熱＝南半球！</p>
+                <p>2️⃣ <strong>看最冷月均溫判溫度帶</strong>：&gt;18°C 熱帶；0–18°C 溫帶；&lt;0°C 寒帶／溫帶大陸！</p>
+                <p>3️⃣ <strong>看雨量柱形判類型</strong>：夏乾冬雨＝地中海型；全年有雨＝海洋性或雨林！</p>
+              </div>`,
+            speechZh: "會考地理最愛考氣候圖！只要記住三步驟：第一看七月還是一月最熱決定南北半球；第二看最冷月均溫決定溫度帶；第三看下雨季節，夏乾冬雨就是地中海型氣候！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 時區東加西減",
+            title: "經度每差 15 度 ＝ 時間差 1 小時！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-center space-y-2">
+                <div class="text-xl font-black text-cyan-700 dark:text-cyan-300">「東加西減，15° ＝ 1 小時」</div>
+                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">臺灣 (東經 120°) ➔ 英國 (0°) 在西邊 ➔ 減 8 小時！</p>
+                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">臺灣 (東經 120°) ➔ 日本 (東經 135°) 在東邊 ➔ 加 1 小時！</p>
+              </div>`,
+            speechZh: "算時區超簡單！地球每十五度經度差一小時，口訣叫做東加西減。日本在臺灣東邊十五度，所以比我們快一小時；英國在我們西邊一百二十度，所以慢八小時！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "小企鵝實戰考驗！這張氣候圖在哪裡？",
+            question: "某地 1 月均溫 25°C 且乾燥少雨，7 月均溫 12°C 且降水量最多。此地屬於？",
+            options: [
+              { label: "南半球的地中海型氣候（如澳洲伯斯、南非開普敦）", isCorrect: true },
+              { label: "北半球的季風氣候（如臺灣臺北）", isCorrect: false }
+            ],
+            speechZh: "暫停闖關！一月最熱、七月最冷且七月下雨最多，請問這是哪個半球的什麼氣候呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 地理圖表秒殺技解鎖完成！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold space-y-1.5">
+                <p>🐧 考試必帶三大地理口訣：</p>
+                <p>✅ 等高線：<strong>密陡疏緩</strong>　✅ 時區：<strong>東加西減</strong></p>
+                <p>✅ 臺灣海岸：<strong>北岬灣、東斷層、南珊瑚礁、西沙岸</strong></p>
+              </div>`,
+            speechZh: "太棒了！把這三個黃金地理口訣記在腦袋裡，明年會考地理圖表題絕對穩拿滿分！"
+          }
+        ]
+      },
+      {
+        id: "soc_lesson_his",
+        title: "歷史必殺：臺灣史五大時期快速時間軸",
+        subtitle: "一張表分清荷治、清領、日治出口與建設",
+        tag: "歷史必考",
+        color: "from-amber-400 to-orange-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 臺灣史出口商品口訣",
+            title: "看商品就知道是哪個朝代！3 秒對應絕不出錯",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 space-y-2 text-xs font-bold">
+                <p>🦌 <strong>荷治時期 (1624)</strong>：蔗糖、鹿皮（熱蘭遮城）</p>
+                <p>🍵 <strong>清末開港 (1860s)</strong>：茶葉、蔗糖、樟腦（重心北移大稻埕）</p>
+                <p>🌾 <strong>日治時期 (1895)</strong>：稻米、蔗糖（工業日本、農業臺灣）</p>
+              </div>`,
+            speechZh: "臺灣史最常考各時期出口商品！口訣超好背：荷蘭賣糖鹿、清末開港賣茶糖樟、日治時期推米糖，只要看商品就能三秒鎖定朝代！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 水利與鐵路建設誰蓋的？",
+            title: "別再把清代跟日治的建設搞混囉！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-2 text-xs font-bold">
+                <p>💧 <strong>清領水圳</strong>：八堡圳、瑠公圳、曹公圳</p>
+                <p>💧 <strong>日治水利</strong>：嘉南大圳、烏山頭水庫（八田與一）</p>
+                <p>🚂 <strong>鐵路</strong>：清末劉銘傳修到新竹 ➔ 日治 1908 全線通車！</p>
+              </div>`,
+            speechZh: "水利工程也是必考陷阱！八堡圳、瑠公圳、曹公圳全都是清代蓋的；日治時期最有名的則是八田與一設計的嘉南大圳，還有 1908 年全線通車的西部縱貫鐵路！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "快問快答！下列哪一項事件發生在 1987 年「解嚴」之後？",
+            question: "請選出臺灣解嚴後才實現的民主里程碑：",
+            options: [
+              { label: "開放黨禁報禁，並於 1996 年舉行首次總統直選", isCorrect: true },
+              { label: "推動三七五減租與耕者有其田土地改革", isCorrect: false }
+            ],
+            speechZh: "暫停挑戰！哪一項事件是在 1987 年解除戒嚴之後才發生的呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 臺灣史五大時期全數貫通！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                <p>🐧 馬上切到「📚 題組排序」➔「⏳ 時序排序」，把臺灣史、中國史、世界史的時間積木全部拼過關吧！</p>
+              </div>`,
+            speechZh: "恭喜破關！現在就可以去題組排序分頁，挑戰歷史時間軸積木遊戲喔！"
+          }
+        ]
+      },
+      {
+        id: "soc_lesson_civ",
+        title: "公民必殺：三大法律責任＋機會成本秒算",
+        subtitle: "破解公民最容易丟分的兩大魔王考點",
+        tag: "公民必考",
+        color: "from-emerald-400 to-teal-500",
+        slides: [
+          {
+            type: "intro",
+            badge: "STEP 1 / 4 ・ 民、刑、行政三責秒分",
+            title: "用「誰處罰？罰什麼？」一秒分辨三大法律責任",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2 text-xs font-bold">
+                <p>💰 <strong>民事責任</strong>：賠被害人錢（損害賠償、回復原狀）➔ 可和解調解</p>
+                <p>🚔 <strong>刑事責任</strong>：國家判刑（徒刑、拘役、<strong>罰金</strong>）➔ 法院審判</p>
+                <p>📄 <strong>行政責任</strong>：政府開單（<strong>罰鍰</strong>、吊扣駕照）➔ 訴願/行政訴訟</p>
+              </div>`,
+            speechZh: "公民法律題只要看關鍵字：賠錢給被害人是民事；法院判關或判罰金是刑事；政府開罰鍰或吊照是行政責任！"
+          },
+          {
+            type: "concept",
+            badge: "STEP 2 / 4 ・ 機會成本黃金公式",
+            title: "選 A 放棄 B 和 C，機會成本千萬不要把 B+C 加起來！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-center space-y-2">
+                <div class="text-base font-black text-amber-700 dark:text-amber-300">機會成本 ＝ 放棄選項中「價值最高的那一個」</div>
+                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">例：選打工(800)，放棄音樂會(1000)與看書(700) ➔ 機會成本＝1000 元！</p>
+              </div>`,
+            speechZh: "算機會成本最容易掉進加總陷阱！記得只挑沒選的選項裡面，價值最高的那一個，絕對不要全部加起來！"
+          },
+          {
+            type: "checkpoint",
+            badge: "STEP 3 / 4 ・ 互動暫停闖關",
+            title: "實戰演練！闖紅燈被警察開 1,800 元紅單屬於哪種責任？",
+            question: "請選出正確的法律責任與處罰名稱：",
+            options: [
+              { label: "行政責任（罰鍰）", isCorrect: true },
+              { label: "刑事責任（罰金）", isCorrect: false }
+            ],
+            speechZh: "暫停挑戰！闖紅燈被開一千八百元紅單，是行政責任罰鍰，還是刑事責任罰金呢？"
+          },
+          {
+            type: "finale",
+            badge: "STEP 4 / 4 ・ 破關總結",
+            title: "🎉 公民法律與經濟大魔王全破！",
+            visualHTML: `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-bold space-y-1.5">
+                <p>🐧 記住：<strong>罰金＝刑事、罰鍰＝行政、賠償＝民事</strong>！加上機會成本取最高，公民輕鬆拿 A++！</p>
+              </div>`,
+            speechZh: "太棒了！把這些公民秒殺心法記牢，會考社會科一定穩拿精熟 A 加加！"
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 狀態管理與獨立 localStorage 存檔（完全獨立於英文與國文版）
+    // =========================================================================
+    const STORAGE_KEYS = {
+      MISTAKES: 'cap2027_soc_mistakes',
+      MISTAKE_META: 'cap2027_soc_mistake_meta',
+      SAVED_VOCAB: 'cap2027_soc_saved_vocab',
+      LEARNED_VOCAB: 'cap2027_soc_learned_vocab',
+      VOCAB_MISTAKES: 'cap2027_soc_vocab_mistakes',
+      DAILY_RECORD: 'cap2027_soc_daily_record',
+      THEME: 'cap2027_soc_theme'
+    };
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    const state = {
+      activeTab: 'quiz',
+      quizFilter: 'all',
+      currentIndex: 0,
+      answers: {},
+      streak: 0,
+      score: 0,
+      speechRate: 1.0,
+      // 跨科題組與時序排序狀態
+      practiceSubTab: 'cross', // 'cross' | 'timeline'
+      crossIdx: 0,
+      crossAnswers: {},
+      crossActiveTip: null,
+      crossHighlightPara: null,
+      timelineIdx: 0,
+      timelinePlaced: [],
+      timelineStatus: null,
+      // 名詞庫與錯題本狀態
+      notebookSubTab: 'vocab',
+      vocabFilter: 'all',
+      vocabSearch: '',
+      vocabPage: 1,
+      vocabPageSize: 10,
+      mistakes: loadStorage(STORAGE_KEYS.MISTAKES, []),
+      mistakeMeta: loadStorage(STORAGE_KEYS.MISTAKE_META, {}),
+      savedVocab: loadStorage(STORAGE_KEYS.SAVED_VOCAB, []),
+      learnedVocab: loadStorage(STORAGE_KEYS.LEARNED_VOCAB, []),
+      vocabMistakes: loadStorage(STORAGE_KEYS.VOCAB_MISTAKES, []),
+      dailyRecord: loadStorage(STORAGE_KEYS.DAILY_RECORD, { lastDate: null, streak: 0, totalRounds: 0 }),
+      vocabGame: { active: false, title: '', words: [], currentIdx: 0, results: [], lastFeedback: null, finished: false },
+      // 每日 5 題快閃狀態
+      dailyQuestions: [],
+      dailyAnswers: {},
+      dailyElapsed: 0,
+      dailyTimerId: null,
+      dailyFinished: false,
+      // 動畫微課程狀態
+      activeLessonId: null,
+      lessonSlideIdx: 0,
+      lessonCheckpointPassed: false,
+      toastTimer: null
+    };
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+        localStorage.setItem(STORAGE_KEYS.MISTAKE_META, JSON.stringify(state.mistakeMeta));
+        localStorage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(state.savedVocab));
+        localStorage.setItem(STORAGE_KEYS.LEARNED_VOCAB, JSON.stringify(state.learnedVocab));
+        localStorage.setItem(STORAGE_KEYS.VOCAB_MISTAKES, JSON.stringify(state.vocabMistakes));
+        localStorage.setItem(STORAGE_KEYS.DAILY_RECORD, JSON.stringify(state.dailyRecord));
+      } catch (e) {
+        console.warn('localStorage 無法寫入', e);
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateCountdown() {
+      const badge = document.getElementById('countdown-badge');
+      if (!badge) return;
+      const target = new Date('2027-05-15T00:00:00+08:00');
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      badge.textContent = diffDays > 0 ? `☁️ 距離會考倒數 ${diffDays} 天` : '🔥 2027 會考社會 A++ 衝刺！';
+    }
+
+    function speakText(text, customRate = null) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('此瀏覽器不支援語音朗讀', '⚠️');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const cleaned = String(text || '').replace(/[□「」『』①②③④⑤]/g, ' ');
+        if (!cleaned.trim()) return;
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = 'zh-TW';
+        u.rate = customRate !== null ? customRate : state.speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoice = voices.find(v => v.lang.startsWith('zh-TW')) || voices.find(v => v.lang.startsWith('zh'));
+        if (zhVoice) u.voice = zhVoice;
+        window.speechSynthesis.speak(u);
+      } catch (err) {
+        console.error('語音朗讀錯誤:', err);
+      }
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 1.0 ? 0.8 : 1.0;
+      showToast(`語速切換為 ${state.speechRate === 0.8 ? '🐢 0.8x 慢速清晰' : '🐇 1.0x 標準語速'}`, '🎚️');
+      renderCurrentTab();
+    }
+
+    // 將題幹與題組中收錄於名詞庫的專有名詞加上灰黑色虛線點擊效果
+    function highlightVocabTerms(text) {
+      const terms = Object.keys(QUIZ_DATA.vocabulary).sort((a, b) => b.length - a.length);
+      if (!terms.length) return text;
+      const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const regex = new RegExp(`(${escaped.join('|')})`, 'g');
+      return String(text).replace(regex, (match) => {
+        const safe = match.replace(/'/g, "\\'");
+        return `<span role="button" onclick="event.stopPropagation(); speakText('${safe}'); openVocabSheet('${safe}')" class="word-vocab">${match}</span>`;
+      });
+    }
+
+    function getSubjectBadge(subj) {
+      if (subj === '地理') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200">🗺️ 地理</span>`;
+      if (subj === '歷史') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">🏛️ 歷史</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">⚖️ 公民</span>`;
+    }
+
+    // =========================================================================
+    // 5. 分頁路由與徽章更新
+    // =========================================================================
+    function switchTab(tabName) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      if (tabName !== 'quiz') stopDailyTimer();
+      state.activeTab = tabName;
+      if (tabName !== 'lessons') state.activeLessonId = null;
+
+      ['quiz', 'practice', 'notebook', 'lessons'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        btn.className = t === tabName
+          ? 'relative flex flex-col items-center justify-center py-1 rounded-2xl bg-sky-100/90 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 transition active:scale-95'
+          : 'relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 transition active:scale-95';
+      });
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function updateMistakeBadge() {
+      const badge = document.getElementById('mistake-badge');
+      if (!badge) return;
+      if (state.mistakes.length > 0) {
+        badge.textContent = state.mistakes.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function renderCurrentTab() {
+      updateMistakeBadge();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'quiz') renderQuizTab(main);
+      else if (state.activeTab === 'practice') renderPracticeTab(main);
+      else if (state.activeTab === 'notebook') renderNotebookTab(main);
+      else renderLessonsTab(main);
+    }
+
+    // =========================================================================
+    // 6. TAB 1: 刷題闖關（地理・歷史・公民 + 110–115年 + 每日 5 題快閃）
+    // =========================================================================
+    function getActiveAnswers() {
+      return state.quizFilter === 'daily' ? state.dailyAnswers : state.answers;
+    }
+
+    function stopDailyTimer() {
+      if (state.dailyTimerId) {
+        clearInterval(state.dailyTimerId);
+        state.dailyTimerId = null;
+      }
+    }
+
+    function startDailyFlash() {
+      stopDailyTimer();
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      const mistakePool = shuffle(QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id))).slice(0, 2);
+      const pickedIds = new Set(mistakePool.map(q => q.id));
+      const restPool = shuffle(QUIZ_DATA.questions.filter(q => !pickedIds.has(q.id)));
+      state.dailyQuestions = shuffle([...mistakePool, ...restPool.slice(0, 5 - mistakePool.length)]);
+      state.dailyAnswers = {};
+      state.dailyElapsed = 0;
+      state.dailyFinished = false;
+      state.quizFilter = 'daily';
+      state.currentIndex = 0;
+
+      state.dailyTimerId = setInterval(() => {
+        state.dailyElapsed += 1;
+        const el = document.getElementById('daily-timer-display');
+        if (el) el.textContent = formatTimer(state.dailyElapsed);
+      }, 1000);
+
+      showToast('⚡ 社會每日 5 題快閃開跑！', '🐧');
+      renderCurrentTab();
+    }
+
+    function finishDailyFlash() {
+      stopDailyTimer();
+      state.dailyFinished = true;
+      const today = getTodayStr();
+      if (state.dailyRecord.lastDate !== today) {
+        state.dailyRecord.streak = (state.dailyRecord.streak || 0) + 1;
+        state.dailyRecord.lastDate = today;
+      }
+      state.dailyRecord.totalRounds = (state.dailyRecord.totalRounds || 0) + 1;
+      saveStorage();
+      showToast('🏆 每日 5 題快閃通關！已存檔', '🎉');
+      renderCurrentTab();
+    }
+
+    function getFilteredQuestions() {
+      if (state.quizFilter === 'daily') return state.dailyQuestions;
+      if (state.quizFilter === 'geo') return QUIZ_DATA.questions.filter(q => q.subject === '地理');
+      if (state.quizFilter === 'his') return QUIZ_DATA.questions.filter(q => q.subject === '歷史');
+      if (state.quizFilter === 'civ') return QUIZ_DATA.questions.filter(q => q.subject === '公民');
+      if (state.quizFilter === 'boss') return QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++'));
+      if (state.quizFilter === 'mistakes') return QUIZ_DATA.questions.filter(q => state.mistakes.includes(q.id));
+      if (state.quizFilter.startsWith('y')) {
+        const yr = parseInt(state.quizFilter.slice(1), 10);
+        return QUIZ_DATA.questions.filter(q => q.year === yr);
+      }
+      return QUIZ_DATA.questions;
+    }
+
+    function setQuizFilter(filter) {
+      if (filter === 'daily') {
+        if (state.dailyQuestions.length === 0 || state.dailyFinished) { startDailyFlash(); return; }
+      } else {
+        stopDailyTimer();
+      }
+      state.quizFilter = filter;
+      state.currentIndex = 0;
+      renderCurrentTab();
+    }
+
+    function getDifficultyBadge(diff) {
+      if (diff.includes('A++')) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-300">🔥 ${diff}</span>`;
+      if (diff === 'A+') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300">⚡ A+ 進階</span>`;
+      if (diff === 'A') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">✨ A 精熟</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300">🌱 基礎穩分</span>`;
+    }
+
+    function renderQuizTab(container) {
+      const list = getFilteredQuestions();
+      const doneToday = state.dailyRecord.lastDate === getTodayStr();
+      const geoCount = QUIZ_DATA.questions.filter(q => q.subject === '地理').length;
+      const hisCount = QUIZ_DATA.questions.filter(q => q.subject === '歷史').length;
+      const civCount = QUIZ_DATA.questions.filter(q => q.subject === '公民').length;
+      const bossCount = QUIZ_DATA.questions.filter(q => q.difficulty.includes('A++')).length;
+
+      const filterPills = `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setQuizFilter('daily')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'daily' ? 'bg-gradient-to-r from-sky-400 to-cyan-500 text-white shadow-md' : 'bg-white dark:bg-iosDarkCard text-sky-600 dark:text-sky-300 border-2 border-sky-200 dark:border-sky-800'}">
+            ⚡ 每日 5 題快閃 ${doneToday ? '✓' : ''}
+          </button>
+          <button onclick="setQuizFilter('all')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'all' ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-[#2D3436] dark:text-slate-200 border border-sky-200 dark:border-sky-800'}">
+            ☁️ 全部 (${QUIZ_DATA.questions.length})
+          </button>
+          <button onclick="setQuizFilter('geo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'geo' ? 'bg-sky-600 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800'}">
+            🗺️ 地理 (${geoCount})
+          </button>
+          <button onclick="setQuizFilter('his')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'his' ? 'bg-amber-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-amber-700 dark:text-amber-300 border border-sky-200 dark:border-sky-800'}">
+            🏛️ 歷史 (${hisCount})
+          </button>
+          <button onclick="setQuizFilter('civ')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'civ' ? 'bg-emerald-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-emerald-700 dark:text-emerald-300 border border-sky-200 dark:border-sky-800'}">
+            ⚖️ 公民 (${civCount})
+          </button>
+          ${[115, 114, 113, 112, 111, 110].map(yr => `
+            <button onclick="setQuizFilter('y${yr}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'y' + yr ? 'bg-cyan-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-cyan-700 dark:text-cyan-300 border border-sky-200 dark:border-sky-800'}">
+              ${yr}年
+            </button>
+          `).join('')}
+          <button onclick="setQuizFilter('boss')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'boss' ? 'bg-rose-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-rose-500 dark:text-rose-300 border border-sky-200 dark:border-sky-800'}">
+            🔥 魔王題 (${bossCount})
+          </button>
+          <button onclick="setQuizFilter('mistakes')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === 'mistakes' ? 'bg-amber-400 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-amber-600 dark:text-amber-300 border border-sky-200 dark:border-sky-800'}">
+            🔁 錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      if (state.quizFilter === 'daily' && state.dailyFinished) {
+        const correctCount = state.dailyQuestions.filter(item => state.dailyAnswers[item.id] === item.answer).length;
+        const wrongCount = state.dailyQuestions.length - correctCount;
+        const accuracy = Math.round((correctCount / state.dailyQuestions.length) * 100);
+        container.innerHTML = `
+          ${filterPills}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-6 border-2 border-sky-200 dark:border-sky-800 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-sky-400 to-cyan-500 text-white text-3xl flex items-center justify-center shadow-lg">
+              ${accuracy === 100 ? '👑' : '🐧'}
+            </div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">社會每日 5 題快閃結算</span>
+              <h2 class="text-xl font-black mt-2">${accuracy === 100 ? '🏆 A++ 滿分社會神手！' : accuracy >= 80 ? '✨ A+ 精熟水準！' : '💪 錯題已存檔，複習一次就穩了！'}</h2>
+              <p class="text-xs text-slate-500 mt-1">連續挑戰 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[11px] font-bold text-emerald-600">答對</div><div class="text-xl font-black text-emerald-700 dark:text-emerald-300">${correctCount}/5</div></div>
+              <div class="p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/40"><div class="text-[11px] font-bold text-sky-600">用時</div><div class="text-xl font-black text-sky-700 dark:text-sky-300 tabular-nums">${formatTimer(state.dailyElapsed)}</div></div>
+              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[11px] font-bold text-rose-600">錯題</div><div class="text-xl font-black text-rose-700 dark:text-rose-300">${wrongCount} 題</div></div>
+            </div>
+            <button onclick="startDailyFlash()" class="cute-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">⚡ 再來一輪 5 題快閃</button>
+          </section>
+        `;
+        return;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          ${filterPills}
+          <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-3">
+            <div class="text-4xl">🐧✨</div>
+            <h3 class="text-base font-black">目前沒有錯題！</h3>
+            <p class="text-xs text-slate-500">答錯的題目會自動存檔到這裡讓你重點複習。</p>
+            <button onclick="setQuizFilter('all')" class="cute-btn px-5 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black">回到全部題目</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const activeAnswers = getActiveAnswers();
+      const userAnswer = activeAnswers[q.id];
+      const isAnswered = Boolean(userAnswer);
+      const pct = Math.round(((state.currentIndex + 1) / list.length) * 100);
+      const allDailyAnswered = state.quizFilter === 'daily' && list.every(item => Boolean(state.dailyAnswers[item.id]));
+
+      let topStatusBar = '';
+      if (state.quizFilter === 'daily') {
+        const dotsHTML = list.map((item, idx) => {
+          const ans = state.dailyAnswers[item.id];
+          let cls = 'bg-sky-100 dark:bg-sky-900';
+          if (ans) cls = ans === item.answer ? 'bg-emerald-400' : 'bg-rose-400';
+          else if (idx === state.currentIndex) cls = 'bg-sky-500 ring-2 ring-sky-300';
+          return `<button onclick="state.currentIndex=${idx}; renderCurrentTab();" class="h-2.5 flex-1 rounded-full ${cls}"></button>`;
+        }).join('');
+        topStatusBar = `
+          <div class="bg-sky-100/80 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-sky-800 dark:text-sky-200">
+              <span>⚡ 每日 5 題快閃（第 ${state.currentIndex + 1}/5 題）</span>
+              <span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 tabular-nums">⏱️ <span id="daily-timer-display">${formatTimer(state.dailyElapsed)}</span></span>
+            </div>
+            <div class="flex items-center gap-1.5">${dotsHTML}</div>
+          </div>
+        `;
+      } else {
+        topStatusBar = `
+          <div class="flex items-center justify-between gap-3 px-1">
+            <div class="flex-1 flex items-center gap-2">
+              <div class="flex-1 h-2.5 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 to-cyan-500 rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+              <span class="text-xs font-black text-sky-700 dark:text-sky-300 tabular-nums">${state.currentIndex + 1}/${list.length}</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white dark:bg-iosDarkCard border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-full text-xs font-extrabold text-sky-700 dark:text-sky-300">
+              <span>🔥 ${state.streak}</span><span class="opacity-30">|</span><span>✓ ${state.score}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const optionsHTML = Object.entries(q.options).map(([key, text]) => {
+        let cardStyle = 'bg-white dark:bg-iosDarkCard border-sky-100 dark:border-sky-900 hover:border-sky-400';
+        let badgeStyle = 'bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300';
+        let statusIcon = '';
+        if (isAnswered) {
+          if (key === q.answer) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500';
+            badgeStyle = 'bg-emerald-500 text-white';
+            statusIcon = '<span class="text-emerald-600 font-black">✓</span>';
+          } else if (key === userAnswer) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500';
+            badgeStyle = 'bg-rose-500 text-white';
+            statusIcon = '<span class="text-rose-600 font-black">✕</span>';
+          } else {
+            cardStyle = 'opacity-55 border-slate-200 dark:border-slate-800';
+          }
+        }
+        return `
+          <div onclick="selectOption('${q.id}', '${key}')" class="w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-2.5 cursor-pointer active:scale-[0.99] ${cardStyle}">
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-xl flex items-center justify-center font-black text-xs shrink-0 mt-0.5 ${badgeStyle}">${key}</span>
+              <span class="text-[15px] font-bold leading-relaxed text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(text)}</span>
+            </div>
+            ${statusIcon}
+          </div>
+        `;
+      }).join('');
+
+      const hotspotsHTML = (q.hotspots || []).map((spot, idx) => `
+        <button onclick="openStrategyModal('${q.id}', ${idx})" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-black transition active:scale-95">
+          <span>🐧</span> 小企鵝破案：${spot.tag}
+        </button>
+      `).join('');
+
+      const safeStem = q.stem.replace(/'/g, "\\'");
+
+      container.innerHTML = `
+        ${filterPills}
+        ${topStatusBar}
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200/80 dark:border-sky-900 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200">${q.year}年 Q${q.number}</span>
+              ${getSubjectBadge(q.subject)}
+              ${getDifficultyBadge(q.difficulty)}
+            </div>
+            <button onclick="speakText('${safeStem}')" class="px-2.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+          </div>
+          <div class="text-[16.5px] leading-[1.85] font-bold text-[#2D3436] dark:text-slate-100">
+            ${highlightVocabTerms(q.stem)}
+          </div>
+          <p class="text-[11px] text-slate-400">🐧 點擊<span class="border-b-2 border-dotted border-sky-400 font-extrabold text-[#2D3436] dark:text-slate-100">虛線灰黑名詞</span>可看白話解釋與考點記憶卡</p>
+          <div class="flex flex-wrap gap-2">${hotspotsHTML}</div>
+        </section>
+
+        <section class="space-y-2.5">${optionsHTML}</section>
+
+        ${isAnswered ? `
+          <div class="animate-pop rounded-2xl p-4 border-2 ${userAnswer === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300'} space-y-2">
+            <div class="font-black text-sm ${userAnswer === q.answer ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+              ${userAnswer === q.answer ? '🎉 答對了！小企鵝給你拍拍翅！' : `💡 正解是 (${q.answer})（已自動存入錯題本）`}
+            </div>
+            <button onclick="openStrategyModal('${q.id}', 0, true)" class="w-full py-2 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200">
+              📖 查看本題完整解題技巧與解析
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center gap-3 pt-1">
+          <button onclick="moveQuestion(-1)" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-sm font-extrabold text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一題</button>
+          ${allDailyAnswered
+            ? `<button onclick="finishDailyFlash()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black">🏆 查看 5 題快閃結算</button>`
+            : `<button onclick="moveQuestion(1)" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">${state.currentIndex === list.length - 1 ? '回到第 1 題 ↻' : '下一題 →'}</button>`
+          }
+        </div>
+      `;
+    }
+
+    function selectOption(qId, optKey) {
+      const activeAnswers = getActiveAnswers();
+      if (activeAnswers[qId]) return;
+      const q = QUIZ_DATA.questions.find(item => item.id === qId);
+      activeAnswers[qId] = optKey;
+      if (optKey === q.answer) {
+        state.score += 1;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+        if (!state.mistakes.includes(qId)) state.mistakes.unshift(qId);
+        const prev = state.mistakeMeta[qId] || { count: 0 };
+        state.mistakeMeta[qId] = { count: prev.count + 1, lastWrongAt: getTodayStr() };
+        saveStorage();
+        showToast('💾 錯題已自動存檔至錯題本', '📌');
+      }
+      renderCurrentTab();
+    }
+
+    function moveQuestion(delta) {
+      const list = getFilteredQuestions();
+      if (state.currentIndex + delta < 0) return;
+      state.currentIndex = (state.currentIndex + delta >= list.length) ? 0 : state.currentIndex + delta;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: 題組排序（6 篇跨科素養題組 + 6 關歷史時序/公民流程排序）
+    // =========================================================================
+    function toggleCrossTip(qId, paraIdx) {
+      const q = CROSS_PASSAGES[state.crossIdx].questions.find(item => item.id === qId);
+      if (!q) return;
+
+      if (state.crossActiveTip === qId) {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        state.crossActiveTip = null;
+        state.crossHighlightPara = null;
+        renderCurrentTab();
+        return;
+      }
+
+      state.crossActiveTip = qId;
+      state.crossHighlightPara = paraIdx;
+      renderCurrentTab();
+      speakText(q.tip, 1.02);
+      showToast(`🔊 語音教學中！已為你亮起第 ${paraIdx + 1} 段線索`, '🐧');
+    }
+
+    function scrollToPara(paraIdx) {
+      const el = document.getElementById(`cross-para-${paraIdx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderPracticeTab(container) {
+      const subTabs = `
+        <div class="grid grid-cols-2 p-1 gap-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.practiceSubTab='cross'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.practiceSubTab === 'cross' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🌍 跨科題組 (${CROSS_PASSAGES.length}篇・每頁3題)
+          </button>
+          <button onclick="state.practiceSubTab='timeline'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.practiceSubTab === 'timeline' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            ⏳ 時序流程排序 (${TIMELINE_EXERCISES.length}關)
+          </button>
+        </div>
+      `;
+
+      if (state.practiceSubTab === 'cross') {
+        const p = CROSS_PASSAGES[state.crossIdx];
+        const switcher = CROSS_PASSAGES.map((item, idx) => `
+          <button onclick="state.crossIdx=${idx}; state.crossActiveTip=null; state.crossHighlightPara=null; renderCurrentTab();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${idx === state.crossIdx ? 'bg-sky-500 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-sky-700 dark:text-sky-200 border border-sky-200 dark:border-sky-800'}">
+            ${item.emoji} ${item.year.slice(0, 4)}・${item.title.slice(0, 6)}
+          </button>
+        `).join('');
+
+        const parasHTML = p.paragraphs.map((para, pIdx) => {
+          const isHl = state.crossHighlightPara === pIdx;
+          return `
+            <div id="cross-para-${pIdx}" class="${isHl ? 'clue-highlight' : 'transition-all'}">
+              ${isHl ? `<div class="inline-flex items-center gap-1 px-2.5 py-0.5 mb-1.5 rounded-full bg-amber-500 text-white text-[10px] font-black">📍 解題線索段落（第 ${pIdx + 1} 段）</div>` : ''}
+              <p class="text-[15.5px] leading-[1.9] font-bold text-[#2D3436] dark:text-slate-100">${highlightVocabTerms(para)}</p>
+            </div>
+          `;
+        }).join('');
+
+        const questionsHTML = p.questions.map(q => {
+          const picked = state.crossAnswers[q.id];
+          const isAnswered = Boolean(picked);
+          const isTipOpen = state.crossActiveTip === q.id;
+          const safeTip = q.tip.replace(/'/g, "\\'");
+
+          const opts = Object.entries(q.options).map(([k, txt]) => {
+            let cls = 'bg-sky-50/50 dark:bg-sky-950/30 border-sky-100 dark:border-sky-900 hover:border-sky-400';
+            if (isAnswered) {
+              if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-700 dark:text-emerald-300';
+              else if (k === picked) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-600 dark:text-rose-300';
+              else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+            }
+            return `
+              <button onclick="answerCross('${q.id}', '${k}', '${q.answer}')" class="w-full p-3 rounded-2xl border-2 text-left text-sm font-bold flex items-start gap-2.5 transition active:scale-[0.99] ${cls}">
+                <span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 border border-sky-200 dark:border-sky-700 flex items-center justify-center text-xs font-black shrink-0">${k}</span>
+                <span class="text-[#2D3436] dark:text-slate-100">${txt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900 space-y-3">
+              <h4 class="text-sm font-black text-[#2D3436] dark:text-white leading-relaxed">${q.stem}</h4>
+              <div class="space-y-2">${opts}</div>
+              <button onclick="toggleCrossTip('${q.id}', ${q.clueParaIdx})" class="w-full py-2 px-3 rounded-xl text-xs font-black transition active:scale-95 ${isTipOpen ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200'}">
+                🎯 ${isTipOpen ? '收合解題技巧（已高亮第 ' + (q.clueParaIdx + 1) + ' 段）' : '解題技巧（文字＋語音教學＋高亮段落）'}
+              </button>
+              ${isTipOpen ? `
+                <div class="animate-pop p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-800 dark:text-amber-200">🐧 小企鵝跨科解題技巧</span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="speakText('${safeTip}', 1.02)" class="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 重聽</button>
+                      <button onclick="scrollToPara(${q.clueParaIdx})" class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-amber-300 text-amber-700 dark:text-amber-200 text-[11px] font-extrabold">📍 看第 ${q.clueParaIdx + 1} 段</button>
+                    </div>
+                  </div>
+                  <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${q.tip}</p>
+                </div>
+              ` : ''}
+              ${isAnswered ? `
+                <div class="animate-pop p-3 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-xs font-bold text-sky-900 dark:text-sky-100 leading-relaxed">
+                  ${picked === q.answer ? '🎉 答對囉！' : `💡 正解是 (${q.answer})！`} ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const fullAudio = p.paragraphs.join('。').replace(/'/g, "\\'");
+
+        container.innerHTML = `
+          ${subTabs}
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${p.year}</span>
+              <button onclick="speakText('${fullAudio}')" class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold active:scale-95">🔊 朗讀全文</button>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${p.emoji} ${p.title}</h3>
+            <div class="space-y-3">${parasHTML}</div>
+          </article>
+          <div class="space-y-3">${questionsHTML}</div>
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <button onclick="if(state.crossIdx>0){state.crossIdx--; state.crossActiveTip=null; state.crossHighlightPara=null; renderCurrentTab();}" ${state.crossIdx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一篇</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.crossIdx + 1} / ${CROSS_PASSAGES.length} 篇</span>
+            <button onclick="if(state.crossIdx<CROSS_PASSAGES.length-1){state.crossIdx++; state.crossActiveTip=null; state.crossHighlightPara=null; renderCurrentTab();}" ${state.crossIdx >= CROSS_PASSAGES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一篇 →</button>
+          </div>
+        `;
+      } else {
+        // 歷史時序與公民流程排序（每頁 1 題）
+        const ex = TIMELINE_EXERCISES[state.timelineIdx];
+        const placedHTML = state.timelinePlaced.length === 0
+          ? `<span class="text-xs font-bold text-sky-400">👆 依先後順序點選下方事件積木，排好時間軸吧！</span>`
+          : state.timelinePlaced.map((chipIdx, pos) => `
+              <button onclick="state.timelinePlaced.splice(${pos},1); state.timelineStatus=null; renderCurrentTab();" class="animate-pop px-3 py-1.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold shadow-xs active:scale-95">
+                ${pos + 1}. ${ex.scrambled[chipIdx]}
+              </button>
+            `).join('');
+
+        const bankHTML = ex.scrambled.map((chunk, idx) => {
+          const isUsed = state.timelinePlaced.includes(idx);
+          return `
+            <button onclick="placeTimelineChip(${idx})" ${isUsed ? 'disabled' : ''} class="w-full text-left px-3.5 py-2.5 rounded-2xl border-2 text-sm font-extrabold transition active:scale-95 ${isUsed ? 'bg-slate-100 dark:bg-slate-800/50 border-dashed border-slate-300 text-transparent select-none' : 'bg-white dark:bg-iosDarkCard border-sky-200 dark:border-sky-800 text-[#2D3436] dark:text-slate-100 hover:border-sky-400'}">
+              ${chunk}
+            </button>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          ${subTabs}
+          <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">⏳ 第 ${state.timelineIdx + 1}/${TIMELINE_EXERCISES.length} 關 ・ ${ex.tag}</span>
+              <button onclick="speakText('${ex.hint.replace(/'/g, '')}', 1.02); showToast('🔊 已播放語音提示', '🐧');" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-extrabold active:scale-95">🔊 語音提示</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+              <p class="text-base font-black text-[#2D3436] dark:text-white">${ex.zh}</p>
+            </div>
+            <div class="min-h-[90px] p-3.5 rounded-2xl bg-sky-50/40 dark:bg-slate-900/60 border-2 border-dashed border-sky-300 dark:border-sky-700 flex flex-wrap gap-2 items-center">${placedHTML}</div>
+            <div class="space-y-2">${bankHTML}</div>
+            ${state.timelineStatus === 'correct' ? `<div class="animate-pop p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-300 text-xs font-black text-emerald-700 dark:text-emerald-300">🎉 太厲害了！順序 100% 正確：<br/>${ex.answerOrder.join(' ➔ ')}</div>` : ''}
+            ${state.timelineStatus === 'wrong' ? `<div class="animate-pop p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border-2 border-rose-300 text-xs font-bold text-rose-700 dark:text-rose-200">🐧 順序差一點點！提示：${ex.hint}</div>` : ''}
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="state.timelinePlaced=[]; state.timelineStatus=null; renderCurrentTab();" class="px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950 border border-sky-200 text-xs font-extrabold text-sky-700 dark:text-sky-300">🔄 重排</button>
+              <button onclick="checkTimeline()" class="cute-btn flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-sky-500 text-white text-sm font-black">✨ 檢查順序</button>
+            </div>
+          </section>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button onclick="if(state.timelineIdx>0){state.timelineIdx--; state.timelinePlaced=[]; state.timelineStatus=null; renderCurrentTab();}" ${state.timelineIdx <= 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 dark:border-sky-800 text-xs font-black text-sky-700 dark:text-sky-200 disabled:opacity-40">← 上一頁</button>
+            <span class="px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-900/60 text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.timelineIdx + 1} / ${TIMELINE_EXERCISES.length} 頁</span>
+            <button onclick="if(state.timelineIdx<TIMELINE_EXERCISES.length-1){state.timelineIdx++; state.timelinePlaced=[]; state.timelineStatus=null; renderCurrentTab();}" ${state.timelineIdx >= TIMELINE_EXERCISES.length - 1 ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+          </div>
+        `;
+      }
+    }
+
+    function answerCross(qId, picked, correct) {
+      if (state.crossAnswers[qId]) return;
+      state.crossAnswers[qId] = picked;
+      showToast(picked === correct ? '答對囉！小企鵝幫你拍拍翅 🐧' : '沒關係，看解題技巧再記起來！', picked === correct ? '🎉' : '💡');
+      renderCurrentTab();
+    }
+
+    function placeTimelineChip(idx) {
+      if (state.timelinePlaced.includes(idx)) return;
+      state.timelinePlaced.push(idx);
+      state.timelineStatus = null;
+      speakText(TIMELINE_EXERCISES[state.timelineIdx].scrambled[idx]);
+      renderCurrentTab();
+    }
+
+    function checkTimeline() {
+      const ex = TIMELINE_EXERCISES[state.timelineIdx];
+      if (state.timelinePlaced.length < ex.answerOrder.length) {
+        showToast('還有事件積木還沒排上去喔！', '🐧');
+        return;
+      }
+      const attempt = state.timelinePlaced.map(i => ex.scrambled[i]).join('|');
+      const target = ex.answerOrder.join('|');
+      if (attempt === target) {
+        state.timelineStatus = 'correct';
+        speakText('太厲害了，順序完全正確！');
+        showToast('時序流程完全正確 🎉', '🏆');
+      } else {
+        state.timelineStatus = 'wrong';
+        showToast('順序不太對喔，再調一下試試！', '🐧');
+      }
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // 8. TAB 3: 社會名詞庫（每頁10組、複習區、搜尋、自動觸發小遊戲）& 題目錯題
+    // =========================================================================
+    function getFilteredVocabList() {
+      const all = Object.values(QUIZ_DATA.vocabulary);
+      let list = all;
+      if (state.vocabFilter === 'review') list = all.filter(v => state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'vocabMistakes') list = state.vocabMistakes.map(k => QUIZ_DATA.vocabulary[k]).filter(Boolean);
+      else if (state.vocabFilter === 'unlearned') list = all.filter(v => !state.learnedVocab.includes(v.term));
+      else if (state.vocabFilter === 'geo') list = all.filter(v => v.subject === '地理');
+      else if (state.vocabFilter === 'his') list = all.filter(v => v.subject === '歷史');
+      else if (state.vocabFilter === 'civ') list = all.filter(v => v.subject === '公民');
+
+      if (state.vocabSearch && state.vocabSearch.trim()) {
+        const kw = state.vocabSearch.trim();
+        list = list.filter(v => v.term.includes(kw) || v.zh.includes(kw) || v.note.includes(kw) || v.tag.includes(kw));
+      }
+      return list;
+    }
+
+    function setVocabFilter(f) {
+      state.vocabFilter = f;
+      state.vocabPage = 1;
+      state.vocabGame.active = false;
+      renderCurrentTab();
+    }
+
+    function onVocabSearchInput(val) {
+      state.vocabSearch = val;
+      state.vocabPage = 1;
+      renderCurrentTab();
+      const el = document.getElementById('vocab-search-input');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
+
+    function changeVocabPage(delta) {
+      const totalPages = Math.max(1, Math.ceil(getFilteredVocabList().length / state.vocabPageSize));
+      const next = Math.min(totalPages, Math.max(1, state.vocabPage + delta));
+      if (next === state.vocabPage) return;
+      state.vocabPage = next;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function toggleLearnedVocab(term, reopenSheet = false) {
+      const wasLearned = state.learnedVocab.includes(term);
+      if (wasLearned) {
+        state.learnedVocab = state.learnedVocab.filter(k => k !== term);
+        showToast('已移回「尚未學習」', '🌱');
+      } else {
+        state.learnedVocab.unshift(term);
+        showToast('學習完成！已加入「🔄 複習區」🎉', '✅');
+      }
+      saveStorage();
+      if (reopenSheet) openVocabSheet(term);
+      if (state.activeTab === 'notebook') {
+        renderCurrentTab();
+        if (!wasLearned && state.notebookSubTab === 'vocab' && !state.vocabGame.active && state.vocabFilter !== 'unlearned' && state.vocabFilter !== 'review') {
+          const list = getFilteredVocabList();
+          const start = (state.vocabPage - 1) * state.vocabPageSize;
+          const pageItems = list.slice(start, start + state.vocabPageSize);
+          if (pageItems.length > 0 && pageItems.every(v => state.learnedVocab.includes(v.term))) {
+            showToast(`🎉 第 ${state.vocabPage} 頁 10 組名詞完成！啟動測驗小遊戲！`, '🎮');
+            setTimeout(() => startVocabGame(pageItems, `第 ${state.vocabPage} 頁 10 名詞大挑戰`), 400);
+          }
+        }
+      }
+    }
+
+    function startVocabGame(wordList, title = '社會名詞小測驗') {
+      if (!wordList || !wordList.length) { showToast('目前沒有可測驗的名詞喔！', '🐧'); return; }
+      const shuffled = [...wordList].sort(() => Math.random() - 0.5);
+      state.vocabGame = { active: true, title, words: shuffled, currentIdx: 0, results: [], lastFeedback: null, finished: false };
+      renderCurrentTab();
+      setTimeout(() => speakText(shuffled[0].term), 200);
+    }
+
+    function startCurrentPageGame() {
+      const list = getFilteredVocabList();
+      const start = (state.vocabPage - 1) * state.vocabPageSize;
+      startVocabGame(list.slice(start, start + state.vocabPageSize), `第 ${state.vocabPage} 頁名詞小測驗`);
+    }
+
+    function submitVocabGameAnswer(forceSkip = false) {
+      const g = state.vocabGame;
+      if (!g.active || g.finished || g.lastFeedback) return;
+      const cur = g.words[g.currentIdx];
+      const inp = document.getElementById('vocab-game-input');
+      const userText = forceSkip ? '' : (inp ? inp.value.trim() : '');
+      if (!forceSkip && !userText) { showToast('請輸入關鍵概念（如：夏乾冬雨、罰鍰、八田與一）或點看答案', '✏️'); return; }
+
+      const isCorrect = !forceSkip && (
+        cur.zh.includes(userText) ||
+        cur.note.includes(userText) ||
+        userText.split(/[、，,\s]/).some(part => part.length >= 2 && (cur.zh.includes(part) || cur.note.includes(part)))
+      );
+
+      g.results.push({ term: cur.term, userInput: userText || '（跳過）', isCorrect, correctZh: cur.zh });
+      g.lastFeedback = { isCorrect, userInput: userText || '（跳過）', correctZh: cur.zh };
+
+      if (!isCorrect && !state.vocabMistakes.includes(cur.term)) {
+        state.vocabMistakes.unshift(cur.term);
+        saveStorage();
+      }
+      renderCurrentTab();
+    }
+
+    function nextVocabGameQuestion() {
+      const g = state.vocabGame;
+      if (g.currentIdx + 1 >= g.words.length) { g.finished = true; g.lastFeedback = null; renderCurrentTab(); return; }
+      g.currentIdx += 1;
+      g.lastFeedback = null;
+      renderCurrentTab();
+      setTimeout(() => speakText(g.words[g.currentIdx].term), 150);
+    }
+
+    function renderNotebookTab(container) {
+      const all = Object.values(QUIZ_DATA.vocabulary);
+      const totalCount = all.length;
+      const learnedCount = all.filter(v => state.learnedVocab.includes(v.term)).length;
+      const unlearnedCount = totalCount - learnedCount;
+      const learnedPct = totalCount > 0 ? Math.round((learnedCount / totalCount) * 100) : 0;
+
+      const subTabs = `
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-sky-100/90 dark:bg-sky-950/70 border border-sky-200 dark:border-sky-800">
+          <button onclick="state.notebookSubTab='vocab'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'vocab' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🐧 社會名詞庫 (${learnedCount}/${totalCount})
+          </button>
+          <button onclick="state.notebookSubTab='mistakes'; state.vocabGame.active=false; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black transition ${state.notebookSubTab === 'mistakes' ? 'bg-white dark:bg-iosDarkCard shadow-xs text-sky-600 dark:text-sky-300' : 'text-slate-500'}">
+            🔁 題目錯題 (${state.mistakes.length})
+          </button>
+        </div>
+      `;
+
+      if (state.notebookSubTab === 'mistakes') {
+        if (state.mistakes.length === 0) {
+          container.innerHTML = `${subTabs}<div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-8 text-center border-2 border-sky-100 dark:border-sky-900 space-y-2"><div class="text-4xl">🐧✨</div><h3 class="font-black text-base">題目錯題本空空的！</h3><p class="text-xs text-slate-500">答錯的地理、歷史、公民題都會自動存檔在這裡喔！</p></div>`;
+          return;
+        }
+        const cards = state.mistakes.map(qId => {
+          const q = QUIZ_DATA.questions.find(item => item.id === qId);
+          if (!q) return '';
+          return `
+            <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 border-sky-100 dark:border-sky-900 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5"><span class="text-xs font-black text-sky-600">${q.year}年 Q${q.number}</span>${getSubjectBadge(q.subject)}</div>
+                ${getDifficultyBadge(q.difficulty)}
+              </div>
+              <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${q.stem}</p>
+              <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl">正解：(${q.answer}) ${q.options[q.answer]}</div>
+              <div class="flex items-center gap-2">
+                <button onclick="delete state.answers['${q.id}']; state.quizFilter='all'; state.currentIndex=QUIZ_DATA.questions.findIndex(x=>x.id==='${q.id}'); switchTab('quiz');" class="cute-btn flex-1 py-2 rounded-xl bg-sky-500 text-white text-xs font-extrabold">立即重練</button>
+                <button onclick="state.mistakes=state.mistakes.filter(id=>id!=='${q.id}'); saveStorage(); renderCurrentTab();" class="px-3 py-2 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-200 text-xs font-extrabold">✓ 已學會</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        container.innerHTML = `${subTabs}<div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      if (state.vocabGame.active) {
+        const g = state.vocabGame;
+        if (g.finished) {
+          const ok = g.results.filter(r => r.isCorrect).length;
+          container.innerHTML = `
+            ${subTabs}
+            <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 text-center space-y-4">
+              <div class="text-4xl">${ok === g.words.length ? '🏆' : '🎮'}</div>
+              <h3 class="text-lg font-black">${g.title} 結算：答對 ${ok} / ${g.words.length} 題</h3>
+              <button onclick="state.vocabGame.active=false; renderCurrentTab();" class="cute-btn w-full py-3 rounded-2xl bg-sky-500 text-white text-sm font-black">← 回到社會名詞庫</button>
+            </section>
+          `;
+          return;
+        }
+        const cur = g.words[g.currentIdx];
+        container.innerHTML = `
+          ${subTabs}
+          <section class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-200 space-y-4">
+            <div class="flex items-center justify-between"><span class="text-xs font-black text-sky-700">🎮 ${g.title} (${g.currentIdx + 1}/${g.words.length})</span><button onclick="state.vocabGame.active=false; renderCurrentTab();" class="text-xs font-bold text-slate-400">✕ 離開</button></div>
+            <div class="p-5 rounded-3xl bg-sky-50 dark:bg-sky-950/50 text-center space-y-2">
+              <div class="flex items-center justify-center gap-1.5">${getSubjectBadge(cur.subject)}<span class="text-[11px] font-extrabold text-slate-500">${cur.tag}</span></div>
+              <div class="text-2xl font-black text-[#2D3436] dark:text-white">${cur.term}</div>
+              <button onclick="speakText('${cur.term}')" class="mt-1 px-3.5 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold">🔊 朗讀名詞</button>
+            </div>
+            ${!g.lastFeedback ? `
+              <input id="vocab-game-input" type="text" onkeydown="if(event.key==='Enter'){submitVocabGameAnswer(false);}" placeholder="輸入核心關鍵字（例：夏乾冬雨、罰鍰、八田與一）..." class="w-full px-4 py-3 rounded-2xl bg-sky-50/70 dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 text-sm font-bold" />
+              <div class="flex gap-2">
+                <button onclick="submitVocabGameAnswer(true)" class="px-3.5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">💡 看答案</button>
+                <button onclick="submitVocabGameAnswer(false)" class="cute-btn flex-1 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black">✨ 驗證答案</button>
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl border-2 ${g.lastFeedback.isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'} space-y-2">
+                <div class="text-sm font-black ${g.lastFeedback.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${g.lastFeedback.isCorrect ? '🎉 答對了！' : '😅 已記錄到名詞錯題區'}</div>
+                <div class="text-xs font-bold text-[#2D3436]">📖 核心概念：${g.lastFeedback.correctZh}</div>
+                <button onclick="nextVocabGameQuestion()" class="cute-btn w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-black">${g.currentIdx + 1 >= g.words.length ? '🏆 查看結算' : '下一題 →'}</button>
+              </div>
+            `}
+          </section>
+        `;
+        return;
+      }
+
+      const dashboard = `
+        <section class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-4 border-2 border-sky-200 dark:border-sky-900 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-sky-700 dark:text-sky-300">☁️ 110–115 社會必考名詞（每頁 10 組）</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-[11px] font-black text-emerald-700">完成率 ${learnedPct}%</span>
+          </div>
+          <div class="h-3 bg-sky-100 dark:bg-sky-950 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style="width:${learnedPct}%"></div></div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <button onclick="setVocabFilter('all')" class="p-2 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200"><div class="text-[10px] font-extrabold text-sky-600">📚 全部</div><div class="text-lg font-black">${totalCount}</div></button>
+            <button onclick="setVocabFilter('review')" class="p-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200"><div class="text-[10px] font-extrabold text-emerald-600">🔄 複習區</div><div class="text-lg font-black text-emerald-700 dark:text-emerald-300">${learnedCount}</div></button>
+            <button onclick="setVocabFilter('unlearned')" class="p-2 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200"><div class="text-[10px] font-extrabold text-amber-600">🌱 尚未學習</div><div class="text-lg font-black text-amber-700 dark:text-amber-300">${unlearnedCount}</div></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="vocab-search-input" type="text" value="${state.vocabSearch || ''}" oninput="onVocabSearchInput(this.value)" placeholder="🔍 搜尋地理、歷史或公民專有名詞..." class="flex-1 px-3 py-2 rounded-xl bg-sky-50/70 dark:bg-slate-900 border border-sky-200 dark:border-sky-800 text-xs font-bold" />
+            <button onclick="toggleSpeechRate()" class="px-2.5 py-2 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-extrabold">${state.speechRate === 0.8 ? '🐢 慢速' : '🐇 標準'}</button>
+          </div>
+        </section>
+      `;
+
+      const displayList = getFilteredVocabList();
+      const totalPages = Math.max(1, Math.ceil(displayList.length / state.vocabPageSize));
+      if (state.vocabPage > totalPages) state.vocabPage = totalPages;
+      const start = (state.vocabPage - 1) * state.vocabPageSize;
+      const pageItems = displayList.slice(start, start + state.vocabPageSize);
+
+      const cards = pageItems.map((v, idx) => {
+        const isLearned = state.learnedVocab.includes(v.term);
+        return `
+          <div class="cute-card-3d bg-white dark:bg-iosDarkCard rounded-[1.75rem] p-4 border-2 ${isLearned ? 'border-emerald-300' : 'border-sky-100 dark:border-sky-900'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-6 h-6 rounded-lg bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-black flex items-center justify-center">${start + idx + 1}</span>
+                <span class="text-base font-black text-[#2D3436] dark:text-white">${v.term}</span>
+                ${getSubjectBadge(v.subject)}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="speakText('${v.term}')" class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-extrabold">🔊</button>
+                <button onclick="toggleLearnedVocab('${v.term}')" class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isLearned ? 'bg-emerald-500 text-white' : 'bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200'}">${isLearned ? '✅ 已學會' : '○ 標記學會'}</button>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-[#2D3436] dark:text-slate-200 leading-relaxed">${v.zh}</p>
+            <p class="text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/30 px-2.5 py-1.5 rounded-xl">🐧 ${v.note}</p>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        ${subTabs}
+        ${dashboard}
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setVocabFilter('all')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='all'?'bg-sky-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-sky-700'}">📚 全部</button>
+          <button onclick="setVocabFilter('geo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='geo'?'bg-sky-600 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-sky-700'}">🗺️ 地理</button>
+          <button onclick="setVocabFilter('his')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='his'?'bg-amber-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-amber-700'}">🏛️ 歷史</button>
+          <button onclick="setVocabFilter('civ')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='civ'?'bg-emerald-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-emerald-700'}">⚖️ 公民</button>
+          <button onclick="setVocabFilter('review')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='review'?'bg-teal-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-teal-700'}">🔄 複習區 (${learnedCount})</button>
+          <button onclick="setVocabFilter('vocabMistakes')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter==='vocabMistakes'?'bg-rose-500 text-white':'bg-white dark:bg-iosDarkCard border border-sky-200 text-rose-600'}">🚨 名詞錯題 (${state.vocabMistakes.length})</button>
+        </div>
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200/80 dark:border-sky-800">
+          <span class="text-xs font-black text-sky-700 dark:text-sky-300">📄 第 ${state.vocabPage}/${totalPages} 頁（共 ${displayList.length} 組）</span>
+          <button onclick="startCurrentPageGame()" class="px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-[11px] font-black">🎮 測驗本頁</button>
+        </div>
+        <div class="space-y-3">${cards || '<div class="p-8 text-center text-xs font-bold text-slate-400">目前沒有符合條件的名詞喔！</div>'}</div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button onclick="changeVocabPage(-1)" ${state.vocabPage <= 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 text-xs font-black text-sky-700 disabled:opacity-40">← 上一頁</button>
+          <span class="text-xs font-black text-sky-700 dark:text-sky-200">第 ${state.vocabPage} / ${totalPages} 頁</span>
+          <button onclick="changeVocabPage(1)" ${state.vocabPage >= totalPages ? 'disabled' : ''} class="cute-btn px-4 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TAB 4: 社會互動語音微課程
+    // =========================================================================
+    function renderLessonsTab(container) {
+      if (!state.activeLessonId) {
+        const cards = SOCIAL_LESSONS.map(lesson => `
+          <div onclick="startLesson('${lesson.id}')" class="cursor-pointer cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-2.5 active:scale-[0.99] transition">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r ${lesson.color}">${lesson.tag}</span>
+              <span class="text-xs font-bold text-slate-400">60秒 互動語音卡 →</span>
+            </div>
+            <h3 class="text-lg font-black text-[#2D3436] dark:text-white">${lesson.title}</h3>
+            <p class="text-xs font-bold text-slate-500">${lesson.subtitle}</p>
+          </div>
+        `).join('');
+        container.innerHTML = `<div class="px-1"><h2 class="text-lg font-black">🐧 社會互動語音微課程</h2><p class="text-xs text-slate-500">地理、歷史、公民三大必殺技，60 秒動畫圖卡＋課中闖關</p></div><div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      const lesson = SOCIAL_LESSONS.find(l => l.id === state.activeLessonId);
+      const slide = lesson.slides[state.lessonSlideIdx];
+      const isLocked = slide.type === 'checkpoint' && !state.lessonCheckpointPassed;
+
+      let bodyHTML = slide.visualHTML || '';
+      if (slide.type === 'checkpoint') {
+        bodyHTML = `
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 space-y-3">
+            <div class="text-xs font-black text-amber-700 dark:text-amber-300">⏸️ 暫停闖關題（答對才能繼續）</div>
+            <p class="text-sm font-bold text-[#2D3436] dark:text-slate-100">${slide.question}</p>
+            <div class="space-y-2">
+              ${slide.options.map((opt, idx) => `
+                <button onclick="answerCheckpoint(${opt.isCorrect})" class="w-full p-3 rounded-2xl border-2 text-left text-xs font-extrabold ${state.lessonCheckpointPassed && opt.isCorrect ? 'bg-emerald-50 border-emerald-500 text-emerald-700' : 'bg-white dark:bg-slate-900 border-sky-200'}">
+                  ${idx === 0 ? 'A.' : 'B.'} ${opt.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between">
+          <button onclick="state.activeLessonId=null; window.speechSynthesis && window.speechSynthesis.cancel(); renderCurrentTab();" class="text-xs font-black text-sky-600">← 返回課程列表</button>
+          <span class="text-xs font-extrabold text-sky-700 dark:text-sky-300">${slide.badge}</span>
+        </div>
+        <div class="animate-pop cute-card-3d bg-white dark:bg-iosDarkCard rounded-[2rem] p-5 border-2 border-sky-100 dark:border-sky-900 space-y-4">
+          <h3 class="text-lg font-black">${slide.title}</h3>
+          ${bodyHTML}
+          <button onclick="speakText('${slide.speechZh.replace(/'/g, "\\'")}', 1.0)" class="w-full py-2.5 rounded-xl bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200 text-xs font-black">🔊 重聽小企鵝語音講解</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="moveLessonSlide(-1)" ${state.lessonSlideIdx === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border-2 border-sky-200 text-sm font-black disabled:opacity-40">← 上一步</button>
+          <button onclick="moveLessonSlide(1)" ${isLocked ? 'disabled' : ''} class="cute-btn flex-1 py-3 rounded-2xl bg-sky-500 text-white text-sm font-black disabled:opacity-40">${state.lessonSlideIdx === lesson.slides.length - 1 ? '🎉 完成課程' : (isLocked ? '🔒 請先答對闖關題' : '下一步 →')}</button>
+        </div>
+      `;
+    }
+
+    function startLesson(id) {
+      state.activeLessonId = id;
+      state.lessonSlideIdx = 0;
+      state.lessonCheckpointPassed = false;
+      renderCurrentTab();
+      const lesson = SOCIAL_LESSONS.find(l => l.id === id);
+      if (lesson) speakText(lesson.slides[0].speechZh, 1.0);
+    }
+
+    function answerCheckpoint(isCorrect) {
+      if (isCorrect) {
+        state.lessonCheckpointPassed = true;
+        showToast('答對了！解鎖下一步 🎉', '🐧');
+        renderCurrentTab();
+      } else {
+        showToast('再想一下口訣喔！', '💡');
+      }
+    }
+
+    function moveLessonSlide(delta) {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      const lesson = SOCIAL_LESSONS.find(l => l.id === state.activeLessonId);
+      const next = state.lessonSlideIdx + delta;
+      if (next < 0) return;
+      if (next >= lesson.slides.length) { state.activeLessonId = null; showToast('恭喜完成社會微課程 🏆', '🐧'); renderCurrentTab(); return; }
+      state.lessonSlideIdx = next;
+      renderCurrentTab();
+      speakText(lesson.slides[next].speechZh, 1.0);
+    }
+
+    // =========================================================================
+    // 10. 名詞記憶卡 Bottom Sheet、小企鵝破案彈窗、下載與複製匯出中心、初始化
+    // =========================================================================
+    function toggleSaveVocab(term) {
+      if (state.savedVocab.includes(term)) {
+        state.savedVocab = state.savedVocab.filter(k => k !== term);
+        showToast('已取消收藏', '📌');
+      } else {
+        state.savedVocab.unshift(term);
+        showToast('已加入我的重點名詞！', '⭐');
+      }
+      saveStorage();
+      openVocabSheet(term);
+    }
+
+    function openVocabSheet(term) {
+      const v = QUIZ_DATA.vocabulary[term];
+      if (!v) return;
+      const isLearned = state.learnedVocab.includes(term);
+      const isSaved = state.savedVocab.includes(term);
+      const safeTerm = term.replace(/'/g, "\\'");
+
+      document.getElementById('vocab-sheet-content').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-2xl font-black text-[#2D3436] dark:text-white tracking-wider">${v.term}</h3>
+              <button onclick="speakText('${safeTerm}')" class="px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-extrabold active:scale-95">🔊 朗讀</button>
+              <button onclick="toggleLearnedVocab('${safeTerm}', true)" class="px-3 py-1 rounded-full text-xs font-extrabold active:scale-95 border ${isLearned ? 'bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 text-emerald-700 dark:text-emerald-300' : 'bg-sky-50 dark:bg-sky-950/60 border-sky-200 dark:border-sky-800 text-sky-700 dark:text-sky-300'}">
+                ${isLearned ? '✅ 已學習完成' : '○ 標記學會'}
+              </button>
+              <button onclick="toggleSaveVocab('${safeTerm}')" class="px-3 py-1 rounded-full text-xs font-extrabold active:scale-95 border ${isSaved ? 'bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-700 dark:text-amber-300' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300'}">
+                ${isSaved ? '⭐ 已收藏' : '☆ 收藏'}
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              ${getSubjectBadge(v.subject)}
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">${v.tag}</span>
+            </div>
+          </div>
+          <button onclick="closeVocabSheet()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+
+        <div class="mt-4 space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200/80 dark:border-sky-800">
+            <div class="text-[11px] font-black text-sky-600 dark:text-sky-300 mb-1">📖 白話核心概念</div>
+            <p class="text-[15px] font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.zh}</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800">
+            <div class="text-[11px] font-black text-amber-700 dark:text-amber-300 mb-1">🐧 小企鵝會考必背關鍵</div>
+            <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${v.note}</p>
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('vocab-sheet-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('vocab-backdrop').classList.remove('opacity-0');
+        document.getElementById('vocab-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeVocabSheet() {
+      document.getElementById('vocab-backdrop').classList.add('opacity-0');
+      document.getElementById('vocab-panel').classList.add('translate-y-full');
+      setTimeout(() => document.getElementById('vocab-sheet-container').classList.add('hidden', 'pointer-events-none'), 300);
+    }
+
+    function openCenterModal(innerHTML) {
+      document.getElementById('center-modal-content').innerHTML = innerHTML;
+      const container = document.getElementById('center-modal-container');
+      container.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('center-backdrop').classList.remove('opacity-0');
+        document.getElementById('center-panel').classList.remove('opacity-0', 'scale-95');
+      });
+    }
+
+    function closeCenterModal() {
+      document.getElementById('center-backdrop').classList.add('opacity-0');
+      document.getElementById('center-panel').classList.add('opacity-0', 'scale-95');
+      setTimeout(() => document.getElementById('center-modal-container').classList.add('hidden', 'pointer-events-none'), 220);
+    }
+
+    function openStrategyModal(qId, spotIdx = 0, autoExpand = false) {
+      const q = QUIZ_DATA.questions.find(item => item.id === qId);
+      if (!q || !q.hotspots || !q.hotspots[spotIdx]) return;
+      const spot = q.hotspots[spotIdx];
+      const safeStrategy = (spot.strategy || spot.hint || '').replace(/'/g, "\\'");
+
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg">🐧</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/70 text-sky-700 dark:text-sky-200 text-xs font-black">小企鵝破案：${spot.tag}</span>
+          </div>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 mb-3">
+          <span class="text-sm font-black text-[#2D3436] dark:text-slate-100">🔎 關鍵線索：「${spot.phrase}」</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800/60 mb-3">
+          <div class="text-xs font-black text-rose-600 dark:text-rose-400 mb-1">🚨 會考陷阱警報</div>
+          <p class="text-sm font-bold text-rose-800 dark:text-rose-200">${spot.trapAlert}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300/80 dark:border-amber-700/60 mb-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-amber-800 dark:text-amber-300">🎯 解題技巧步驟</span>
+            <button onclick="speakText('${safeStrategy}', 1.0)" class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold active:scale-95">🔊 語音教學</button>
+          </div>
+          <p class="text-xs font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">${spot.strategy}</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border-2 border-sky-200/80 dark:border-sky-800/60 mb-3">
+          <div class="text-xs font-black text-sky-600 dark:text-sky-300 mb-1">💡 破案提示</div>
+          <p class="text-sm font-bold text-[#2D3436] dark:text-slate-200">${spot.hint}</p>
+        </div>
+        <button onclick="document.getElementById('soc-exp-box').classList.toggle('hidden')" class="cute-btn w-full py-2.5 px-3.5 rounded-xl bg-sky-100 dark:bg-sky-900/60 text-sky-800 dark:text-sky-100 text-xs font-black flex items-center justify-between">
+          <span>📖 打開結案完整解析（防暴雷）</span><span>▼</span>
+        </button>
+        <div id="soc-exp-box" class="${autoExpand ? '' : 'hidden'} mt-2.5 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-200 dark:border-emerald-800/60 text-sm font-bold text-[#2D3436] dark:text-slate-100 leading-relaxed">
+          ${spot.explanation}
+        </div>
+      `);
+    }
+
+    function openInstallModal() {
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-black text-[#2D3436] dark:text-white">📲 下載打包 & 裝到 iPhone</h3>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+        </div>
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+          <button onclick="downloadAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
+            <span>⬇️</span> 開啟下載與匯出中心（index.html）
+          </button>
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-2 text-xs font-bold text-[#2D3436] dark:text-slate-200">
+            <div class="text-sky-700 dark:text-sky-300 font-black">📱 上傳到 GitHub Pages & 加入 iPhone 桌面：</div>
+            <div>1️⃣ 點上方按鈕下載 <code>index.html</code>（或點<strong>「一鍵複製完整程式碼」</strong>直接貼上）。</div>
+            <div>2️⃣ 到 GitHub 建立新專案（如 <code>cap2027-social</code>）➔ 上傳或新增 <code>index.html</code> 並開啟 Pages。</div>
+            <div>3️⃣ 用 iPhone <strong>Safari</strong> 打開網址 ➔ 點下方<strong>「分享 ⬆️」</strong>➔ 選<strong>「加入主畫面」</strong>即可！</div>
+          </div>
+          <p class="text-[11px] text-slate-400">✨ 社會版存檔與英文小柴、國文小熊貓完全獨立，名詞進度與錯題本皆自動記憶於手機本機！</p>
+        </div>
+      `);
+    }
+
+    function buildCleanAppHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.className = 'light';
+      clone.removeAttribute('data-immersive-translate-page-theme');
+      clone.querySelectorAll('[data-bard-client-injected="true"]').forEach(el => el.remove());
+
+      const mainEl = clone.querySelector('#main-content');
+      if (mainEl) mainEl.innerHTML = '';
+
+      const vocabSheet = clone.querySelector('#vocab-sheet-container');
+      if (vocabSheet) {
+        vocabSheet.classList.add('hidden', 'pointer-events-none');
+        const vb = vocabSheet.querySelector('#vocab-backdrop');
+        const vp = vocabSheet.querySelector('#vocab-panel');
+        if (vb) vb.classList.add('opacity-0');
+        if (vp) vp.classList.add('translate-y-full');
+      }
+
+      const centerModal = clone.querySelector('#center-modal-container');
+      if (centerModal) {
+        centerModal.classList.add('hidden', 'pointer-events-none');
+        const cb = centerModal.querySelector('#center-backdrop');
+        const cp = centerModal.querySelector('#center-panel');
+        if (cb) cb.classList.add('opacity-0');
+        if (cp) cp.classList.add('opacity-0', 'scale-95');
+      }
+
+      const toastEl = clone.querySelector('#toast');
+      if (toastEl) toastEl.classList.add('opacity-0', 'translate-y-2');
+
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function copyCleanAppHTML() {
+      try {
+        const fullHTML = window._lastExportHTML || buildCleanAppHTML();
+        const ta = document.createElement('textarea');
+        ta.value = fullHTML;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, fullHTML.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        if (ok) {
+          showToast('✅ 已複製完整 index.html！直接去 GitHub 貼上即可', '📋');
+        } else {
+          showToast('請長按下方文字框全選並複製', '💡');
+          const box = document.getElementById('manual-copy-box');
+          if (box) { box.classList.remove('hidden'); box.select(); }
+        }
+      } catch (err) {
+        console.error('複製失敗:', err);
+        const box = document.getElementById('manual-copy-box');
+        if (box) { box.classList.remove('hidden'); box.select(); }
+      }
+    }
+
+    function downloadAppHTML() {
+      try {
+        const fullHTML = buildCleanAppHTML();
+        window._lastExportHTML = fullHTML;
+
+        if (window._lastExportBlobUrl) {
+          URL.revokeObjectURL(window._lastExportBlobUrl);
+        }
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window._lastExportBlobUrl = url;
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        const sizeKB = Math.max(1, Math.round(blob.size / 1024));
+        openCenterModal(`
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-black text-[#2D3436] dark:text-white">⬇️ 社會版 index.html 打包完成</h3>
+            <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-sky-100 dark:bg-sky-900 text-sky-600 dark:text-sky-300 font-bold text-sm">✕</button>
+          </div>
+          <div class="space-y-3 text-xs">
+            <p class="font-bold text-slate-600 dark:text-slate-300 leading-relaxed">
+              檔案已打包完成（約 <strong>${sizeKB} KB</strong>）。若瀏覽器預覽沙盒擋住了自動下載，請直接使用下方任一種方式：
+            </p>
+            <a href="${url}" download="index.html" target="_blank" rel="noopener" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-sky-400 to-cyan-500 text-white text-sm font-black flex items-center justify-center gap-1.5 no-underline">
+              <span>📥</span> 方式 1：點此直接下載 index.html
+            </a>
+            <button onclick="copyCleanAppHTML()" class="cute-btn w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-sm font-black flex items-center justify-center gap-1.5">
+              <span>📋</span> 方式 2：一鍵複製完整程式碼（貼到 GitHub 最快！）
+            </button>
+            <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 space-y-1.5 font-bold text-[#2D3436] dark:text-slate-200">
+              <div class="text-sky-700 dark:text-sky-300 font-black">💡 免傳檔！直接貼上 GitHub 只要 3 步：</div>
+              <div>1️⃣ 點上方綠色<strong>「方式 2：一鍵複製」</strong>。</div>
+              <div>2️⃣ 到你的 GitHub 新專案（如 <code>cap2027-social</code>）➔ 點 <strong>Add file</strong> ➔ <strong>Create new file</strong> ➔ 檔名輸入 <code>index.html</code>。</div>
+              <div>3️⃣ 在編輯框貼上 ➔ 按右上角 <strong>Commit changes</strong> 就完成了！</div>
+            </div>
+            <textarea id="manual-copy-box" readonly class="hidden w-full h-24 p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-sky-200 text-[10px] font-mono"></textarea>
+          </div>
+        `);
+
+        const manualBox = document.getElementById('manual-copy-box');
+        if (manualBox) manualBox.value = fullHTML;
+
+        showToast('📦 已打包完成！若未自動下載請選方式 1 或 2', '⬇️');
+      } catch (err) {
+        console.error('下載打包失敗:', err);
+        showToast('打包發生錯誤，請改用複製方式匯出', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '🔊') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 1800);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+      updateCountdown();
+      switchTab('quiz');
+    };
+  </script>
+
+</body></html>
