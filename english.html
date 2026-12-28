@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>2027 學測英文 15 級分衝刺</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="學測英文15級">
+  <meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            iosBg: '#F1F5F9',
+            iosCard: '#FFFFFF',
+            iosDarkBg: '#0B1120',
+            iosDarkCard: '#162033'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .acad-bg {
+      background-color: #EEF2FF;
+      background-image: radial-gradient(#C7D2FE 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .dark .acad-bg {
+      background-color: #070D19;
+      background-image: radial-gradient(#1E293B 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    .safe-top { padding-top: max(12px, var(--sat)); }
+    .safe-bottom { padding-bottom: max(10px, var(--sab)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .word-btn {
+      display: inline; padding: 1px 2px; border-radius: 6px; cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .word-vocab {
+      border-bottom: 2px dotted #6366F1; font-weight: 800;
+    }
+    .dark .word-vocab { border-bottom-color: #818CF8; }
+    .clue-highlight {
+      background: rgba(254, 240, 138, 0.72);
+      border: 1.5px solid #F59E0B;
+      border-radius: 1rem;
+      padding: 0.75rem;
+      transition: all 0.25s ease;
+    }
+    .dark .clue-highlight {
+      background: rgba(180, 83, 9, 0.32);
+      border-color: #FBBF24;
+    }
+    .sheet-backdrop { transition: opacity 0.22s ease; }
+    .sheet-panel { transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+    .modal-panel { transition: transform 0.22s ease, opacity 0.2s ease; }
+    @keyframes popIn {
+      0% { transform: scale(0.96) translateY(5px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.22s ease forwards; }
+  </style>
+</head>
+<body class="acad-bg text-slate-900 dark:text-slate-100 min-h-screen flex justify-center items-start sm:py-5 sm:px-4 transition-colors duration-200">
+  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[844px] sm:max-h-[900px] bg-iosBg dark:bg-iosDarkBg sm:rounded-[2.5rem] sm:shadow-2xl sm:border sm:border-indigo-200/80 dark:sm:border-slate-800 flex flex-col relative overflow-hidden">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 safe-top bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 px-4 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <a href="./index.html" title="回五科總部" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white font-black text-base flex items-center justify-center shadow-md shrink-0 active:scale-95 transition">
+            🎓
+          </a>
+          <div class="min-w-0">
+            <h1 class="text-[15px] font-black tracking-tight text-slate-900 dark:text-white truncate">2027 學測英文衝刺</h1>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span id="countdown-badge" class="inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">⏳ 倒數計算中...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="downloadAppHTML()" class="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition active:scale-95">⬇️ 下載</button>
+          <button onclick="openInstallModal()" class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold transition active:scale-95">📲 裝手機</button>
+          <button onclick="toggleTheme()" aria-label="深淺模式" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm transition active:scale-90">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scroll Area -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 pb-28 space-y-4"></main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="sticky bottom-0 z-30 safe-bottom bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 px-2 pt-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="relative flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🎯</span>
+        <span class="text-[11px] font-extrabold">刷題闖關</span>
+      </button>
+      <button onclick="switchTab('practice')" id="tab-btn-practice" class="relative flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">📚</span>
+        <span class="text-[11px] font-extrabold">題組實戰</span>
+      </button>
+      <button onclick="switchTab('notebook')" id="tab-btn-notebook" class="relative flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">🐾</span>
+        <span class="text-[11px] font-extrabold">單字錯題</span>
+        <span id="mistake-badge" class="hidden absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
+      </button>
+      <button onclick="switchTab('writing')" id="tab-btn-writing" class="relative flex flex-col items-center justify-center py-1 rounded-xl transition active:scale-95">
+        <span class="text-xl leading-none mb-1">✍️</span>
+        <span class="text-[11px] font-extrabold">非選搶分</span>
+      </button>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed sm:absolute bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+      <div class="bg-slate-900 dark:bg-indigo-100 text-white dark:text-slate-900 text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+        <span id="toast-icon">🔊</span>
+        <span id="toast-text">已發音</span>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Vocab Card -->
+    <div id="vocab-sheet-container" class="fixed sm:absolute inset-0 z-40 pointer-events-none hidden">
+      <div id="vocab-backdrop" onclick="closeVocabSheet()" class="sheet-backdrop absolute inset-0 bg-slate-950/40 backdrop-blur-[2px] opacity-0"></div>
+      <div id="vocab-panel" class="sheet-panel absolute bottom-0 left-0 right-0 bg-white dark:bg-iosDarkCard rounded-t-[2rem] shadow-2xl border-t border-slate-200 dark:border-slate-700 p-5 safe-bottom translate-y-full max-h-[85%] overflow-y-auto">
+        <div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mb-4"></div>
+        <div id="vocab-sheet-content"></div>
+      </div>
+    </div>
+
+    <!-- Center Modal -->
+    <div id="center-modal-container" class="fixed sm:absolute inset-0 z-50 pointer-events-none hidden flex items-center justify-center p-4">
+      <div id="center-backdrop" onclick="closeCenterModal()" class="sheet-backdrop absolute inset-0 bg-slate-950/45 backdrop-blur-[2px] opacity-0"></div>
+      <div id="center-panel" class="modal-panel relative z-10 w-full max-w-sm bg-white dark:bg-iosDarkCard rounded-[1.75rem] shadow-2xl border border-slate-200 dark:border-slate-700 p-5 opacity-0 scale-95 max-h-[85%] overflow-y-auto">
+        <div id="center-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const APP_DATA = {"vocabQuestions": [{"id": "115_Q01", "year": 115, "number": 1, "level": "核心", "stem": "The mayor has such a ______ schedule that it takes weeks to arrange an interview with her.", "options": {"A": "hasty", "B": "tight", "C": "diligent", "D": "routine"}, "answer": "B", "tag": "高頻搭配詞 (Collocation)", "clue": "a ______ schedule ... takes weeks to arrange", "trap": "不要被 diligent（勤奮的）或 routine（例行的）干擾；形容行程緊湊固定用 tight schedule！", "explanation": "tight schedule 為高頻搭配詞，意為「緊湊的行程」。hasty（倉促的）、diligent（勤奮的）、routine（例行的）皆不合句意。"}, {"id": "115_Q02", "year": 115, "number": 2, "level": "核心", "stem": "Jane started as an ______ art designer, but now she has a professional studio of her own.", "options": {"A": "official", "B": "instant", "C": "amateur", "D": "elementary"}, "answer": "C", "tag": "對比線索推理", "clue": "started as an ______ ..., but now ... professional", "trap": "看到轉折詞 but 與後方的 professional（專業的），立刻找反義詞 amateur（業餘的）！", "explanation": "amateur（業餘的）與後方 professional（專業的）形成強烈對比。official（官方的）、instant（即時的）、elementary（初級的）不符。"}, {"id": "115_Q03", "year": 115, "number": 3, "level": "進階", "stem": "The teaching ______ at the famous high school soon attracted more than a dozen well-qualified applicants.", "options": {"A": "career", "B": "vacancy", "C": "expectation", "D": "inspiration"}, "answer": "B", "tag": "職場情境名詞", "clue": "teaching ______ ... attracted ... applicants", "trap": "career 是職業生涯，吸引「應徵者 (applicants)」的是「職缺 (vacancy)」！", "explanation": "vacancy 意為「職缺；空缺」，teaching vacancy 即「教職空缺」，與後文 well-qualified applicants（條件優秀的應徵者）完全呼應。"}, {"id": "115_Q04", "year": 115, "number": 4, "level": "核心", "stem": "Designed by a young engineer, the new product has created far more profit than ______ expected.", "options": {"A": "initially", "B": "genuinely", "C": "alternatively", "D": "fundamentally"}, "answer": "A", "tag": "副詞搭配 (than initially expected)", "clue": "far more profit than ______ expected", "trap": "than initially expected（比最初預期的）是新聞與商業英文超常見片語！", "explanation": "initially（最初；起初）修飾 expected，表「比最初預期的創造更多利潤」。genuinely（真誠地）、alternatively（替代地）、fundamentally（根本上）。"}, {"id": "115_Q05", "year": 115, "number": 5, "level": "進階", "stem": "It has been confirmed that a balanced ______ of fruit and vegetables is a key element to good health.", "options": {"A": "dimension", "B": "integration", "C": "provision", "D": "consumption"}, "answer": "D", "tag": "一字多義與飲食搭配", "clue": "a balanced ______ of fruit and vegetables", "trap": "consumption 除了「消費」，在健康議題中常指「攝取量／食用量」！", "explanation": "consumption 指「（食物的）攝取、消耗」，a balanced consumption of fruit and vegetables 表「均衡攝取蔬果」。"}, {"id": "115_Q06", "year": 115, "number": 6, "level": "進階", "stem": "As a shy boy afraid of making public appearances, Timmy ______ the thought of speaking before large audiences.", "options": {"A": "dreads", "B": "stresses", "C": "wanders", "D": "escapes"}, "answer": "A", "tag": "情緒動詞辨析", "clue": "afraid of ... Timmy ______ the thought of", "trap": "dread + N / V-ing 表示「極度畏懼……」，別跟 stress（強調／施壓）搞混！", "explanation": "dread（畏懼、害怕）呼應前句 afraid of making public appearances。dread the thought of... 表「一想到……就害怕」。"}, {"id": "115_Q07", "year": 115, "number": 7, "level": "核心", "stem": "To the newly-crowned winner of the piano competition, music is his life's ______, which he has devoted himself to whole-heartedly.", "options": {"A": "resource", "B": "impact", "C": "passion", "D": "emphasis"}, "answer": "C", "tag": "語意呼應", "clue": "life's ______ ... devoted himself to whole-heartedly", "trap": "devote oneself to whole-heartedly（全心全意投入）直接對應「畢生熱情 (life's passion)」！", "explanation": "passion（熱情；熱愛）最符合全心全意投入音樂的語境。resource（資源）、impact（衝擊）、emphasis（強調）。"}, {"id": "115_Q08", "year": 115, "number": 8, "level": "進階", "stem": "The drunk driver who shouted at passers-by and ______ them with glass bottles was quickly arrested by the police.", "options": {"A": "shattered", "B": "assaulted", "C": "overturned", "D": "condemned"}, "answer": "B", "tag": "新聞暴力動詞", "clue": "______ them with glass bottles ... arrested", "trap": "shatter 是「打碎（玻璃）」而非「攻擊人 (them)」；受詞是人所以必須選 assaulted！", "explanation": "assault 意為「攻擊、襲擊（某人）」。shatter（粉碎）、overturn（推翻）、condemn（譴責）皆不適合搭配 with glass bottles 攻擊路人。"}, {"id": "115_Q09", "year": 115, "number": 9, "level": "魔王", "stem": "There were so many people at the bus station that I had to ______ my way through the crowd to board the bus in time.", "options": {"A": "crash", "B": "tumble", "C": "elbow", "D": "struggle"}, "answer": "C", "tag": "名詞轉動詞慣用語 (elbow one's way)", "clue": "______ my way through the crowd", "trap": "高失分陷阱！elbow 當動詞用時，elbow one's way through 表「用手肘推開人群擠過去」！", "explanation": "elbow one's way through... 是道地慣用語，意為「用力擠過（人群）」。struggle 為不及物動詞，不可直接接 my way。"}, {"id": "115_Q10", "year": 115, "number": 10, "level": "魔王", "stem": "Deadly shootings on US campuses have raised ______ concerns about how to prevent such tragic incidents from happening again.", "options": {"A": "swift", "B": "brutal", "C": "harsh", "D": "grave"}, "answer": "D", "tag": "一字多義 (grave = 嚴重的)", "clue": "raised ______ concerns about", "trap": "grave 當名詞是「墳墓」，但當形容詞時意為「嚴重的、重大的」！raise grave concerns 是新聞經典搭配。", "explanation": "grave（嚴重的、嚴肅的）與 concerns 搭配為 grave concerns（深切／嚴重的擔憂）。swift（迅速的）、brutal（殘忍的）、harsh（嚴厲的）。"}, {"id": "114_Q01", "year": 114, "number": 1, "level": "核心", "stem": "If you put a ______ under a leaking faucet, you will be surprised at the amount of water collected in 24 hours.", "options": {"A": "border", "B": "timer", "C": "container", "D": "marker"}, "answer": "C", "tag": "生活情境名詞", "clue": "put a ______ under a leaking faucet ... water collected", "trap": "放在漏水的水龍頭下收集水 (water collected)，自然是「容器 (container)」！", "explanation": "container（容器）用來盛裝漏水龍頭滴下的水。border（邊界）、timer（計時器）、marker（記號筆）。"}, {"id": "114_Q02", "year": 114, "number": 2, "level": "魔王", "stem": "The local farmers' market is popular as it offers a variety of fresh seasonal ______ to people in the community.", "options": {"A": "produce", "B": "fashion", "C": "brand", "D": "trend"}, "answer": "A", "tag": "一字多義名詞 (produce = 農產品)", "clue": "farmers' market ... fresh seasonal ______", "trap": "produce 當名詞重音在前 (/ˈprɑdus/)，是不可數名詞，意為「農產品（蔬果）」！", "explanation": "fresh seasonal produce 表「新鮮當季農產品」，是學測高頻的一字多義考點。"}, {"id": "114_Q03", "year": 114, "number": 3, "level": "進階", "stem": "As the years have passed by, many of my childhood memories are already ______; I can no longer recall clearly what happened back then.", "options": {"A": "blurring", "B": "trimming", "C": "draining", "D": "glaring"}, "answer": "A", "tag": "分號前後語意呼應", "clue": "memories are already ______; no longer recall clearly", "trap": "分號後面寫「不再能清楚回想 (no longer recall clearly)」，對應「變得模糊 (blurring)」！", "explanation": "blur（使模糊；變模糊）呼應無法清楚回想。trim（修剪）、drain（排乾）、glare（怒視；發出強光）。"}, {"id": "114_Q04", "year": 114, "number": 4, "level": "核心", "stem": "Racist remarks are by nature ______ and hurtful, and should be avoided on all occasions.", "options": {"A": "excessive", "B": "furious", "C": "offensive", "D": "stubborn"}, "answer": "C", "tag": "對等連接詞同義並置", "clue": "______ and hurtful", "trap": "furious 是「（人）盛怒的」，形容「言論 (remarks)」冒犯人且傷人要用 offensive！", "explanation": "offensive（冒犯人的、令人反感的）與 hurtful（傷人的）並列修飾 Racist remarks（種族歧視言論）。"}, {"id": "114_Q05", "year": 114, "number": 5, "level": "核心", "stem": "Not satisfied with the first ______ of her essay, Mary revised it several times before turning it in to the teacher.", "options": {"A": "text", "B": "brush", "C": "draft", "D": "plot"}, "answer": "C", "tag": "寫作高頻搭配 (first draft)", "clue": "the first ______ of her essay ... revised it", "trap": "看到 revised（修改）與 essay（文章），立刻鎖定「初稿 (first draft)」！", "explanation": "draft（草稿）搭配 first draft 表「初稿」，完全符合後面「修改好幾次才交出」的語境。"}, {"id": "114_Q06", "year": 114, "number": 6, "level": "進階", "stem": "Left ______ for years, the deserted house was filled with a thick coating of dust and a smell of old damp wood.", "options": {"A": "casual", "B": "fragile", "C": "remote", "D": "vacant"}, "answer": "D", "tag": "同義線索 (deserted = vacant)", "clue": "Left ______ for years, the deserted house", "trap": "注意後方名詞片語 the deserted house（廢棄的房子），呼應「空置的 (vacant)」！", "explanation": "vacant 意為「空置的、無人居住的」，與 deserted house（空屋）相互呼應。fragile（脆弱的）、remote（偏遠的）。"}, {"id": "114_Q07", "year": 114, "number": 7, "level": "進階", "stem": "The high school student showed ______ courage when she helped the old man escape from the fire.", "options": {"A": "gigantic", "B": "exclusive", "C": "multiple", "D": "enormous"}, "answer": "D", "tag": "抽象名詞程度搭配 (gigantic vs. enormous)", "clue": "showed ______ courage", "trap": "大魔王陷阱！gigantic 多形容具體物體「體積龐大」，形容抽象名詞「極大的勇氣」用 enormous courage！", "explanation": "enormous 可形容具體體積，也常用來修飾抽象名詞（如 enormous courage / effort / impact）。"}, {"id": "114_Q08", "year": 114, "number": 8, "level": "進階", "stem": "Publicly financed projects are often ______ or delayed during tough economic times due to a lack of resources.", "options": {"A": "halted", "B": "hatched", "C": "possessed", "D": "reinforced"}, "answer": "A", "tag": "平行結構同類詞 (______ or delayed)", "clue": "often ______ or delayed ... lack of resources", "trap": "or 連接相近狀態：經費不足時工程會「中止 (halted)」或「延宕 (delayed)」！", "explanation": "halt 意為「停止、中斷」，與 delayed（延遲）並列，最符合資金短缺的情況。hatch（孵化／策劃）、reinforce（強化）。"}, {"id": "114_Q09", "year": 114, "number": 9, "level": "魔王", "stem": "Despite his busy schedule, the President ______ the school's graduation ceremony with his presence and a heartwarming speech.", "options": {"A": "praised", "B": "graced", "C": "addressed", "D": "credited"}, "answer": "B", "tag": "進階動詞慣用 (grace ... with one's presence)", "clue": "______ the ceremony with his presence", "trap": "grace 當動詞表「使增光；蒞臨」：grace an event with one's presence 即「蒞臨使活動生輝」！", "explanation": "grace (v.) 意為「使增色、蒞臨」。address（向……演說）不搭配 with his presence；credit（歸功於）。"}, {"id": "114_Q10", "year": 114, "number": 10, "level": "核心", "stem": "The manager of the company was sued for ______ abusing his colleagues, calling them \"hopeless losers.\"", "options": {"A": "verbally", "B": "dominantly", "C": "legitimately", "D": "relevantly"}, "answer": "A", "tag": "高頻法律/新聞搭配 (verbally abuse)", "clue": "______ abusing ... calling them \"hopeless losers\"", "trap": "後面舉例罵同事是「無藥可救的失敗者」，這屬於「言語霸凌／辱罵 (verbally abusing)」！", "explanation": "verbally（口頭上、言語上）修飾 abusing，verbally abuse 表「言語虐待／辱罵」。legitimately（合法地）。"}, {"id": "113_Q01", "year": 113, "number": 1, "level": "核心", "stem": "People who desire a ______ figure should exercise regularly and maintain healthy eating habits.", "options": {"A": "spicy", "B": "slender", "C": "slight", "D": "slippery"}, "answer": "B", "tag": "形近字辨析 (s-開頭)", "clue": "desire a ______ figure ... exercise regularly", "trap": "slight 是「輕微的」，形容「苗條的身材 (figure)」要用 slender！", "explanation": "slender 意為「苗條的、纖細的」，slender figure 即「苗條的身材」。slippery（滑溜的）。"}, {"id": "113_Q02", "year": 113, "number": 2, "level": "核心", "stem": "Watching the sun ______ from a sea of clouds is a must-do activity for all visitors to Ali Mountain.", "options": {"A": "emerging", "B": "flashing", "C": "rushing", "D": "floating"}, "answer": "A", "tag": "感官動詞與搭配介系詞 (emerge from)", "clue": "the sun ______ from a sea of clouds", "trap": "emerge from... 意為「從……浮現／露出」，描寫太陽從雲海中升起最傳神！", "explanation": "emerge（出現、浮現）常與介系詞 from 連用。flash（閃爍）、float（漂浮）。"}, {"id": "113_Q03", "year": 113, "number": 3, "level": "魔王", "stem": "Do you know what time the next bus is ______? I've been waiting here for more than 30 minutes.", "options": {"A": "apt", "B": "due", "C": "bound", "D": "docked"}, "answer": "B", "tag": "一字多義 (be due = 預定抵達)", "clue": "what time the next bus is ______", "trap": "due 除了「到期 (due date)」，用於交通工具時表「預定到達的」！", "explanation": "be due 用於公車、火車或班機時表示「預定到達」，例：The train is due at 5:00。bound（開往……的，需接 for）。"}, {"id": "113_Q04", "year": 113, "number": 4, "level": "核心", "stem": "The roasting heat and high ______ made me feel hot and sticky, no matter what I did to cool off.", "options": {"A": "density", "B": "humidity", "C": "circulation", "D": "atmosphere"}, "answer": "B", "tag": "天氣情境字彙", "clue": "roasting heat and high ______ ... hot and sticky", "trap": "關鍵字 sticky（黏膩的）直接鎖定「高濕度 (high humidity)」！", "explanation": "humidity（濕度）高會讓人感到悶熱黏膩。density（密度）、circulation（循環）、atmosphere（大氣／氣氛）。"}, {"id": "113_Q05", "year": 113, "number": 5, "level": "魔王", "stem": "Artwork created by truly great artists such as Picasso and Monet will no doubt ______ the test of time.", "options": {"A": "stay", "B": "take", "C": "serve", "D": "stand"}, "answer": "D", "tag": "必背慣用語 (stand the test of time)", "clue": "______ the test of time", "trap": "高頻慣用語陷阱！不要直譯成「接受考驗 (take)」，英文固定說 stand the test of time（經得起時間考驗）！", "explanation": "stand 在此意為「經受、禁得起」，stand the test of time 為固定搭配「歷久彌新、經得起時間考驗」。"}, {"id": "113_Q06", "year": 113, "number": 6, "level": "進階", "stem": "In some countries, military service is ______ for men only; women do not have to serve in the military.", "options": {"A": "forceful", "B": "realistic", "C": "compulsory", "D": "distinctive"}, "answer": "C", "tag": "制度/教育高頻字", "clue": "military service is ______ ... women do not have to", "trap": "forceful 是「強有力的（言論/個性）」，指法律規定的「義務性／強制性」要用 compulsory！", "explanation": "compulsory（強制的、義務的），如 compulsory education（義務教育）、compulsory military service（義務兵役）。"}, {"id": "113_Q07", "year": 113, "number": 7, "level": "進階", "stem": "The team complained that its leader always took the ______ for all the hard work done by the team members.", "options": {"A": "advantage", "B": "revenge", "C": "remedy", "D": "credit"}, "answer": "D", "tag": "必背慣用語 (take the credit for)", "clue": "took the ______ for all the hard work", "trap": "take advantage of 接 of；take the credit for 接 for，意為「把功勞攬在自己身上」！", "explanation": "take (the) credit for... 表「因……獲得讚揚／攬功」，完全符合團隊抱怨主管搶功勞的語境。"}, {"id": "113_Q08", "year": 113, "number": 8, "level": "進階", "stem": "Located at the center of the city, the business hotel ______ not only good service but also convenient public transport.", "options": {"A": "proposes", "B": "contains", "C": "promises", "D": "confirms"}, "answer": "C", "tag": "一字多義 (promise = 保證提供／預示)", "clue": "the business hotel ______ not only good service", "trap": "promise 除了「人答應」，也常用於廣告介紹事物「保證提供……／令人期待……」！", "explanation": "promise（保證提供；允諾）常用於旅遊或商業介紹。propose（提議）、contain（包含物質）、confirm（確認）。"}, {"id": "113_Q09", "year": 113, "number": 9, "level": "進階", "stem": "As blood supplies have fallen to a critically low level, many hospitals are making an ______ for the public to donate blood.", "options": {"A": "appeal", "B": "approach", "C": "operation", "D": "observation"}, "answer": "A", "tag": "新聞搭配 (make an appeal for)", "clue": "making an ______ for the public to donate blood", "trap": "make an appeal for... 意為「呼籲大眾……」，別和 approach（方法）搞混！", "explanation": "appeal 當名詞指「呼籲、懇求」，make an appeal for sb. to V 為新聞高頻句型。"}, {"id": "113_Q10", "year": 113, "number": 10, "level": "核心", "stem": "David felt disappointed when he found out that he could not choose his study partners, but would be ______ placed in a study group.", "options": {"A": "eligibly", "B": "randomly", "C": "apparently", "D": "consequently"}, "answer": "B", "tag": "轉折線索 (could not choose ... but)", "clue": "could not choose ..., but would be ______ placed", "trap": "前面說「不能自己挑選夥伴」，轉折詞 but 後面就是「隨機分組 (randomly placed)」！", "explanation": "randomly（隨機地）與前句 could not choose 形成精準對比。eligibly（合資格地）、apparently（顯然地）、consequently（因此）。"}], "clozeSets": [{"id": "cloze_115_rhino", "year": "115 學測綜合測驗", "emoji": "🦏", "title": "白犀牛的「便便社群媒體」", "paragraphs": [[{"t": "From the campfire to the café, people have always gathered together to share the latest news. White rhinoceroses, "}, {"b": "C115_11", "n": 11}, {"t": ", do the same thing—only their choice of meeting place is a giant pile of poop."}], [{"t": "A new study indicates that rhinos have a smelly way to "}, {"b": "C115_12", "n": 12}, {"t": ". Scientists studying white rhinos in South Africa have found that these animals leave messages in their poop. In particular, they leave their poop in the same place for all the other members in the group to smell—just like humans leaving messages on social media. Furthermore, different rhinos leave different chemicals in their poop, which provide important "}, {"b": "C115_13", "n": 13}, {"t": " about the age, sex, general health, and reproductive conditions of each specific rhino. This is of great significance for the peace and harmony in the group. When all members in a group know what's going on with each other, it is "}, {"b": "C115_14", "n": 14}, {"t": " that they will fight."}], [{"t": "The researchers have even made \"fake poop\" to see how different rhinos would react. They find that dominant males are particularly "}, {"b": "C115_15", "n": 15}, {"t": " the \"fake poop\" that carries chemicals from females ready to mate. The males sniff it for longer duration and come back to the same spot more frequently, a clear sign that they are gathering information about mating opportunities from the poop."}]], "questions": [{"id": "C115_11", "n": 11, "p": 0, "tag": "插入語", "options": {"A": "what is more", "B": "it turns out", "C": "in other words", "D": "all in all"}, "answer": "B", "exp": "it turns out（結果證明／原來）作插入語，呼應後段科學研究的新發現。"}, {"id": "C115_12", "n": 12, "p": 1, "tag": "核心動詞", "options": {"A": "demonstrate", "B": "immigrate", "C": "communicate", "D": "manipulate"}, "answer": "C", "exp": "後文說明犀牛在糞便中留訊息（leave messages）如同社群媒體，故選 communicate（溝通）。"}, {"id": "C115_13", "n": 13, "p": 1, "tag": "語意名詞", "options": {"A": "doubts", "B": "icons", "C": "matches", "D": "clues"}, "answer": "D", "exp": "不同化學物質提供關於年齡、性別與健康狀況的重要「線索 (clues)」。"}, {"id": "C115_14", "n": 14, "p": 1, "tag": "上下文邏輯", "options": {"A": "hardly surprising", "B": "more acceptable", "C": "truly important", "D": "less likely"}, "answer": "D", "exp": "前句提這對群體和平和諧（peace and harmony）很重要，所以彼此了解近況後就「較不可能 (less likely)」打架。"}, {"id": "C115_15", "n": 15, "p": 2, "tag": "形容詞片語", "options": {"A": "responsive to", "B": "annoyed at", "C": "considerate of", "D": "tolerant with"}, "answer": "A", "exp": "後句說明公犀牛嗅聞更久、更常回來，代表對帶有發情母犀牛氣味的假便便「反應特別熱烈 (responsive to)」。"}]}, {"id": "cloze_115_dimsum", "year": "115 學測綜合測驗", "emoji": "🥟", "title": "絲路與港式點心（Dim Sum）的誕生", "paragraphs": [[{"t": "The history of dim sum stretches back to the early days of the Silk Road, an ancient network of trade routes connecting the East and the West. Those who traveled along the routes through China needed places to rest. Teahouses thus sprang up to "}, {"b": "C115_16", "n": 16}, {"t": " the weary travelers, offering them a cup of tea to help them regain energy. But the culinary art of dim sum "}, {"b": "C115_17", "n": 17}, {"t": ", for it was considered inappropriate to pair tea with food. Centuries later, the ability of tea to aid in digestion finally became known. Teahouse owners therefore began providing bite-sized snacks as an accompaniment, and the tradition of these Cantonese delicacies was born."}], [{"t": "Dim sum is more than just an example of Chinese cuisine. It is "}, {"b": "C115_18", "n": 18}, {"t": " an enjoyable dining experience that can span hours. The small portions were designed to merely \"touch the heart,\" as the name literally means, and "}, {"b": "C115_19", "n": 19}, {"t": " were first enjoyed as snacks. The small size allows the customer to order a great variety of dishes, creating a banquet of different tastes and flavors. It is customary for big groups to enjoy simple dishes together as "}, {"b": "C115_20", "n": 20}, {"t": ". Ultimately, dim sum—the food—is only a small part of the dim sum experience."}]], "questions": [{"id": "C115_16", "n": 16, "p": 0, "tag": "高頻動詞", "options": {"A": "accommodate", "B": "compensate", "C": "anticipate", "D": "reinforce"}, "answer": "A", "exp": "accommodate 意為「容納、接待、提供休息場所」，呼應前句 needed places to rest。"}, {"id": "C115_17", "n": 17, "p": 0, "tag": "時態與片語 (have yet to)", "options": {"A": "would hardly develop", "B": "had yet to develop", "C": "was fast developing", "D": "had almost developed"}, "answer": "B", "exp": "had yet to V 表「當時尚未……」，呼應當時認為茶配食物不妥，數世紀後才誕生。"}, {"id": "C115_18", "n": 18, "p": 1, "tag": "固定片語", "options": {"A": "passed on to", "B": "brought up as", "C": "thought to have", "D": "meant to be"}, "answer": "D", "exp": "be meant to be 表「旨在成為／本意就是」，點心旨在成為長達數小時的愉悅用餐體驗。"}, {"id": "C115_19", "n": 19, "p": 1, "tag": "轉折連接片語", "options": {"A": "if so", "B": "as such", "C": "by then", "D": "in that"}, "answer": "B", "exp": "as such 意為「正因如此／就其本身而言」，承接前面份量小只為「點心（觸動心靈）」，因此最初被當作小點享用。"}, {"id": "C115_20", "n": 20, "p": 1, "tag": "段落主旨呼應", "options": {"A": "a widely known delicacy", "B": "an intimate romantic dinner", "C": "a joyful social activity", "D": "an amazing local cuisine"}, "answer": "C", "exp": "前文提 big groups... together（一大群人聚在一起），可知是一種「愉快的社交活動 (a joyful social activity)」。"}]}, {"id": "cloze_114_cafe", "year": "114 學測綜合測驗", "emoji": "☕", "title": "一場大雨催生的「世界咖啡館」討論法", "paragraphs": [[{"t": "In 1995, a group of business and academic leaders met at the home of Juanita Brown and David Isaacs in Mill Valley, California. None of them had any idea they were about to create a social innovation that "}, {"b": "C114_11", "n": 11}, {"t": " rapidly around the world."}], [{"t": "The group was supposed to have a large-circle discussion in their beautiful garden. Unfortunately, it started pouring. With their plan "}, {"b": "C114_12", "n": 12}, {"t": " by the rain, the two dozen participants squeezed into the living room. They broke into small, intimate table conversations, recording their insights on paper tablecloths. They periodically stopped their conversations to switch tables so the insights and ideas might "}, {"b": "C114_13", "n": 13}, {"t": " and deepen. Over the course of the morning, the innovative discussion process "}, {"b": "C114_14", "n": 14}, {"t": " a new form of collective effort that transformed the depth, scope, and quality of their discussion."}], [{"t": "The World Café was "}, {"b": "C114_15", "n": 15}, {"t": " created. Since that rainy morning in Mill Valley, the World Café approach has been applied to multi-group discussions and cooperative actions worldwide."}]], "questions": [{"id": "C114_11", "n": 11, "p": 0, "tag": "過去未來式", "options": {"A": "had spread", "B": "would spread", "C": "had been spreading", "D": "would have spread"}, "answer": "B", "exp": "站在 1995 年的過去時間點看「即將傳遍全球」，須用過去未來式 would spread。"}, {"id": "C114_12", "n": 12, "p": 1, "tag": "with + O + p.p.", "options": {"A": "facilitated", "B": "disrupted", "C": "disclosed", "D": "fulfilled"}, "answer": "B", "exp": "大雨打亂了花園討論的計畫，disrupt 意為「中斷、打亂」。"}, {"id": "C114_13", "n": 13, "p": 1, "tag": "動詞語意", "options": {"A": "circulate", "B": "emphasize", "C": "recover", "D": "preserve"}, "answer": "A", "exp": "定期換桌 (switch tables) 是為了讓想法在不同組之間「流通 (circulate)」並深化。"}, {"id": "C114_14", "n": 14, "p": 1, "tag": "動詞片語", "options": {"A": "made up for", "B": "kept track of", "C": "gave rise to", "D": "looked out for"}, "answer": "C", "exp": "give rise to 意為「引發、催生出」，這個討論過程催生了新的集體合作模式。"}, {"id": "C114_15", "n": 15, "p": 2, "tag": "因果副詞", "options": {"A": "still", "B": "also", "C": "further", "D": "thus"}, "answer": "D", "exp": "thus（因此、於是）總結前段因雨換桌的過程，「世界咖啡館」於是誕生。"}]}, {"id": "cloze_114_motion", "year": "114 學測綜合測驗", "emoji": "🚢", "title": "為什麼會暈車暈船？大腦的訊號衝突", "paragraphs": [[{"t": "If you have ever been sick to your stomach on a rocking boat or a bumpy car ride, you know the discomfort of motion sickness. It can "}, {"b": "C114_16", "n": 16}, {"t": " suddenly, progressing from a feeling of uneasiness to a cold sweat. Soon, it can lead to dizziness, nausea, and vomiting."}], [{"t": "Motion sickness occurs when the signals your brain receives from your eyes, ears, and body "}, {"b": "C114_17", "n": 17}, {"t": ". Your brain doesn't know whether you are stationary or moving when these parts send conflicting information: One part of your balance-sensing system detects that your body is moving, but the other parts "}, {"b": "C114_18", "n": 18}, {"t": ". Your brain's confused reaction makes you feel sick."}], [{"t": "You can take some "}, {"b": "C114_19", "n": 19}, {"t": " to help avoid the discomfort. If you are traveling, reserve seats where motion is felt the least, such as the front row of a car. Looking out into the distance from the vehicle can help "}, {"b": "C114_20", "n": 20}, {"t": ". You can also take medicine before your ride to avoid or reduce nausea and vomiting."}]], "questions": [{"id": "C114_16", "n": 16, "p": 0, "tag": "疾病侵襲動詞", "options": {"A": "crash", "B": "flush", "C": "burst", "D": "strike"}, "answer": "D", "exp": "strike 用於疾病、災難或不適時，表「突然襲來」。"}, {"id": "C114_17", "n": 17, "p": 1, "tag": "上下文呼應", "options": {"A": "are not regular", "B": "can hardly move", "C": "do not match", "D": "are rarely cued"}, "answer": "C", "exp": "後句點出 conflicting information（互相衝突的資訊），故選 do not match（不相符）。"}, {"id": "C114_18", "n": 18, "p": 1, "tag": "助動詞省略", "options": {"A": "aren't", "B": "won't", "C": "don't", "D": "haven't"}, "answer": "C", "exp": "前面是一般動詞 detects（現在簡單式），後方複數主詞 the other parts 對應助動詞 don't（= don't detect）。"}, {"id": "C114_19", "n": 19, "p": 2, "tag": "高頻搭配", "options": {"A": "special opportunities", "B": "preventive measures", "C": "potential risks", "D": "significant advantages"}, "answer": "B", "exp": "take preventive measures 意為「採取預防措施」，對應後方預訂前座、看遠方等避暈方法。"}, {"id": "C114_20", "n": 20, "p": 2, "tag": "副詞片語", "options": {"A": "as well", "B": "by far", "C": "at least", "D": "after all"}, "answer": "A", "exp": "as well 置於句尾表「也」，補充看遠方「也有幫助」。"}]}], "blankFill": {"id": "bf_115_nap", "year": "115 學測文意選填（Q21–30）", "title": "別再內疚！午睡對大腦與記憶的神奇益處", "wordBank": [{"k": "A", "w": "retain", "pos": "v.", "zh": "保留；記住"}, {"k": "B", "w": "depend on", "pos": "v. phr.", "zh": "取決於"}, {"k": "C", "w": "atmosphere", "pos": "n.", "zh": "氛圍；環境"}, {"k": "D", "w": "delay", "pos": "v.", "zh": "延緩；推遲"}, {"k": "E", "w": "unproductive", "pos": "adj.", "zh": "沒有生產力的"}, {"k": "F", "w": "risk", "pos": "n.", "zh": "風險"}, {"k": "G", "w": "function", "pos": "n.", "zh": "功能"}, {"k": "H", "w": "minimal", "pos": "adj.", "zh": "極少的；最低限度的"}, {"k": "I", "w": "dramatic", "pos": "adj.", "zh": "顯著的；戲劇性的"}, {"k": "J", "w": "point to", "pos": "v. phr.", "zh": "指向；顯示"}], "paragraphs": [[{"t": "Are you feeling a little guilty about your daily mid-afternoon snooze? Well, you don't need to. Taking a nap in the middle of the day is by no means "}, {"n": 21}, {"t": ". In fact, you are giving your brain and your body some time to recharge and turn up refreshed."}], [{"t": "Research has shown that napping is linked with brain size and "}, {"n": 22}, {"t": "; specifically, it can boost our cognition and memory. In our early 20s, our brain starts shrinking, which gradually slows cognition and increases dementia "}, {"n": 23}, {"t": " in later life. The brain size of habitual nappers, however, is found to be better preserved. This suggests that napping may significantly "}, {"n": 24}, {"t": " age-related brain shrinkage, and thus lower the possibility of developing dementia. Neurologists also confirm that naps can enhance memory and learning. For students cramming for college exams, napping will help "}, {"n": 25}, {"t": " acquired knowledge and learned skills."}], [{"t": "Understanding how to perfect your nap is vital for reaping its benefits. To begin with, you need to find out the ideal length of a nap. Some studies recommend napping for 20 to 40 minutes, while others "}, {"n": 26}, {"t": " shorter naps, such as 15 to 20 minutes. The best nap length, however, may "}, {"n": 27}, {"t": " a person's physical condition and fatigue level. For some people, even a five-minute nap can bring about surprisingly "}, {"n": 28}, {"t": " benefits."}], [{"t": "Furthermore, the environment where naps are taken also plays an important role. A dark space with little distraction is ideal for napping. So, find yourself a quiet place with "}, {"n": 29}, {"t": " light or with blackout curtains. If you can't find a dark room, consider wearing a sleep mask. You can also add some soothing nature sounds to create a relaxing "}, {"n": 30}, {"t": ", which can make your naps more effective."}]], "answers": {"21": {"ans": "E", "pos": "adj.", "exp": "by no means（絕非）後接形容詞，午睡絕非「沒有效率的 (unproductive)」。"}, "22": {"ans": "G", "pos": "n.", "exp": "與 brain size 並列，指大腦大小與「功能 (function)」。"}, "23": {"ans": "F", "pos": "n.", "exp": "increases dementia risk 表「增加失智症的風險」。"}, "24": {"ans": "D", "pos": "v.", "exp": "助動詞 may 後接原形動詞，「延緩 (delay)」與年齡相關的腦部萎縮。"}, "25": {"ans": "A", "pos": "v.", "exp": "help 後接原形動詞，幫助「記住／保留 (retain)」學到的知識。"}, "26": {"ans": "J", "pos": "v. phr.", "exp": "對比前句 recommend，其他研究「指向／建議 (point to)」較短的午睡。"}, "27": {"ans": "B", "pos": "v. phr.", "exp": "may 後接原形動詞片語，「取決於 (depend on)」個人身體狀況與疲勞程度。"}, "28": {"ans": "I", "pos": "adj.", "exp": "修飾名詞 benefits，帶來令人驚訝的「顯著 (dramatic)」好處。"}, "29": {"ans": "H", "pos": "adj.", "exp": "修飾不可數名詞 light，找光線「極少的 (minimal)」安靜地方。"}, "30": {"ans": "C", "pos": "n.", "exp": "a relaxing + 單數名詞，營造放鬆的「氛圍 (atmosphere)」。"}}}, "discourseSets": [{"id": "disc_115_smile", "year": "115 學測篇章結構（5選4）", "emoji": "😊", "title": "微笑在歷史與跨文化中的演變", "options": {"A": "Another crucial factor is a society's immigration diversity.", "B": "Various factors have thus contributed to the phenomenon of smiling.", "C": "For most of recorded human history, the open smile has been deeply unfashionable.", "D": "A genuine smile indicates contentment, while a forced smile suggests underlying distress.", "E": "In fact, there is a well-known Russian proverb that goes, \"Smiling with no reason is a sign of stupidity.\""}, "paragraphs": [[{"t": "Smiling is a gesture that many people engage in dozens of times a day without thought. Most people believe that smiling is an expression of good feelings, a simple way to show happiness and friendliness. But does this hold true across time and cultures?"}], [{"b": 31}, {"t": " In the West, for example, portraits of men and women before the 1700s typically depicted them with a serious, unsmiling expression. The absence of smiles stemmed partly from the attempt to hide their decayed teeth. Paintings with white-toothed smiles emerged after the 1700s."}], [{"t": "Recent studies also show that interpretations of smiling may vary from culture to culture. While in most cultures smiling is associated with positive emotions, in certain cultures the same person can be judged as less intelligent when smiling. "}, {"b": 32}], [{"t": "The amount people smile is culturally influenced as well. People smile more when they are from countries that are high in individualism and low in population. "}, {"b": 33}, {"t": " Newcomers from different parts of the world are found to smile more. Without a shared language, they often resort to smiling to get along with others."}], [{"b": 34}, {"t": " As many psychologists now point out, this simple gesture is in fact far more complicated than it may appear."}]], "answers": {"31": {"ans": "C", "exp": "後方緊接舉例 1700 年代以前的肖像畫都不笑，對應 (C) 在人類有記載的歷史中，露齒笑大多不流行。"}, "32": {"ans": "E", "exp": "前句說某些文化會把愛笑的人視為「較不聰明 (less intelligent)」，對應 (E) 俄羅斯諺語「無故微笑是愚蠢的表現」。"}, "33": {"ans": "A", "exp": "後句提到「來自世界各地的新移民 (Newcomers)」更常微笑，呼應 (A) 另一關鍵因素是社會的移民多樣性。"}, "34": {"ans": "B", "exp": "結尾段首句總結前文歷史、文化、移民等原因，對應 (B) 各種因素促成了微笑這個現象（thus 為總結訊號詞）。"}}}, {"id": "disc_114_capsule", "year": "114 學測篇章結構（4選4）", "emoji": "🏨", "title": "膠囊旅館（Capsule Hotel）的誕生與優缺點", "options": {"A": "In response to rising demands, these hotels are embracing a wave of innovation.", "B": "The room's thin plastic walls easily transmit the sound of snoring made by neighboring guests.", "C": "The chambers are stacked side-by-side, two units high, with the upper rooms reached by a ladder.", "D": "Today, they provide low-budget, overnight lodging in commerce centers in large cities worldwide."}, "paragraphs": [[{"t": "A capsule hotel, also known as a pod hotel, is a unique type of basic, affordable accommodation. Originated in Japan, these hotels were initially meant for business professionals to stay close to populated business districts without spending a lot. "}, {"b": 31}], [{"t": "A typical room of a capsule hotel is roughly the length and width of a single bed. The walls of each capsule may be made of wood, metal or any rigid material, but are often fiberglass or plastic. "}, {"b": 32}, {"t": " Each capsule is equipped with a comfortable mattress, a small light, and sometimes a television."}], [{"t": "The first capsule hotel opened in 1979. Since then, capsule hotels have quickly spread to Taiwan, Singapore, Europe and North America. "}, {"b": 33}, {"t": " Instead of the traditional bare pod-sized style, new chains now feature interior design with free Wi-Fi, mobile charging, and even a soundless alarm system."}], [{"t": "While offering budget-conscious travelers a unique option, capsule hotels may not be suitable for everyone. Some hotels may not provide air conditioning in the capsules, leading to poor air flow. "}, {"b": 34}, {"t": " Also, you may have to share common facilities (such as bathrooms) with other guests."}]], "answers": {"31": {"ans": "D", "exp": "前句用時間詞 initially（最初），後方自然以 Today（如今）承接其發展現況，選 (D)。"}, "32": {"ans": "C", "exp": "整段描述膠囊房的空間構造與排列方式，(C) 說明艙房並排疊放兩層、上層靠梯子進出，完美銜接。"}, "33": {"ans": "A", "exp": "後句舉例新式連鎖店推出 Wi-Fi、無聲鬧鐘等創新設計，呼應 (A) 迎來一波創新浪潮 (innovation)。"}, "34": {"ans": "B", "exp": "整段列舉膠囊旅館缺點（空氣不流通、共用衛浴），中間插入 (B) 薄塑膠牆容易傳遞隔壁打呼聲。"}}}], "readingSets": [{"id": "read_114_horror", "year": "114 學測閱讀測驗（Q39–42）", "emoji": "🎬", "isMixed": false, "title": "看恐怖片的好處與心理風險", "paragraphs": ["Typically featuring zombies and serial killers, horror movies are too frightening to be fun for some people. But many others enjoy a good fear spectacle, and line up to see the latest scary movie. Given the variations in preferences, new studies have started to untangle the benefits and risks of horror movies.", "One benefit of horror movies revolves around the concept of so-called \"safe fear.\" When watching a frightening film, people are in the comfort of their own home or theater seats rather than under the threat of any real danger. In a controlled environment, these films may actually reduce the negative impact on viewers and help them become tougher. Secondly, as people are drawn into the story, they tend to take the perspective of the characters and rehearse the plot unconsciously. Researchers believe that viewers are learning vicariously this way, picking up tips on how to handle threats in the real world. In addition, studies show that the thrill and excitement linked with scary films can be therapeutic: It allows viewers to release bottled-up emotions and experience a sense of relief after the movie is over. This probably explains why during the COVID-19 pandemic, horror and pandemic thrillers were the most-watched movies on digital movie apps.", "However, researchers also find that horror movies can have negative effects on some people. People who are more sensitive to anxiety can panic after viewing a thriller. For those with unpleasant experiences, trauma may be triggered by the themes and images in the movies, which could make their symptoms worse. Furthermore, watching horror movies can disturb sleep patterns, as the residual fear and anxiety they evoke may keep people awake all night, thus leading to fatigue and irritability the following day. Finally, specialists warn that frightening films can have a negative impact on children. Children under 14 who watch horror movies have a greater chance of developing anxiety later in adulthood. Worse yet, exposure to graphic violence and bloodshed can make them less sensitive to real-life violence and more accepting of aggression."], "questions": [{"id": "R114_39", "stem": "39. What field of study does the research mentioned in the passage most likely belong to?", "options": {"A": "Psychology.", "B": "Education.", "C": "Philosophy.", "D": "Communication."}, "answer": "A", "para": 1, "tip": "全文不斷出現 anxiety（焦慮）、trauma（創傷）、bottled-up emotions（壓抑情緒）、therapeutic（療癒的），皆屬「心理學 (Psychology)」範疇！", "exp": "文章探討恐懼感、情緒宣洩、焦慮與心理創傷，顯然屬於心理學領域，選 (A)。"}, {"id": "R114_40", "stem": "40. What does the author mean by \"learning vicariously\" in the second paragraph?", "options": {"A": "Making inquiries without reservation.", "B": "Gaining knowledge through observation.", "C": "Acquiring insights by face-to-face interaction.", "D": "Obtaining information from personal experience."}, "answer": "B", "para": 1, "tip": "看前一句線索：take the perspective of the characters and rehearse the plot（從角色視角觀察並演練情節），即「透過觀察間接學習」！", "exp": "vicariously 指「間接體驗地」，觀眾藉由觀察電影角色處理威脅來獲得知識，對應 (B) Gaining knowledge through observation。"}, {"id": "R114_41", "stem": "41. Which of the following statements about horror movies can be inferred from the passage?", "options": {"A": "Most horror movie lovers are prone to aggressive behavior.", "B": "There are far more benefits to horror movies than disadvantages.", "C": "COVID-19 was an important source of inspiration for horror movies.", "D": "Watching horror movies may have a long-term effect on personality."}, "answer": "D", "para": 2, "tip": "鎖定第 3 段倒數第二句：Children under 14... have a greater chance of developing anxiety later in adulthood（成年後更易焦慮），代表有「長期影響」！", "exp": "第 3 段指出 14 歲以下兒童看恐怖片成年後較易發展出焦慮或對暴力麻木，可推論對人格具長期影響，選 (D)。"}, {"id": "R114_42", "stem": "42. How does the author develop the ideas in this passage?", "options": {"A": "By defining and illustrating a concept.", "B": "By showing opposing views of an issue.", "C": "By presenting cause and effect of a problem.", "D": "By providing steps for settling a disagreement."}, "answer": "B", "para": 0, "tip": "抓文章結構！第 2 段講 One benefit（好處），第 3 段以 However... negative effects（負面影響）轉折，典型正反並陳！", "exp": "作者先闡述恐怖片的益處，再以 However 轉折說明其風險，即「呈現議題的正反兩面觀點」，選 (B)。"}]}, {"id": "read_115_endurance", "year": "115 學測閱讀測驗（Q35–37）", "emoji": "🚢", "isMixed": false, "title": "堅忍號（Endurance）的南極求生傳奇", "paragraphs": ["In March 2022, the Endurance—the lost vessel of the famed polar explorer Ernest Shackleton—was found in Antarctica, 107 years after it sank. The news made headlines around the world, not only for the incredible achievement of the search team, but because the discovery marked the final chapter in a legendary story of extraordinary courage and perseverance.", "On August 4, 1914, Sir Ernest Shackleton, along with a skilled crew of 27, set sail on the Endurance toward the South Pole, hoping to make the first land crossing over Antarctica. From Plymouth, UK, the team arrived in Buenos Aires, Argentina, and on November 5 reached South Georgia Island, the last settlement of civilization en route to Antarctica. Two days after leaving South Georgia in December, the Endurance encountered floating ice, and was soon completely trapped in pack ice.", "The worthy vessel held up for nine months, drifting down south slowly and then pushed northward by the ice. Gradually, the pressure from the ice buckled the planks. Freezing water rushed in and exacerbated the situation. On October 27, 1915, Shackleton ordered his crew to abandon the ship, pitching tents on the ice a mile and a half away. Weeks later, they watched the Endurance sink beneath the Weddell Sea.", "The next five months, the crew camped out on the pack ice as it drifted north, surviving on penguins, seals, and seaweed. Finally, they escaped in lifeboats to uninhabited Elephant Island. With five crew members, Shackleton sailed 800 miles over 16 days across freezing, stormy seas to South Georgia Island, then hiked 36 hours to reach a whaling station. On August 30, 1916, Shackleton finally got back to Elephant Island with a ship big enough to rescue the rest of his men. All the members of the expedition team survived."], "questions": [{"id": "R115_35", "stem": "35. What is this passage mainly about?", "options": {"A": "A renowned Antarctic explorer.", "B": "The extreme weather in Antarctica.", "C": "A challenging voyage to Antarctica.", "D": "The amazing discovery of a sunken ship."}, "answer": "C", "para": 0, "tip": "主旨題看全文比重：第 1 段只是引子，第 2–4 段都在詳述這趟驚險的南極航程與全員生還！", "exp": "全文核心圍繞堅忍號挑戰橫越南極、受困棄船與最終全員獲救的艱辛航程，選 (C)。"}, {"id": "R115_36", "stem": "36. Which of the following idioms is closest in meaning to \"exacerbated the situation\" in the third paragraph?", "options": {"A": "Broke the ice.", "B": "Cost an arm and a leg.", "C": "Missed the boat.", "D": "Added fuel to the fire."}, "answer": "D", "para": 2, "tip": "船板已彎曲破裂，冰冷海水又灌進來，讓處境「雪上加霜（火上加油）」！", "exp": "exacerbate 意為「使惡化」，最接近成語 Add fuel to the fire（火上加油／雪上加霜），選 (D)。"}, {"id": "R115_37", "stem": "37. According to the passage, which of the following is true about Shackleton and his Antarctic expedition?", "options": {"A": "His journey lasted more than two years.", "B": "He was the first man to cross over the Antarctic.", "C": "His team camped out on Elephant Island for five months.", "D": "He sent five crew members on a lifeboat to get help from a whaling station."}, "answer": "A", "para": 3, "tip": "算時間！1914 年 8 月 4 日啟航 → 1916 年 8 月 30 日全員獲救，確實超過兩年！注意 (D) 是他「親自帶著」五名船員去求救，不是只派他們去。", "exp": "從 1914/8/4 到 1916/8/30 超過兩年，選 (A)。(C) 是在浮冰 (pack ice) 露營五個月，非象島。"}]}, {"id": "mixed_114_zoo", "year": "114 學測混合題（Q47–50）", "emoji": "🦁", "isMixed": true, "title": "動物園存廢論壇（填充＋多選＋簡答）", "paragraphs": ["A zoo is a place where animals in captivity are put on display for humans to see. While early zoos put emphasis on displaying as many unusual creatures as possible, most modern zoos now focus on conservation and education. Still, many animal rights activists believe the cost of confining animals outweighs the benefits.", "A. Amy: Personally I'm against zoos... I don't agree with caging animals for our entertainment.\nB. Ben: What gives humans the right to capture, confine, or breed other species?\nC. Cathy: Zoos are a tradition, and a visit to a zoo is a wholesome family activity.\nD. Daniel: To me, a zoo can be a good place for endangered species which have difficulty finding suitable mates in the wild.\nE. Eddie: My childhood memory of a polar bear pacing back and forth in a very small space keeps haunting me.", "F. Frank: Well, if zoos are an inevitability, zoo keepers must provide the best possible conditions...\nG. George: Zoos have an educational aspect to it. It's easier to learn about an animal by seeing them in person.\nH. Henry: Most animals in zoos are not endangered... it is nearly impossible to release captive-bred animals.\nI. Irene: Fostering empathy…By seeing an animal up close, the public could be encouraged to be more sensitive and compassionate to a species that is facing extinction in the wild.\nJ. Jack: Whether or not zoos benefit the animal community, they certainly do make money."], "mixedItems": [{"id": "M114_47", "type": "fill", "label": "47–48 摘要填充（每格限填一字，需視文法變化字形）", "prompt": "Modern zoos serve the purposes of conserving endangered species as well as [47] visitors. However, some people are against zoos because the animals [48] there will lose the freedom they enjoy in the wild.", "answerText": "47. educating ｜ 48. confined / caged / kept / captured", "tip": "47 題：as well as 前面是 conserving (V-ing)，所以要把第 1 段的 education 改成動名詞 educating！48 題：名詞 animals 後接過去分詞當後位修飾（被關在裡面的動物）。"}, {"id": "M114_49", "type": "multi", "label": "49. 多選題（選出對動物園持「正面態度」的網友）", "prompt": "From (A) to (J) in the above forum discussion, which ONES show a positive attitude toward zoos?", "options": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], "answer": ["C", "D", "G", "I"], "tip": "逐一過濾：C (wholesome family activity)、D (good place for endangered species)、G (educational aspect)、I (Fostering empathy) 為明確正面；F 與 J 屬中立／現實評論；A, B, E, H 為反對。"}, {"id": "M114_50", "type": "short", "label": "50. 簡答題（從文章找出對應片語）", "prompt": "Which phrase on the forum discussion carries the meaning of \"building the ability to understand and share the feelings of others\"?", "answerText": "Fostering empathy", "tip": "關鍵換字：building = fostering（培養）；ability to understand and share the feelings of others = empathy（同理心），直接對應 I. Irene 開頭的 Fostering empathy！"}]}], "translations": [{"id": "tr_115_1", "year": "115 學測中譯英 (1)", "zh": "現在越來越多高中英文老師已經增加在課堂上使用英文的百分比。", "hint": "主詞用 Nowadays, more and more high school English teachers，動詞用現在完成式 have increased。", "blocks": ["Nowadays, more and more", "high school English teachers", "have increased the percentage of", "using English in class."], "scrambled": ["have increased the percentage of", "using English in class.", "Nowadays, more and more", "high school English teachers"], "keyPoints": "百分比：percentage / proportion；在課堂上：in class / in the classroom；已增加：have increased（現在完成式）。"}, {"id": "tr_115_2", "year": "115 學測中譯英 (2)", "zh": "他們將學生依英語能力分成不同組別，進行多樣的聽、說活動。", "hint": "「將 A 分成 B」用 divide A into B；「依據」用 according to / based on。", "blocks": ["They divide students", "into different groups", "according to their English proficiency", "to conduct various listening and speaking activities."], "scrambled": ["according to their English proficiency", "They divide students", "to conduct various listening and speaking activities.", "into different groups"], "keyPoints": "英語能力：English proficiency / ability；進行多樣活動：conduct / carry out various (diverse) listening and speaking activities。"}, {"id": "tr_114_1", "year": "114 學測中譯英 (1)", "zh": "人類的想像和創意是科技進步最大的驅動力。", "hint": "主詞為「想像和創意（複數）」故動詞用 are；驅動力用 driving force。", "blocks": ["Human imagination and creativity", "are the greatest", "driving force behind", "technological advancement."], "scrambled": ["driving force behind", "Human imagination and creativity", "technological advancement.", "are the greatest"], "keyPoints": "驅動力：driving force；科技進步：technological advancement / progress。注意主詞複數搭配 are！"}, {"id": "tr_114_2", "year": "114 學測中譯英 (2)", "zh": "過去在科幻電影中出現的神奇物件，現在正逐一成真。", "hint": "用關係子句修飾神奇物件 (magical objects that appeared in...)，動詞用現在進行式 are coming true。", "blocks": ["The magical objects", "that appeared in sci-fi movies", "in the past", "are now coming true one by one."], "scrambled": ["in the past", "are now coming true one by one.", "The magical objects", "that appeared in sci-fi movies"], "keyPoints": "科幻電影：science fiction (sci-fi) movies；逐一成真：are coming true / becoming a reality one by one。"}, {"id": "tr_113_1", "year": "113 學測中譯英 (1)", "zh": "每逢選舉季節，總會看到政治人物造訪各地著名廟宇。", "hint": "「每逢」可用 Whenever / During every election season；「總會看到」可用被動 are always seen visiting。", "blocks": ["During every election season,", "politicians are always seen", "visiting famous temples", "across the country."], "scrambled": ["visiting famous temples", "During every election season,", "across the country.", "politicians are always seen"], "keyPoints": "選舉季節：election season；政治人物：politicians；感官動詞被動：be seen V-ing。"}, {"id": "tr_113_2", "year": "113 學測中譯英 (2)", "zh": "除了祈求好的選舉結果，他們也希望展現對在地文化與習俗的尊重。", "hint": "「除了……之外（還有）」用 Besides / In addition to + V-ing；展現尊重用 show respect for。", "blocks": ["Besides praying for", "good election results,", "they also hope to show respect for", "local culture and customs."], "scrambled": ["they also hope to show respect for", "Besides praying for", "local culture and customs.", "good election results,"], "keyPoints": "祈求：pray for；展現對……的尊重：show / demonstrate respect for；在地文化與習俗：local culture and customs。"}], "essays": [{"id": "es_115", "year": "115 學測作文（20分）", "title": "臺灣養寵物風氣與角色轉變（看圖現象分析）", "prompt": "近年來養寵物的風氣在臺灣日漸普遍，而寵物在人們生活中的角色也與過去不同。第一段描述圖片呈現的現象；第二段說明原因與可能影響。", "p1": "In recent years, keeping pets has become increasingly prevalent in Taiwan, and the role of pets has undergone a dramatic transformation. As vividly depicted in the pictures, rather than merely guarding houses as in the past, pets are now pampered like cherished family members...", "p2": "From my perspective, this trend stems primarily from two factors: declining birth rates and rising emotional stress in modern society. Consequently, the booming pet industry has created new business opportunities, yet it also raises concerns about responsible ownership.", "upgrades": [{"basic": "very common", "high": "increasingly prevalent / widespread"}, {"basic": "change a lot", "high": "undergo a dramatic transformation"}, {"basic": "because of", "high": "stem primarily from / be attributed to"}, {"basic": "treat pets very well", "high": "pamper pets like cherished family members"}]}, {"id": "es_114", "year": "114 學測作文（20分）", "title": "颱風假的兩種情景與個人看法（對比圖論說）", "prompt": "第一段根據對比圖片，描述颱風假時實際上可能出現的兩種不同情景（如風雨交加 vs. 晴朗出遊塞爆百貨）；第二段說明你對放颱風假的看法與經驗。", "p1": "Whenever a typhoon approaches Taiwan, the announcement of a typhoon day sparks heated discussion. As illustrated in the contrasting images, while some regions are battered by torrential rain and fierce winds, other areas remain unexpectedly calm, leading crowds to flock to shopping malls and movie theaters.", "p2": "In my view, declaring a typhoon day is a necessary precautionary measure to prioritize public safety over economic loss. I still vividly recall a typhoon day last year when staying indoors kept my family safe from falling signboards.", "upgrades": [{"basic": "heavy rain and strong wind", "high": "torrential rain and fierce winds"}, {"basic": "many people go to malls", "high": "crowds flock to shopping malls"}, {"basic": "prevent danger", "high": "a necessary precautionary measure"}, {"basic": "put safety first", "high": "prioritize public safety"}]}, {"id": "es_113", "year": "113 學測作文（20分）", "title": "青少年困擾與機器人小幫手（三選一情境寫作）", "prompt": "三選一（初戀失戀 / 在意他人眼光 / 情緒起伏）。第一段說明最想解決哪個問題與原因；第二段說明希望機器人具備何種特質或能力，以及如何分工合作。", "p1": "Among the three common struggles teenagers face, \"caring too much about what others think\" resonates with me the most. In the age of social media, constantly seeking validation from peers often triggers self-doubt and undermines my confidence.", "p2": "If I had a robotic assistant, I would hope it possesses strong empathy and objective analytical skills. Whenever I feel overwhelmed by criticism, it could remind me of my strengths, while I take responsibility for practicing self-acceptance.", "upgrades": [{"basic": "I feel the same way", "high": "resonates with me the most"}, {"basic": "want others to like me", "high": "constantly seek validation from peers"}, {"basic": "hurt my confidence", "high": "undermine my confidence"}, {"basic": "be very understanding", "high": "possess strong empathy"}]}], "vocabBank": {"tight": {"word": "tight", "phonetic": "/taɪt/", "pos": "adj.", "zh": "緊湊的（行程）；緊的", "colloc": "a tight schedule / budget", "syn": "packed, strict"}, "hasty": {"word": "hasty", "phonetic": "/ˈhesti/", "pos": "adj.", "zh": "倉促的；草率的", "colloc": "a hasty decision", "syn": "rushed, hurried"}, "diligent": {"word": "diligent", "phonetic": "/ˈdɪlədʒənt/", "pos": "adj.", "zh": "勤奮的；孜孜不倦的", "colloc": "a diligent student", "syn": "industrious, hardworking"}, "amateur": {"word": "amateur", "phonetic": "/ˈæmətʃɚ/", "pos": "adj./n.", "zh": "業餘的；業餘愛好者", "colloc": "an amateur photographer", "syn": "nonprofessional"}, "vacancy": {"word": "vacancy", "phonetic": "/ˈvekənsi/", "pos": "n.", "zh": "職缺；空房；空缺", "colloc": "a teaching vacancy / no vacancy", "syn": "opening, position"}, "initially": {"word": "initially", "phonetic": "/ɪˈnɪʃəli/", "pos": "adv.", "zh": "最初；起初", "colloc": "than initially expected", "syn": "originally, at first"}, "genuinely": {"word": "genuinely", "phonetic": "/ˈdʒɛnjuɪnli/", "pos": "adv.", "zh": "真誠地；真正地", "colloc": "genuinely sorry / interested", "syn": "sincerely, truly"}, "consumption": {"word": "consumption", "phonetic": "/kənˈsʌmpʃən/", "pos": "n.", "zh": "攝取量；消費；消耗", "colloc": "energy / food consumption", "syn": "intake, usage"}, "provision": {"word": "provision", "phonetic": "/prəˈvɪʒən/", "pos": "n.", "zh": "供應；條款；準備", "colloc": "the provision of services", "syn": "supply, stipulation"}, "dread": {"word": "dread", "phonetic": "/drɛd/", "pos": "v./n.", "zh": "極度畏懼；害怕", "colloc": "dread the thought of...", "syn": "fear, apprehend"}, "passion": {"word": "passion", "phonetic": "/ˈpæʃən/", "pos": "n.", "zh": "熱情；熱愛的事物", "colloc": "life's passion / have a passion for", "syn": "enthusiasm, zeal"}, "assault": {"word": "assault", "phonetic": "/əˈsɔlt/", "pos": "v./n.", "zh": "攻擊；襲擊", "colloc": "assault sb. with...", "syn": "attack, strike"}, "condemn": {"word": "condemn", "phonetic": "/kənˈdɛm/", "pos": "v.", "zh": "譴責；判刑", "colloc": "strongly condemn violence", "syn": "criticize, denounce"}, "elbow": {"word": "elbow", "phonetic": "/ˈɛlboʊ/", "pos": "v./n.", "zh": "用手肘推擠；手肘", "colloc": "elbow one's way through", "syn": "push, jostle"}, "grave": {"word": "grave", "phonetic": "/ɡrev/", "pos": "adj./n.", "zh": "嚴重的；嚴肅的；墳墓", "colloc": "raise grave concerns", "syn": "serious, severe"}, "accommodate": {"word": "accommodate", "phonetic": "/əˈkɑməˌdet/", "pos": "v.", "zh": "容納；提供住宿；順應", "colloc": "accommodate travelers / needs", "syn": "house, adapt to"}, "compensate": {"word": "compensate", "phonetic": "/ˈkɑmpənˌset/", "pos": "v.", "zh": "補償；彌補", "colloc": "compensate for the loss", "syn": "make up for, reimburse"}, "anticipate": {"word": "anticipate", "phonetic": "/ænˈtɪsəˌpet/", "pos": "v.", "zh": "預期；預料", "colloc": "anticipate problems", "syn": "expect, foresee"}, "reinforce": {"word": "reinforce", "phonetic": "/ˌriɪnˈfɔrs/", "pos": "v.", "zh": "強化；加強", "colloc": "reinforce a belief / structure", "syn": "strengthen, bolster"}, "responsive": {"word": "responsive", "phonetic": "/rɪˈspɑnsɪv/", "pos": "adj.", "zh": "反應積極的；靈敏的", "colloc": "be responsive to...", "syn": "reactive, receptive"}, "retain": {"word": "retain", "phonetic": "/rɪˈten/", "pos": "v.", "zh": "保留；記住；維持", "colloc": "retain knowledge / moisture", "syn": "keep, preserve"}, "minimal": {"word": "minimal", "phonetic": "/ˈmɪnəməl/", "pos": "adj.", "zh": "極少的；最低限度的", "colloc": "with minimal effort / light", "syn": "minimum, slight"}, "dramatic": {"word": "dramatic", "phonetic": "/drəˈmætɪk/", "pos": "adj.", "zh": "顯著的；戲劇性的", "colloc": "dramatic benefits / change", "syn": "striking, remarkable"}, "unproductive": {"word": "unproductive", "phonetic": "/ˌʌnprəˈdʌktɪv/", "pos": "adj.", "zh": "沒有生產力的；徒勞的", "colloc": "by no means unproductive", "syn": "fruitless, inefficient"}, "exacerbate": {"word": "exacerbate", "phonetic": "/ɪɡˈzæsɚˌbet/", "pos": "v.", "zh": "使惡化；使加劇", "colloc": "exacerbate the situation", "syn": "worsen, aggravate"}, "perseverance": {"word": "perseverance", "phonetic": "/ˌpɝsəˈvɪrəns/", "pos": "n.", "zh": "毅力；堅持不懈", "colloc": "courage and perseverance", "syn": "persistence, determination"}, "produce": {"word": "produce", "phonetic": "/ˈprɑdus/", "pos": "n.", "zh": "農產品（不可數）", "colloc": "fresh seasonal produce", "syn": "agricultural products"}, "blur": {"word": "blur", "phonetic": "/blɝ/", "pos": "v./n.", "zh": "使模糊；變模糊", "colloc": "memories are blurring", "syn": "fade, cloud"}, "offensive": {"word": "offensive", "phonetic": "/əˈfɛnsɪv/", "pos": "adj.", "zh": "冒犯人的；令人反感的", "colloc": "offensive remarks", "syn": "insulting, rude"}, "draft": {"word": "draft", "phonetic": "/dræft/", "pos": "n./v.", "zh": "草稿；起草；徵兵", "colloc": "the first draft of an essay", "syn": "outline, sketch"}, "vacant": {"word": "vacant", "phonetic": "/ˈvekənt/", "pos": "adj.", "zh": "空置的；無人居住的", "colloc": "left vacant for years", "syn": "empty, unoccupied"}, "enormous": {"word": "enormous", "phonetic": "/ɪˈnɔrməs/", "pos": "adj.", "zh": "巨大的；極大的", "colloc": "enormous courage / impact", "syn": "immense, tremendous"}, "halt": {"word": "halt", "phonetic": "/hɔlt/", "pos": "v./n.", "zh": "中止；停止", "colloc": "projects are halted / come to a halt", "syn": "stop, cease"}, "grace": {"word": "grace", "phonetic": "/ɡres/", "pos": "v./n.", "zh": "蒞臨使增輝；優雅", "colloc": "grace the ceremony with one's presence", "syn": "honor, adorn"}, "verbally": {"word": "verbally", "phonetic": "/ˈvɝbəli/", "pos": "adv.", "zh": "口頭上；言語上", "colloc": "verbally abuse", "syn": "orally"}, "disrupt": {"word": "disrupt", "phonetic": "/dɪsˈrʌpt/", "pos": "v.", "zh": "打亂；中斷；擾亂", "colloc": "disrupt the plan / traffic", "syn": "interrupt, disturb"}, "circulate": {"word": "circulate", "phonetic": "/ˈsɝkjəˌlet/", "pos": "v.", "zh": "流通；循環；傳播", "colloc": "ideas circulate / blood circulation", "syn": "spread, flow"}, "preventive": {"word": "preventive", "phonetic": "/prɪˈvɛntɪv/", "pos": "adj.", "zh": "預防性的", "colloc": "take preventive measures", "syn": "precautionary"}, "therapeutic": {"word": "therapeutic", "phonetic": "/ˌθɛrəˈpjutɪk/", "pos": "adj.", "zh": "有療癒效果的；治療的", "colloc": "be therapeutic for stress", "syn": "healing, soothing"}, "vicariously": {"word": "vicariously", "phonetic": "/vaɪˈkɛriəsli/", "pos": "adv.", "zh": "間接體驗地；感同身受地", "colloc": "learn vicariously", "syn": "indirectly"}, "captivity": {"word": "captivity", "phonetic": "/kæpˈtɪvəti/", "pos": "n.", "zh": "囚禁；圈養狀態", "colloc": "animals in captivity", "syn": "confinement"}, "empathy": {"word": "empathy", "phonetic": "/ˈɛmpəθi/", "pos": "n.", "zh": "同理心；共情", "colloc": "foster empathy", "syn": "compassion, understanding"}, "slender": {"word": "slender", "phonetic": "/ˈslɛndɚ/", "pos": "adj.", "zh": "苗條的；纖細的；微薄的", "colloc": "a slender figure / chance", "syn": "slim, lean"}, "emerge": {"word": "emerge", "phonetic": "/ɪˈmɝdʒ/", "pos": "v.", "zh": "浮現；出現；顯露", "colloc": "emerge from a sea of clouds", "syn": "appear, arise"}, "due": {"word": "due", "phonetic": "/du/", "pos": "adj.", "zh": "預定到達的；到期的", "colloc": "the next bus is due / due to", "syn": "scheduled, expected"}, "humidity": {"word": "humidity", "phonetic": "/hjuˈmɪdəti/", "pos": "n.", "zh": "濕度；潮濕", "colloc": "high humidity", "syn": "moisture, dampness"}, "compulsory": {"word": "compulsory", "phonetic": "/kəmˈpʌlsəri/", "pos": "adj.", "zh": "強制的；義務的", "colloc": "compulsory military service / education", "syn": "mandatory, required"}, "credit": {"word": "credit", "phonetic": "/ˈkrɛdɪt/", "pos": "n./v.", "zh": "功勞；信用；學分；歸功於", "colloc": "take the credit for...", "syn": "praise, recognition"}, "appeal": {"word": "appeal", "phonetic": "/əˈpil/", "pos": "n./v.", "zh": "呼籲；吸引力；上訴", "colloc": "make an appeal for / appeal to", "syn": "plea, attraction"}, "randomly": {"word": "randomly", "phonetic": "/ˈrændəmli/", "pos": "adv.", "zh": "隨機地；任意地", "colloc": "be randomly placed / selected", "syn": "by chance, arbitrarily"}, "prevalent": {"word": "prevalent", "phonetic": "/ˈprɛvələnt/", "pos": "adj.", "zh": "普遍的；盛行的", "colloc": "become increasingly prevalent", "syn": "widespread, common"}, "undermine": {"word": "undermine", "phonetic": "/ˌʌndɚˈmaɪn/", "pos": "v.", "zh": "削弱；逐漸破壞", "colloc": "undermine one's confidence", "syn": "weaken, erode"}, "prioritize": {"word": "prioritize", "phonetic": "/praɪˈɔrəˌtaɪz/", "pos": "v.", "zh": "優先處理；將……列為首要", "colloc": "prioritize public safety", "syn": "put first"}, "proficiency": {"word": "proficiency", "phonetic": "/prəˈfɪʃənsi/", "pos": "n.", "zh": "熟練度；精通（語言能力）", "colloc": "English proficiency", "syn": "competence, mastery"}, "advancement": {"word": "advancement", "phonetic": "/ədˈvænsmənt/", "pos": "n.", "zh": "進步；晉升；發展", "colloc": "technological advancement", "syn": "progress, development"}, "foster": {"word": "foster", "phonetic": "/ˈfɔstɚ/", "pos": "v.", "zh": "培養；促進；收養", "colloc": "foster empathy / innovation", "syn": "cultivate, promote"}, "confine": {"word": "confine", "phonetic": "/kənˈfaɪn/", "pos": "v.", "zh": "限制；囚禁；關押", "colloc": "confine animals / be confined to", "syn": "restrict, imprison"}, "precautionary": {"word": "precautionary", "phonetic": "/prɪˈkɔʃəˌnɛri/", "pos": "adj.", "zh": "預防的；防範未然的", "colloc": "precautionary measure", "syn": "preventive"}, "validation": {"word": "validation", "phonetic": "/ˌvæləˈdeʃən/", "pos": "n.", "zh": "認可；證實", "colloc": "seek validation from peers", "syn": "approval, confirmation"}, "resonate": {"word": "resonate", "phonetic": "/ˈrɛzəˌnet/", "pos": "v.", "zh": "產生共鳴；迴響", "colloc": "resonate with someone", "syn": "echo, strike a chord"}}, "lemmaMap": {"dreads": "dread", "dreaded": "dread", "assaulted": "assault", "assaulting": "assault", "condemned": "condemn", "halted": "halt", "graced": "grace", "blurring": "blur", "blurred": "blur", "emerging": "emerge", "emerged": "emerge", "disrupted": "disrupt", "circulated": "circulate", "retained": "retain", "exacerbated": "exacerbate", "confined": "confine", "confining": "confine", "fostering": "foster", "fostered": "foster", "appeals": "appeal", "credits": "credit", "resonates": "resonate", "undermines": "undermine", "prioritizes": "prioritize", "accommodated": "accommodate", "compensated": "compensate", "anticipated": "anticipate", "reinforced": "reinforce"}};
+
+    const STORAGE_KEYS = {
+      MISTAKES: 'gsat2027_en_mistakes',
+      MISTAKE_META: 'gsat2027_en_mistake_meta',
+      SAVED_VOCAB: 'gsat2027_en_saved_vocab',
+      LEARNED_VOCAB: 'gsat2027_en_learned_vocab',
+      VOCAB_MISTAKES: 'gsat2027_en_vocab_mistakes',
+      DAILY_RECORD: 'gsat2027_en_daily_record',
+      THEME: 'gsat2027_theme'
+    };
+
+    function loadStorage(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+      catch (e) { return fallback; }
+    }
+
+    const state = {
+      activeTab: 'quiz',
+      quizFilter: 'all',
+      currentIndex: 0,
+      answers: {},
+      streak: 0,
+      score: 0,
+      speechRate: 0.95,
+      // Daily 5
+      dailyQuestions: [],
+      dailyAnswers: {},
+      dailyElapsed: 0,
+      dailyTimerId: null,
+      dailyFinished: false,
+      // Tab 2: Practice (cloze | blankfill | discourse | reading)
+      practiceSubTab: 'cloze',
+      clozeIdx: 0,
+      clozeAnswers: {},
+      clozeHighlightPara: null,
+      bfActiveBlank: 21,
+      bfAnswers: {},
+      bfChecked: false,
+      discIdx: 0,
+      discAnswers: {},
+      readIdx: 0,
+      readAnswers: {},
+      readTipId: null,
+      readHighlightPara: null,
+      mixedMultiPicked: [],
+      mixedRevealed: {},
+      // Tab 3: Notebook
+      notebookSubTab: 'vocab',
+      vocabFilter: 'all',
+      vocabSearch: '',
+      vocabPage: 1,
+      vocabPageSize: 10,
+      mistakes: loadStorage(STORAGE_KEYS.MISTAKES, []),
+      mistakeMeta: loadStorage(STORAGE_KEYS.MISTAKE_META, {}),
+      savedVocab: loadStorage(STORAGE_KEYS.SAVED_VOCAB, []),
+      learnedVocab: loadStorage(STORAGE_KEYS.LEARNED_VOCAB, []),
+      vocabMistakes: loadStorage(STORAGE_KEYS.VOCAB_MISTAKES, []),
+      dailyRecord: loadStorage(STORAGE_KEYS.DAILY_RECORD, { lastDate: null, streak: 0, totalRounds: 0 }),
+      vocabGame: { active: false, title: '', words: [], currentIdx: 0, results: [], lastFeedback: null, finished: false },
+      // Tab 4: Writing (translate | essay)
+      writingSubTab: 'translate',
+      trIdx: 0,
+      trPlaced: [],
+      trStatus: null,
+      essayIdx: 0,
+      toastTimer: null
+    };
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MISTAKES, JSON.stringify(state.mistakes));
+        localStorage.setItem(STORAGE_KEYS.MISTAKE_META, JSON.stringify(state.mistakeMeta));
+        localStorage.setItem(STORAGE_KEYS.SAVED_VOCAB, JSON.stringify(state.savedVocab));
+        localStorage.setItem(STORAGE_KEYS.LEARNED_VOCAB, JSON.stringify(state.learnedVocab));
+        localStorage.setItem(STORAGE_KEYS.VOCAB_MISTAKES, JSON.stringify(state.vocabMistakes));
+        localStorage.setItem(STORAGE_KEYS.DAILY_RECORD, JSON.stringify(state.dailyRecord));
+      } catch (e) {}
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function formatTimer(sec) {
+      return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+    }
+
+    function updateCountdown() {
+      const badge = document.getElementById('countdown-badge');
+      if (!badge) return;
+      const target = new Date('2027-01-22T09:00:00+08:00');
+      const diff = Math.ceil((target - new Date()) / 86400000);
+      badge.textContent = diff > 0 ? `⏳ 距離 1/22 學測倒數 ${diff} 天` : '🔥 學測加油！15 級分穩穩到手！';
+    }
+
+    function lookupVocabKey(rawWord) {
+      if (!rawWord) return null;
+      const clean = String(rawWord).toLowerCase().replace(/[^a-z]/g, '');
+      if (!clean) return null;
+      if (APP_DATA.vocabBank[clean]) return clean;
+      if (APP_DATA.lemmaMap[clean] && APP_DATA.vocabBank[APP_DATA.lemmaMap[clean]]) return APP_DATA.lemmaMap[clean];
+      return null;
+    }
+
+    function speakText(text, lang = 'en-US', customRate = null) {
+      try {
+        if (!('speechSynthesis' in window)) return showToast('此瀏覽器不支援語音朗讀', '⚠️');
+        window.speechSynthesis.cancel();
+        const cleaned = String(text || '').replace(/______/g, ' blank ');
+        if (!cleaned.trim()) return;
+        const u = new SpeechSynthesisUtterance(cleaned);
+        u.lang = lang;
+        u.rate = customRate !== null ? customRate : (lang.startsWith('en') ? state.speechRate : 1.02);
+        const voices = window.speechSynthesis.getVoices();
+        if (lang.startsWith('en')) {
+          const v = voices.find(x => x.lang.startsWith('en-US') && (x.name.includes('Samantha') || x.name.includes('Google') || x.name.includes('Ava'))) || voices.find(x => x.lang.startsWith('en-US'));
+          if (v) u.voice = v;
+        } else if (lang.startsWith('zh')) {
+          const v = voices.find(x => x.lang.startsWith('zh-TW')) || voices.find(x => x.lang.startsWith('zh'));
+          if (v) u.voice = v;
+        }
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95;
+      showToast(`語速切換：${state.speechRate === 0.75 ? '🐢 0.75x 慢速清晰' : '🐇 1.0x 標準'}`, '🎚️');
+      renderCurrentTab();
+    }
+
+    function renderClickableText(text) {
+      const tokens = String(text).match(/([A-Za-z]+(?:'[A-Za-z]+)?|______|\n|[^A-Za-z_\n]+)/g) || [];
+      return tokens.map(token => {
+        if (token === '\n') return '<br/>';
+        if (token === '______') return `<span class="inline-block w-14 border-b-2 border-indigo-400 mx-1">&nbsp;</span>`;
+        if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(token)) {
+          const vk = lookupVocabKey(token);
+          const safe = token.replace(/'/g, "\\'");
+          return `<span role="button" onclick="handleWordClick('${safe}')" class="word-btn ${vk ? 'word-vocab hover:bg-indigo-100 dark:hover:bg-indigo-900/50' : 'hover:bg-slate-200/70 dark:hover:bg-slate-700/60'}">${token}</span>`;
+        }
+        return token;
+      }).join('');
+    }
+
+    function handleWordClick(rawWord) {
+      speakText(rawWord, 'en-US');
+      const vk = lookupVocabKey(rawWord);
+      if (vk) openVocabSheet(vk);
+      else showToast(`已發音：${rawWord}`, '🔊');
+    }
+
+    function switchTab(tabName) {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (tabName !== 'quiz') stopDailyTimer();
+      state.activeTab = tabName;
+      ['quiz', 'practice', 'notebook', 'writing'].forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!btn) return;
+        btn.className = t === tabName
+          ? 'relative flex flex-col items-center justify-center py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 transition active:scale-95'
+          : 'relative flex flex-col items-center justify-center py-1 rounded-xl text-slate-400 dark:text-slate-500 transition active:scale-95';
+      });
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function updateMistakeBadge() {
+      const b = document.getElementById('mistake-badge');
+      if (state.mistakes.length > 0) { b.textContent = state.mistakes.length; b.classList.remove('hidden'); }
+      else b.classList.add('hidden');
+    }
+
+    function renderCurrentTab() {
+      updateMistakeBadge();
+      const main = document.getElementById('main-content');
+      if (state.activeTab === 'quiz') renderQuizTab(main);
+      else if (state.activeTab === 'practice') renderPracticeTab(main);
+      else if (state.activeTab === 'notebook') renderNotebookTab(main);
+      else renderWritingTab(main);
+    }
+
+    // =========================================================================
+    // TAB 1: QUIZ (113–115 詞彙真題 + 每日 5 題快閃)
+    // =========================================================================
+    function stopDailyTimer() { if (state.dailyTimerId) { clearInterval(state.dailyTimerId); state.dailyTimerId = null; } }
+    function getActiveAnswers() { return state.quizFilter === 'daily' ? state.dailyAnswers : state.answers; }
+
+    function startDailyFlash() {
+      stopDailyTimer();
+      const shuf = arr => [...arr].sort(() => Math.random() - 0.5);
+      const mPool = shuf(APP_DATA.vocabQuestions.filter(q => state.mistakes.includes(q.id))).slice(0, 2);
+      const picked = new Set(mPool.map(q => q.id));
+      const rest = shuf(APP_DATA.vocabQuestions.filter(q => !picked.has(q.id)));
+      state.dailyQuestions = shuf([...mPool, ...rest.slice(0, 5 - mPool.length)]);
+      state.dailyAnswers = {}; state.dailyElapsed = 0; state.dailyFinished = false;
+      state.quizFilter = 'daily'; state.currentIndex = 0;
+      state.dailyTimerId = setInterval(() => {
+        state.dailyElapsed += 1;
+        const el = document.getElementById('daily-timer-display');
+        if (el) el.textContent = formatTimer(state.dailyElapsed);
+      }, 1000);
+      showToast('⚡ 每日 5 題快閃開始！', '🚀');
+      renderCurrentTab();
+    }
+
+    function finishDailyFlash() {
+      stopDailyTimer();
+      state.dailyFinished = true;
+      const today = getTodayStr();
+      if (state.dailyRecord.lastDate !== today) {
+        state.dailyRecord.streak = (state.dailyRecord.streak || 0) + 1;
+        state.dailyRecord.lastDate = today;
+      }
+      state.dailyRecord.totalRounds = (state.dailyRecord.totalRounds || 0) + 1;
+      saveStorage();
+      renderCurrentTab();
+    }
+
+    function getFilteredQuestions() {
+      const all = APP_DATA.vocabQuestions;
+      if (state.quizFilter === 'daily') return state.dailyQuestions;
+      if (state.quizFilter === 'y115') return all.filter(q => q.year === 115);
+      if (state.quizFilter === 'y114') return all.filter(q => q.year === 114);
+      if (state.quizFilter === 'y113') return all.filter(q => q.year === 113);
+      if (state.quizFilter === 'boss') return all.filter(q => q.level === '魔王');
+      if (state.quizFilter === 'mistakes') return all.filter(q => state.mistakes.includes(q.id));
+      return all;
+    }
+
+    function setQuizFilter(f) {
+      if (f === 'daily') { if (state.dailyQuestions.length === 0 || state.dailyFinished) return startDailyFlash(); }
+      else stopDailyTimer();
+      state.quizFilter = f; state.currentIndex = 0; renderCurrentTab();
+    }
+
+    function renderQuizTab(container) {
+      const list = getFilteredQuestions();
+      const doneToday = state.dailyRecord.lastDate === getTodayStr();
+      const bossCnt = APP_DATA.vocabQuestions.filter(q => q.level === '魔王').length;
+      const pill = (id, label) => `<button onclick="setQuizFilter('${id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold transition ${state.quizFilter === id ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white dark:bg-iosDarkCard text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'}">${label}</button>`;
+      const filterPills = `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        ${pill('daily', `⚡ 每日5題 ${doneToday ? '✓' : ''}`)}
+        ${pill('all', `全部 (${APP_DATA.vocabQuestions.length})`)}
+        ${pill('y115', '115年 (10)')}
+        ${pill('y114', '114年 (10)')}
+        ${pill('y113', '113年 (10)')}
+        ${pill('boss', `🔥 魔王 (${bossCnt})`)}
+        ${pill('mistakes', `🔁 錯題 (${state.mistakes.length})`)}
+      </div>`;
+
+      if (state.quizFilter === 'daily' && state.dailyFinished) {
+        const right = state.dailyQuestions.filter(q => state.dailyAnswers[q.id] === q.answer).length;
+        const acc = Math.round((right / state.dailyQuestions.length) * 100);
+        container.innerHTML = `${filterPills}
+          <section class="animate-pop bg-white dark:bg-iosDarkCard rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm text-center space-y-4">
+            <div class="text-4xl">${acc === 100 ? '🏆' : '⚡'}</div>
+            <h2 class="text-lg font-black">${acc === 100 ? '滿分通關！15 級分實力！' : '完成今日快閃！錯題已存檔'}</h2>
+            <p class="text-xs text-slate-500">連續打卡 ${state.dailyRecord.streak} 天 ・ 累計完成 ${state.dailyRecord.totalRounds} 輪</p>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[11px] font-bold text-emerald-600">答對</div><div class="text-xl font-black text-emerald-700 dark:text-emerald-300">${right}/5</div></div>
+              <div class="p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40"><div class="text-[11px] font-bold text-indigo-600">用時</div><div class="text-xl font-black text-indigo-700 dark:text-indigo-300 tabular-nums">${formatTimer(state.dailyElapsed)}</div></div>
+              <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[11px] font-bold text-rose-600">錯題</div><div class="text-xl font-black text-rose-700 dark:text-rose-300">${5-right}</div></div>
+            </div>
+            <button onclick="startDailyFlash()" class="w-full py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black active:scale-98">⚡ 再刷一輪 5 題</button>
+          </section>`;
+        return;
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `${filterPills}<div class="bg-white dark:bg-iosDarkCard rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-2"><div class="text-4xl">🏆</div><h3 class="font-black">目前沒有錯題！</h3><button onclick="setQuizFilter('all')" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">回全部題庫</button></div>`;
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const activeAns = getActiveAnswers();
+      const picked = activeAns[q.id];
+      const isAnswered = Boolean(picked);
+      const pct = Math.round(((state.currentIndex + 1) / list.length) * 100);
+      const allDailyDone = state.quizFilter === 'daily' && list.every(item => Boolean(state.dailyAnswers[item.id]));
+
+      let stemHTML = renderClickableText(q.stem);
+      if (isAnswered) {
+        const badgeCls = picked === q.answer
+          ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border-emerald-400'
+          : 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 border-rose-400';
+        stemHTML = stemHTML.replace(/<span class="inline-block w-14[^<]+<\/span>/, `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg border-b-2 font-black text-base ${badgeCls}">${q.options[picked]}</span>`);
+      }
+
+      const optsHTML = Object.entries(q.options).map(([k, txt]) => {
+        let cls = 'bg-white dark:bg-iosDarkCard border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        let badge = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (isAnswered) {
+          if (k === q.answer) { cls = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500'; badge = 'bg-emerald-500 text-white'; }
+          else if (k === picked) { cls = 'bg-rose-50 dark:bg-rose-950/40 border-rose-500'; badge = 'bg-rose-500 text-white'; }
+          else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+        }
+        const safeTxt = txt.replace(/'/g, "\\'");
+        return `
+          <div onclick="selectOption('${q.id}','${k}')" class="p-3.5 rounded-2xl border-2 flex items-center justify-between gap-2 cursor-pointer transition active:scale-[0.99] ${cls}">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 ${badge}">${k}</span>
+              <span class="text-[16px] font-bold">${txt}</span>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); speakText('${safeTxt}')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-sm flex items-center justify-center">🔊</button>
+          </div>`;
+      }).join('');
+
+      const safeStem = q.stem.replace(/'/g, "\\'");
+      const levelBadge = q.level === '魔王'
+        ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300">🔥 魔王題</span>'
+        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">⚡ ${q.level}</span>`;
+
+      const statusBar = state.quizFilter === 'daily'
+        ? `<div class="bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-3 flex items-center justify-between text-xs font-extrabold">
+            <span class="text-indigo-700 dark:text-indigo-300">⚡ 每日 5 題快閃（${state.currentIndex+1}/5）</span>
+            <span class="tabular-nums text-indigo-700 dark:text-indigo-200">⏱️ <span id="daily-timer-display">${formatTimer(state.dailyElapsed)}</span></span>
+          </div>`
+        : `<div class="flex items-center justify-between gap-3 px-1">
+            <div class="flex-1 flex items-center gap-2">
+              <div class="flex-1 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${pct}%"></div></div>
+              <span class="text-xs font-bold text-slate-500 tabular-nums">${state.currentIndex+1}/${list.length}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-xs font-extrabold text-amber-700 dark:text-amber-300">🔥 ${state.streak} | ✓ ${state.score}</span>
+          </div>`;
+
+      container.innerHTML = `
+        ${filterPills}
+        ${statusBar}
+        <section class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-200">${q.year}學測 Q${q.number}</span>
+              ${levelBadge}
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleSpeechRate()" class="px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold">${state.speechRate === 0.75 ? '🐢 0.75x' : '🐇 1.0x'}</button>
+              <button onclick="speakText('${safeStem}')" class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold">🔊 朗讀</button>
+            </div>
+          </div>
+          <div class="text-[17px] leading-[1.85] font-semibold text-slate-900 dark:text-slate-100">${stemHTML}</div>
+          <p class="text-[11px] text-slate-400">💡 點任何單字皆可發音；<span class="border-b-2 border-dotted border-indigo-400 font-bold text-slate-700 dark:text-slate-200">虛線字</span>可開啟高頻字彙卡</p>
+          <button onclick="openQuizHintModal('${q.id}', false)" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-extrabold">🕵️‍♂️ 考點提示：${q.tag}</button>
+        </section>
+
+        <section class="space-y-2.5">${optsHTML}</section>
+
+        ${isAnswered ? `
+          <div class="animate-pop rounded-2xl p-4 border ${picked === q.answer ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800'} space-y-2">
+            <div class="text-sm font-black ${picked === q.answer ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+              ${picked === q.answer ? '🎉 答對了！精準掌握學測考點！' : `💡 正解為 (${q.answer}) ${q.options[q.answer]}（已自動收入錯題本）`}
+            </div>
+            <p class="text-xs font-semibold leading-relaxed text-slate-700 dark:text-slate-200">${q.explanation}</p>
+          </div>
+        ` : ''}
+
+        <div class="flex items-center gap-3 pt-1">
+          <button onclick="moveQuestion(-1)" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-2xl bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700 text-sm font-extrabold disabled:opacity-40">← 上一題</button>
+          ${allDailyDone
+            ? `<button onclick="finishDailyFlash()" class="flex-1 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black shadow-md">🏆 查看 5 題快閃結算</button>`
+            : `<button onclick="moveQuestion(1)" class="flex-1 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black shadow-md">${state.currentIndex === list.length - 1 ? '回到第 1 題 ↻' : '下一題 →'}</button>`}
+        </div>
+      `;
+    }
+
+    function selectOption(qId, k) {
+      const activeAns = getActiveAnswers();
+      if (activeAns[qId]) return;
+      const q = APP_DATA.vocabQuestions.find(x => x.id === qId);
+      activeAns[qId] = k;
+      if (k === q.answer) { state.score += 1; state.streak += 1; }
+      else {
+        state.streak = 0;
+        if (!state.mistakes.includes(qId)) state.mistakes.unshift(qId);
+        const prev = state.mistakeMeta[qId] || { count: 0 };
+        state.mistakeMeta[qId] = { count: prev.count + 1, lastWrongAt: getTodayStr() };
+        saveStorage();
+        showToast('已自動記錄至錯題本', '📌');
+      }
+      renderCurrentTab();
+    }
+
+    function moveQuestion(d) {
+      const list = getFilteredQuestions();
+      if (state.currentIndex + d < 0) return;
+      state.currentIndex = (state.currentIndex + d >= list.length) ? 0 : state.currentIndex + d;
+      renderCurrentTab();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function openQuizHintModal(qId, autoExpand) {
+      const q = APP_DATA.vocabQuestions.find(x => x.id === qId);
+      openCenterModal(`
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-xs font-black">🕵️‍♂️ ${q.tag}</span>
+          <button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-bold">✕</button>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold mb-3">🔎 線索：${q.clue}</div>
+        <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-200 mb-3">🚨 陷阱提醒：${q.trap}</div>
+        <button onclick="document.getElementById('q-exp').classList.toggle('hidden')" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-200 text-xs font-black flex justify-between">
+          <span>📖 展開完整解析（防暴雷）</span><span>▼</span>
+        </button>
+        <div id="q-exp" class="${autoExpand ? '' : 'hidden'} mt-2.5 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold leading-relaxed">
+          正解：(${q.answer}) ${q.options[q.answer]}<br/>${q.explanation}
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // TAB 2: PRACTICE (綜合測驗 / 文意選填 / 篇章結構 / 閱讀&混合題)
+    // =========================================================================
+    function renderPracticeTab(container) {
+      const subBtn = (id, label) => `<button onclick="state.practiceSubTab='${id}'; renderCurrentTab();" class="py-2 rounded-xl text-[11px] font-black transition ${state.practiceSubTab === id ? 'bg-white dark:bg-iosDarkCard shadow-xs text-indigo-600 dark:text-indigo-300' : 'text-slate-500'}">${label}</button>`;
+      const subTabs = `<div class="grid grid-cols-4 p-1 gap-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800">${subBtn('cloze','綜合測驗')}${subBtn('blankfill','文意選填')}${subBtn('discourse','篇章結構')}${subBtn('reading','閱讀混合')}</div>`;
+
+      if (state.practiceSubTab === 'cloze') {
+        const c = APP_DATA.clozeSets[state.clozeIdx];
+        const switcher = APP_DATA.clozeSets.map((item, idx) => `<button onclick="state.clozeIdx=${idx}; state.clozeHighlightPara=null; renderCurrentTab();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${idx === state.clozeIdx ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700'}">${item.emoji} ${item.year.slice(0,3)}・${item.title.slice(0,7)}</button>`).join('');
+        const paras = c.paragraphs.map((segs, pIdx) => {
+          const inner = segs.map(seg => {
+            if (seg.b) {
+              const qObj = c.questions.find(q => q.id === seg.b);
+              const pk = state.clozeAnswers[seg.b];
+              if (pk) {
+                const ok = pk === qObj.answer;
+                return `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg border-b-2 text-xs font-black ${ok ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-500' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border-rose-500'}">(${seg.n}) ${qObj.options[pk]}</span>`;
+              }
+              return `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-200 font-black text-xs">___(${seg.n})___</span>`;
+            }
+            return renderClickableText(seg.t);
+          }).join('');
+          return `<div class="${state.clozeHighlightPara === pIdx ? 'clue-highlight' : ''}"><p class="text-[15.5px] leading-[1.85] font-medium">${inner}</p></div>`;
+        }).join('');
+
+        const qCards = c.questions.map(q => {
+          const pk = state.clozeAnswers[q.id];
+          const opts = Object.entries(q.options).map(([k, txt]) => {
+            let cls = 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700';
+            if (pk) {
+              if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500';
+              else if (k === pk) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500';
+              else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+            }
+            return `<button onclick="if(!state.clozeAnswers['${q.id}']){state.clozeAnswers['${q.id}']='${k}'; state.clozeHighlightPara=${q.p}; renderCurrentTab();}" class="w-full p-2.5 rounded-xl border-2 text-left text-sm font-bold flex items-center gap-2 ${cls}"><span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 flex items-center justify-center text-xs font-black shrink-0">${k}</span><span>${txt}</span></button>`;
+          }).join('');
+          return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between"><span class="text-sm font-black text-indigo-600 dark:text-indigo-300">第 ${q.n} 題</span><span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">${q.tag}</span></div>
+            <div class="grid grid-cols-2 gap-2">${opts}</div>
+            ${pk ? `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold leading-relaxed">${pk === q.answer ? '✅ 答對！' : `💡 正解 (${q.answer})！`} ${q.exp}</div>` : ''}
+          </div>`;
+        }).join('');
+
+        container.innerHTML = `${subTabs}<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[11px] font-extrabold">${c.year}</span>
+            <h3 class="text-base font-black">${c.emoji} ${c.title}</h3>
+            <div class="space-y-3">${paras}</div>
+          </article>
+          <div class="space-y-3">${qCards}</div>`;
+      } else if (state.practiceSubTab === 'blankfill') {
+        const bf = APP_DATA.blankFill;
+        const usedKeys = Object.values(state.bfAnswers);
+        const paras = bf.paragraphs.map(segs => `<p class="text-[15.5px] leading-[1.9] font-medium">${segs.map(seg => {
+          if (seg.n) {
+            const pk = state.bfAnswers[seg.n];
+            const isAct = state.bfActiveBlank === seg.n;
+            const info = bf.answers[String(seg.n)];
+            let cls = isAct ? 'bg-indigo-600 text-white ring-2 ring-indigo-300' : 'bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-200';
+            if (state.bfChecked) {
+              cls = pk === info.ans ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+            }
+            const wordObj = pk ? bf.wordBank.find(w => w.k === pk) : null;
+            return `<button onclick="state.bfActiveBlank=${seg.n}; renderCurrentTab();" class="inline-block px-2 py-0.5 mx-0.5 rounded-lg text-xs font-black transition ${cls}">(${seg.n}) ${wordObj ? wordObj.w : '___'}</button>`;
+          }
+          return renderClickableText(seg.t);
+        }).join('')}</p>`).join('');
+
+        const bankHTML = bf.wordBank.map(item => {
+          const isUsed = usedKeys.includes(item.k);
+          return `<button onclick="pickBlankWord('${item.k}')" class="p-2 rounded-xl border text-left transition active:scale-95 ${isUsed ? 'bg-slate-100 dark:bg-slate-800/50 border-dashed border-slate-300 dark:border-slate-700 opacity-50 line-through' : 'bg-white dark:bg-iosDarkCard border-indigo-200 dark:border-indigo-800 hover:border-indigo-500'}">
+            <div class="text-xs font-black text-indigo-600 dark:text-indigo-300">(${item.k}) ${item.w}</div>
+            <div class="text-[10px] text-slate-400">${item.pos} ${state.bfChecked ? item.zh : ''}</div>
+          </button>`;
+        }).join('');
+
+        let reviewHTML = '';
+        if (state.bfChecked) {
+          const rightCnt = Object.keys(bf.answers).filter(n => state.bfAnswers[n] === bf.answers[n].ans).length;
+          reviewHTML = `<div class="bg-white dark:bg-iosDarkCard rounded-3xl p-4 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="text-sm font-black text-indigo-600 dark:text-indigo-300">🏆 批改結果：答對 ${rightCnt} / 10 題</div>
+            ${Object.entries(bf.answers).map(([n, info]) => {
+              const pk = state.bfAnswers[n];
+              const ok = pk === info.ans;
+              const ansW = bf.wordBank.find(w => w.k === info.ans).w;
+              return `<div class="p-2.5 rounded-xl text-xs ${ok ? 'bg-emerald-50 dark:bg-emerald-950/40' : 'bg-rose-50 dark:bg-rose-950/40'}">
+                <strong>(${n}) ${ok ? '✓' : '✕'} 正解 (${info.ans}) ${ansW} [${info.pos}]</strong> — ${info.exp}
+              </div>`;
+            }).join('')}
+          </div>`;
+        }
+
+        container.innerHTML = `${subTabs}
+          <article class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[11px] font-extrabold">${bf.year}</span><span class="text-[11px] font-bold text-indigo-600">目前選取：(${state.bfActiveBlank})</span></div>
+            <h3 class="text-base font-black">💤 ${bf.title}</h3>
+            <div class="space-y-3">${paras}</div>
+          </article>
+          <section class="bg-white dark:bg-iosDarkCard rounded-3xl p-4 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black">🎯 點選單字填入空格 (${state.bfActiveBlank})（已填 ${usedKeys.length}/10）</span>
+              <button onclick="state.bfAnswers={}; state.bfChecked=false; state.bfActiveBlank=21; renderCurrentTab();" class="text-[11px] font-bold text-slate-400">🔄 重設</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">${bankHTML}</div>
+            <button onclick="state.bfChecked=true; renderCurrentTab();" class="w-full py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black">✨ 交卷批改文意選填</button>
+          </section>
+          ${reviewHTML}`;
+      } else if (state.practiceSubTab === 'discourse') {
+        const d = APP_DATA.discourseSets[state.discIdx];
+        const switcher = APP_DATA.discourseSets.map((item, idx) => `<button onclick="state.discIdx=${idx}; renderCurrentTab();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${idx === state.discIdx ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700'}">${item.emoji} ${item.year.slice(0,3)}・${item.title.slice(0,8)}</button>`).join('');
+        const paras = d.paragraphs.map(segs => `<p class="text-[15.5px] leading-[1.85] font-medium">${segs.map(seg => {
+          if (seg.b) {
+            const pk = state.discAnswers[`${d.id}_${seg.b}`];
+            const ans = d.answers[String(seg.b)].ans;
+            if (pk) {
+              const ok = pk === ans;
+              return `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg font-black text-xs ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">[${seg.b}: (${pk})]</span>`;
+            }
+            return `<span class="inline-block px-2.5 py-0.5 mx-0.5 rounded-lg bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 font-black text-xs">___(${seg.b})___</span>`;
+          }
+          return renderClickableText(seg.t);
+        }).join('')}</p>`).join('');
+
+        const optList = Object.entries(d.options).map(([k, txt]) => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"><strong class="text-indigo-600 dark:text-indigo-300">(${k})</strong> ${txt}</div>`).join('');
+        const qCards = Object.entries(d.answers).map(([num, info]) => {
+          const key = `${d.id}_${num}`;
+          const pk = state.discAnswers[key];
+          const btns = Object.keys(d.options).map(optK => {
+            let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
+            if (pk) {
+              if (optK === info.ans) cls = 'bg-emerald-500 text-white';
+              else if (optK === pk) cls = 'bg-rose-500 text-white';
+            }
+            return `<button onclick="if(!state.discAnswers['${key}']){state.discAnswers['${key}']='${optK}'; renderCurrentTab();}" class="flex-1 py-2 rounded-xl text-xs font-black ${cls}">${optK}</button>`;
+          }).join('');
+          return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="text-sm font-black">空格 (${num}) 應填入：</div>
+            <div class="flex gap-1.5">${btns}</div>
+            ${pk ? `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold">${pk === info.ans ? '✅ 正確！' : `💡 正解 (${info.ans})！`} ${info.exp}</div>` : ''}
+          </div>`;
+        }).join('');
+
+        container.innerHTML = `${subTabs}<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[11px] font-extrabold">${d.year}</span>
+            <h3 class="text-base font-black">${d.emoji} ${d.title}</h3>
+            <div class="space-y-3">${paras}</div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700"><div class="text-xs font-black text-slate-500">📌 選項句子：</div>${optList}</div>
+          </article>
+          <div class="space-y-2.5">${qCards}</div>`;
+      } else {
+        const r = APP_DATA.readingSets[state.readIdx];
+        const switcher = APP_DATA.readingSets.map((item, idx) => `<button onclick="state.readIdx=${idx}; state.readHighlightPara=null; state.readTipId=null; renderCurrentTab();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${idx === state.readIdx ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700'}">${item.emoji} ${item.isMixed ? '混合題' : item.year.slice(0,3)}・${item.title.slice(0,6)}</button>`).join('');
+        const paras = r.paragraphs.map((p, idx) => `<div id="read-p-${idx}" class="${state.readHighlightPara === idx ? 'clue-highlight' : ''}"><p class="text-[15px] leading-[1.85] font-medium whitespace-pre-line">${renderClickableText(p)}</p></div>`).join('');
+
+        let qHTML = '';
+        if (r.isMixed) {
+          qHTML = r.mixedItems.map(m => {
+            const rev = Boolean(state.mixedRevealed[m.id]);
+            if (m.type === 'multi') {
+              const btns = m.options.map(ch => {
+                const sel = state.mixedMultiPicked.includes(ch);
+                let cls = sel ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800';
+                if (rev) {
+                  if (m.answer.includes(ch)) cls = 'bg-emerald-500 text-white';
+                  else if (sel) cls = 'bg-rose-500 text-white';
+                }
+                return `<button onclick="toggleMixedMulti('${ch}')" class="py-2 rounded-xl text-xs font-black ${cls}">${ch}</button>`;
+              }).join('');
+              return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div class="text-xs font-black text-indigo-600 dark:text-indigo-300">${m.label}</div>
+                <p class="text-sm font-bold">${m.prompt}</p>
+                <div class="grid grid-cols-5 gap-1.5">${btns}</div>
+                <button onclick="state.mixedRevealed['${m.id}']=true; renderCurrentTab();" class="w-full py-2 rounded-xl bg-indigo-600 text-white text-xs font-black">核對多選答案（正解：${rev ? m.answer.join('') : '點擊查看'}）</button>
+                ${rev ? `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold">✅ 正解：${m.answer.join(', ')}<br/>💡 ${m.tip}</div>` : ''}
+              </div>`;
+            }
+            return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="text-xs font-black text-indigo-600 dark:text-indigo-300">${m.label}</div>
+              <p class="text-sm font-semibold leading-relaxed">${m.prompt}</p>
+              <input type="text" placeholder="可先在此試打你的答案..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+              <button onclick="state.mixedRevealed['${m.id}']=!state.mixedRevealed['${m.id}']; renderCurrentTab();" class="w-full py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-black">${rev ? '收合參考答案' : '👀 查看大考參考答案與解題技巧'}</button>
+              ${rev ? `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-semibold space-y-1"><div><strong>參考答案：</strong>${m.answerText}</div><div>💡 ${m.tip}</div></div>` : ''}
+            </div>`;
+          }).join('');
+        } else {
+          qHTML = r.questions.map(q => {
+            const pk = state.readAnswers[q.id];
+            const tipOpen = state.readTipId === q.id;
+            const opts = Object.entries(q.options).map(([k, txt]) => {
+              let cls = 'bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700';
+              if (pk) {
+                if (k === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500';
+                else if (k === pk) cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500';
+                else cls = 'opacity-50 border-slate-200 dark:border-slate-800';
+              }
+              return `<button onclick="if(!state.readAnswers['${q.id}']){state.readAnswers['${q.id}']='${k}'; renderCurrentTab();}" class="w-full p-2.5 rounded-xl border-2 text-left text-sm font-bold flex items-center gap-2 ${cls}"><span class="w-6 h-6 rounded-lg bg-white dark:bg-slate-800 flex items-center justify-center text-xs font-black shrink-0">${k}</span><span>${txt}</span></button>`;
+            }).join('');
+            return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <h4 class="text-sm font-black">${q.stem}</h4>
+              <div class="space-y-1.5">${opts}</div>
+              <button onclick="state.readTipId=(state.readTipId==='${q.id}'?null:'${q.id}'); state.readHighlightPara=(state.readTipId?${q.para}:null); renderCurrentTab();" class="w-full py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 text-xs font-black">🎯 ${tipOpen ? '收合技巧（已高亮第 '+(q.para+1)+' 段）' : '解題技巧＋高亮線索段落'}</button>
+              ${tipOpen ? `<div class="p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 text-xs font-bold leading-relaxed">${q.tip}</div>` : ''}
+              ${pk ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs font-semibold">${pk === q.answer ? '✅ 答對！' : `💡 正解 (${q.answer})！`} ${q.exp}</div>` : ''}
+            </div>`;
+          }).join('');
+        }
+
+        container.innerHTML = `${subTabs}<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <article class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[11px] font-extrabold">${r.year}</span>
+            <h3 class="text-base font-black">${r.emoji} ${r.title}</h3>
+            <div class="space-y-3">${paras}</div>
+          </article>
+          <div class="space-y-3">${qHTML}</div>`;
+      }
+    }
+
+    function pickBlankWord(k) {
+      if (state.bfChecked) return;
+      for (const n of Object.keys(state.bfAnswers)) {
+        if (state.bfAnswers[n] === k) delete state.bfAnswers[n];
+      }
+      state.bfAnswers[state.bfActiveBlank] = k;
+      // Auto advance to next empty blank
+      for (let i = 21; i <= 30; i++) {
+        if (!state.bfAnswers[i]) { state.bfActiveBlank = i; break; }
+      }
+      renderCurrentTab();
+    }
+
+    function toggleMixedMulti(ch) {
+      if (state.mixedRevealed['M114_49']) return;
+      if (state.mixedMultiPicked.includes(ch)) state.mixedMultiPicked = state.mixedMultiPicked.filter(x => x !== ch);
+      else state.mixedMultiPicked.push(ch);
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // TAB 3: VOCAB & MISTAKES (高頻單字庫 10字/頁 + 中文輸入測驗 + 錯題本)
+    // =========================================================================
+    function getFilteredVocabList() {
+      let list = Object.values(APP_DATA.vocabBank);
+      if (state.vocabFilter === 'review') list = list.filter(v => state.learnedVocab.includes(v.word));
+      else if (state.vocabFilter === 'vocabMistakes') list = state.vocabMistakes.map(k => APP_DATA.vocabBank[k]).filter(Boolean);
+      else if (state.vocabFilter === 'unlearned') list = list.filter(v => !state.learnedVocab.includes(v.word));
+      else if (state.vocabFilter === 'saved') list = state.savedVocab.map(k => APP_DATA.vocabBank[k]).filter(Boolean);
+      if (state.vocabSearch.trim()) {
+        const kw = state.vocabSearch.trim().toLowerCase();
+        list = list.filter(v => v.word.toLowerCase().includes(kw) || v.zh.includes(kw) || v.colloc.toLowerCase().includes(kw));
+      }
+      return list;
+    }
+
+    function toggleLearnedVocab(word, reopenSheet = false) {
+      const was = state.learnedVocab.includes(word);
+      if (was) state.learnedVocab = state.learnedVocab.filter(x => x !== word);
+      else state.learnedVocab.unshift(word);
+      saveStorage();
+      showToast(was ? '已移回尚未學習' : '已標記熟記，收入複習區 🎉', was ? '🌱' : '✅');
+      if (reopenSheet) openVocabSheet(word);
+      if (state.activeTab === 'notebook') renderCurrentTab();
+    }
+
+    function startVocabGame(words, title) {
+      if (!words || words.length === 0) return showToast('目前沒有可測驗的單字', '🐾');
+      const shuf = [...words].sort(() => Math.random() - 0.5);
+      state.vocabGame = { active: true, title, words: shuf, currentIdx: 0, results: [], lastFeedback: null, finished: false };
+      renderCurrentTab();
+      setTimeout(() => { speakText(shuf[0].word); const el = document.getElementById('vg-input'); if (el) el.focus(); }, 180);
+    }
+
+    function submitVocabGame(skip = false) {
+      const g = state.vocabGame;
+      if (!g.active || g.finished || g.lastFeedback) return;
+      const w = g.words[g.currentIdx];
+      const inp = document.getElementById('vg-input');
+      const txt = skip ? '' : (inp ? inp.value.trim() : '');
+      if (!skip && !txt) return showToast('請輸入中文意思或點跳過', '✏️');
+      const clean = s => s.replace(/[（(][^）)]*[）)]/g, '').replace(/[；;、,，。！？\s]/g, '').replace(/[的地得]$/, '');
+      const cIn = clean(txt);
+      const parts = w.zh.replace(/（[^）]*）/g, '').split(/[；;、,，/]/).map(clean).filter(Boolean);
+      const ok = !skip && cIn.length > 0 && parts.some(p => p === cIn || (cIn.length >= 2 && (p.includes(cIn) || cIn.includes(p))));
+      g.results.push({ word: w.word, userInput: txt || '（跳過）', isCorrect: ok, zh: `${w.pos} ${w.zh}` });
+      g.lastFeedback = { isCorrect: ok, userInput: txt || '（跳過）', zh: `${w.pos} ${w.zh}` };
+      if (!ok && !state.vocabMistakes.includes(w.word)) { state.vocabMistakes.unshift(w.word); saveStorage(); }
+      renderCurrentTab();
+    }
+
+    function renderNotebookTab(container) {
+      const allV = Object.values(APP_DATA.vocabBank);
+      const learnedCnt = allV.filter(v => state.learnedVocab.includes(v.word)).length;
+      const subTabs = `<div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800">
+        <button onclick="state.notebookSubTab='vocab'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black ${state.notebookSubTab === 'vocab' ? 'bg-white dark:bg-iosDarkCard text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500'}">🐾 核心單字 (${learnedCnt}/${allV.length})</button>
+        <button onclick="state.notebookSubTab='mistakes'; state.vocabGame.active=false; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black ${state.notebookSubTab === 'mistakes' ? 'bg-white dark:bg-iosDarkCard text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500'}">🔁 題目錯題 (${state.mistakes.length})</button>
+      </div>`;
+
+      if (state.notebookSubTab === 'mistakes') {
+        if (state.mistakes.length === 0) {
+          container.innerHTML = `${subTabs}<div class="bg-white dark:bg-iosDarkCard rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800"><div class="text-4xl mb-2">✨</div><h3 class="font-black">題目錯題本目前是空的！</h3></div>`;
+          return;
+        }
+        const cards = state.mistakes.map(id => {
+          const q = APP_DATA.vocabQuestions.find(x => x.id === id);
+          if (!q) return '';
+          const meta = state.mistakeMeta[id];
+          return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex justify-between text-xs font-extrabold text-indigo-600 dark:text-indigo-300"><span>${q.year}學測 Q${q.number} ・ ${q.tag}</span>${meta ? `<span class="text-rose-500">錯 ${meta.count} 次</span>` : ''}</div>
+            <p class="text-sm font-semibold">${q.stem}</p>
+            <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1.5 rounded-xl">正解：(${q.answer}) ${q.options[q.answer]}</div>
+            <div class="flex gap-2">
+              <button onclick="delete state.answers['${q.id}']; state.quizFilter='all'; state.currentIndex=APP_DATA.vocabQuestions.findIndex(x=>x.id==='${q.id}'); switchTab('quiz');" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">立即重練</button>
+              <button onclick="state.mistakes=state.mistakes.filter(x=>x!=='${q.id}'); saveStorage(); renderCurrentTab();" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">✓ 移除</button>
+            </div>
+          </div>`;
+        }).join('');
+        container.innerHTML = `${subTabs}<div class="space-y-3">${cards}</div>`;
+        return;
+      }
+
+      if (state.vocabGame.active) {
+        const g = state.vocabGame;
+        if (g.finished) {
+          const okCnt = g.results.filter(r => r.isCorrect).length;
+          container.innerHTML = `${subTabs}<section class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 text-center space-y-4">
+            <div class="text-4xl">${okCnt === g.words.length ? '🏆' : '🎮'}</div>
+            <h3 class="text-lg font-black">${g.title}：答對 ${okCnt}/${g.words.length}</h3>
+            <div class="space-y-2 text-left">${g.results.filter(r => !r.isCorrect).map(r => `<div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-xs font-bold">${r.word} → ${r.zh}</div>`).join('') || '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-xs font-bold text-center">全對通關！</div>'}</div>
+            <button onclick="state.vocabGame.active=false; renderCurrentTab();" class="w-full py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black">← 返回單字列表</button>
+          </section>`;
+          return;
+        }
+        const w = g.words[g.currentIdx];
+        container.innerHTML = `${subTabs}<section class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex justify-between items-center text-xs font-black"><span class="text-indigo-600">🎮 ${g.title} (${g.currentIdx+1}/${g.words.length})</span><button onclick="state.vocabGame.active=false; renderCurrentTab();" class="text-slate-400">✕ 離開</button></div>
+          <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-center space-y-1.5">
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-300">${w.pos}</span>
+            <div class="text-3xl font-black">${w.word}</div>
+            <div class="text-xs font-mono text-slate-400">${w.phonetic}</div>
+            <button onclick="speakText('${w.word}')" class="mt-1 px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">🔊 發音</button>
+          </div>
+          ${!g.lastFeedback ? `
+            <input id="vg-input" type="text" onkeydown="if(event.key==='Enter') submitVocabGame(false);" placeholder="輸入中文意思..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold" />
+            <div class="flex gap-2">
+              <button onclick="submitVocabGame(true)" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">看答案</button>
+              <button onclick="submitVocabGame(false)" class="flex-1 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-black">驗證答案</button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-2xl ${g.lastFeedback.isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/40' : 'bg-rose-50 dark:bg-rose-950/40'} space-y-2">
+              <div class="text-sm font-black">${g.lastFeedback.isCorrect ? '🎉 答對了！' : '😅 答錯了（已記單字錯題區）'}</div>
+              <div class="text-xs font-bold">正解：${g.lastFeedback.zh}</div>
+              <button onclick="if(state.vocabGame.currentIdx+1>=state.vocabGame.words.length){state.vocabGame.finished=true;}else{state.vocabGame.currentIdx++; state.vocabGame.lastFeedback=null; setTimeout(()=>speakText(state.vocabGame.words[state.vocabGame.currentIdx].word),150);} renderCurrentTab();" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-black">下一題 →</button>
+            </div>
+          `}
+        </section>`;
+        return;
+      }
+
+      const list = getFilteredVocabList();
+      const totalPages = Math.max(1, Math.ceil(list.length / state.vocabPageSize));
+      if (state.vocabPage > totalPages) state.vocabPage = totalPages;
+      const start = (state.vocabPage - 1) * state.vocabPageSize;
+      const pageItems = list.slice(start, start + state.vocabPageSize);
+      const pct = Math.round((learnedCnt / allV.length) * 100);
+
+      const fBtn = (id, label) => `<button onclick="state.vocabFilter='${id}'; state.vocabPage=1; renderCurrentTab();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${state.vocabFilter === id ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700'}">${label}</button>`;
+      const cards = pageItems.map((v, i) => {
+        const isL = state.learnedVocab.includes(v.word);
+        return `<div class="bg-white dark:bg-iosDarkCard rounded-2xl p-4 border ${isL ? 'border-emerald-400' : 'border-slate-200 dark:border-slate-800'} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2"><span class="text-xs font-black text-indigo-600">${start+i+1}.</span><span class="text-lg font-black">${v.word}</span><span class="text-xs font-mono text-slate-400">${v.phonetic}</span></div>
+            <div class="flex gap-1.5">
+              <button onclick="speakText('${v.word}')" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-xs">🔊</button>
+              <button onclick="toggleLearnedVocab('${v.word}')" class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isL ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${isL ? '✓ 熟記' : '○ 學會'}</button>
+            </div>
+          </div>
+          <div class="text-xs font-bold text-slate-700 dark:text-slate-200"><span class="text-indigo-600 dark:text-indigo-300">${v.pos}</span> ${v.zh}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">📌 搭配：<strong>${v.colloc}</strong> ｜ 同義：${v.syn}</div>
+        </div>`;
+      }).join('');
+
+      container.innerHTML = `${subTabs}
+        <section class="bg-white dark:bg-iosDarkCard rounded-3xl p-4 border border-slate-200 dark:border-slate-800 space-y-3">
+          <div class="flex justify-between text-xs font-black"><span>113–115 學測高頻核心字</span><span class="text-emerald-600">完成 ${pct}%</span></div>
+          <div class="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full transition-all" style="width:${pct}%"></div></div>
+          <input id="vocab-search-input" type="text" value="${state.vocabSearch}" oninput="state.vocabSearch=this.value; state.vocabPage=1; renderCurrentTab(); const el=document.getElementById('vocab-search-input'); el.focus(); el.setSelectionRange(el.value.length,el.value.length);" placeholder="🔍 搜尋英文、中文或搭配詞..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+        </section>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${fBtn('all', `全部 (${allV.length})`)}
+          ${fBtn('unlearned', `未學 (${allV.length - learnedCnt})`)}
+          ${fBtn('review', `複習區 (${learnedCnt})`)}
+          ${fBtn('vocabMistakes', `單字錯題 (${state.vocabMistakes.length})`)}
+          ${fBtn('saved', `⭐ 收藏 (${state.savedVocab.length})`)}
+        </div>
+        <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-800 text-xs font-bold">
+          <span>第 ${state.vocabPage}/${totalPages} 頁（每頁 10 字）</span>
+          <button onclick="startVocabGame(getFilteredVocabList().slice(${start},${start+state.vocabPageSize}), '第 ${state.vocabPage} 頁單字測驗')" class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-[11px] font-black">🎮 測驗本頁</button>
+        </div>
+        <div class="space-y-2.5">${cards || '<div class="p-6 text-center text-xs text-slate-400">沒有符合的單字</div>'}</div>
+        <div class="flex justify-between items-center pt-1">
+          <button onclick="if(state.vocabPage>1){state.vocabPage--; renderCurrentTab(); document.getElementById('main-content').scrollTop=0;}" ${state.vocabPage<=1?'disabled':''} class="px-4 py-2 rounded-xl bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700 text-xs font-black disabled:opacity-40">← 上一頁</button>
+          <span class="text-xs font-bold text-slate-500">${state.vocabPage} / ${totalPages}</span>
+          <button onclick="if(state.vocabPage<${totalPages}){state.vocabPage++; renderCurrentTab(); document.getElementById('main-content').scrollTop=0;}" ${state.vocabPage>=totalPages?'disabled':''} class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black disabled:opacity-40">下一頁 →</button>
+        </div>`;
+    }
+
+    // =========================================================================
+    // TAB 4: WRITING (中譯英積木 6 句 + 英文作文模板 3 題)
+    // =========================================================================
+    function renderWritingTab(container) {
+      const subTabs = `<div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800">
+        <button onclick="state.writingSubTab='translate'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black ${state.writingSubTab === 'translate' ? 'bg-white dark:bg-iosDarkCard text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500'}">🧩 中譯英積木 (8分)</button>
+        <button onclick="state.writingSubTab='essay'; renderCurrentTab();" class="py-2 rounded-xl text-xs font-black ${state.writingSubTab === 'essay' ? 'bg-white dark:bg-iosDarkCard text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500'}">📝 英文作文模板 (20分)</button>
+      </div>`;
+
+      if (state.writingSubTab === 'translate') {
+        const tr = APP_DATA.translations[state.trIdx];
+        const placed = state.trPlaced.length === 0
+          ? '<span class="text-xs text-slate-400 font-bold">👆 點選下方片語積木，組出高分中譯英句子</span>'
+          : state.trPlaced.map((idx, pos) => `<button onclick="state.trPlaced.splice(${pos},1); state.trStatus=null; renderCurrentTab();" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">${tr.scrambled[idx]}</button>`).join('');
+        const bank = tr.scrambled.map((chunk, idx) => {
+          const used = state.trPlaced.includes(idx);
+          return `<button onclick="if(!state.trPlaced.includes(${idx})){state.trPlaced.push(${idx}); state.trStatus=null; speakText('${chunk.replace(/'/g,"\\'")}'); renderCurrentTab();}" ${used?'disabled':''} class="px-3 py-2 rounded-xl border-2 text-xs font-bold transition ${used ? 'opacity-25 border-dashed' : 'bg-white dark:bg-iosDarkCard border-indigo-200 dark:border-indigo-800'}">${chunk}</button>`;
+        }).join('');
+
+        const fullAns = tr.blocks.join(' ').replace(/'/g, "\\'");
+        container.innerHTML = `${subTabs}
+          <section class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-xs font-black">${tr.year} (${state.trIdx+1}/${APP_DATA.translations.length})</span>
+              <button onclick="showToast('${tr.hint.replace(/'/g,'')}','💡')" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold">💡 提示</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[15px] font-black leading-relaxed">${tr.zh}</div>
+            <div class="min-h-[76px] p-3 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-700 flex flex-wrap gap-2 items-center">${placed}</div>
+            <div class="flex flex-wrap gap-2">${bank}</div>
+            ${state.trStatus === 'correct' ? `<div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 text-xs space-y-1.5"><div class="flex justify-between items-center font-black text-emerald-700 dark:text-emerald-300"><span>🎉 完全正確！滿分譯文！</span><button onclick="speakText('${fullAns}')" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white">🔊 朗讀</button></div><div class="font-bold">${tr.blocks.join(' ')}</div><div class="text-slate-600 dark:text-slate-300">📌 評分重點：${tr.keyPoints}</div></div>` : ''}
+            ${state.trStatus === 'wrong' ? `<div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-xs font-bold text-rose-700 dark:text-rose-200">順序還差一點！提示：${tr.hint}</div>` : ''}
+            <div class="flex gap-2">
+              <button onclick="state.trPlaced=[]; state.trStatus=null; renderCurrentTab();" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">🔄 重排</button>
+              <button onclick="checkTranslation()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-black">✨ 檢查譯文</button>
+            </div>
+          </section>
+          <div class="flex justify-between">
+            <button onclick="if(state.trIdx>0){state.trIdx--; state.trPlaced=[]; state.trStatus=null; renderCurrentTab();}" ${state.trIdx===0?'disabled':''} class="px-4 py-2 rounded-xl bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700 text-xs font-black disabled:opacity-40">← 上一句</button>
+            <button onclick="if(state.trIdx<${APP_DATA.translations.length-1}){state.trIdx++; state.trPlaced=[]; state.trStatus=null; renderCurrentTab();}" ${state.trIdx>=APP_DATA.translations.length-1?'disabled':''} class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black disabled:opacity-40">下一句 →</button>
+          </div>`;
+      } else {
+        const es = APP_DATA.essays[state.essayIdx];
+        const switcher = APP_DATA.essays.map((item, idx) => `<button onclick="state.essayIdx=${idx}; renderCurrentTab();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold ${idx === state.essayIdx ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-iosDarkCard border border-slate-200 dark:border-slate-700'}">${item.year.slice(0,3)}年・${item.title.slice(0,6)}</button>`).join('');
+        const upHTML = es.upgrades.map(u => `<div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs flex flex-col gap-0.5"><span class="text-slate-400 line-through">${u.basic}</span><span class="font-black text-indigo-600 dark:text-indigo-300">✨ ${u.high}</span></div>`).join('');
+        container.innerHTML = `${subTabs}<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">${switcher}</div>
+          <section class="bg-white dark:bg-iosDarkCard rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[11px] font-extrabold">${es.year}</span>
+            <h3 class="text-base font-black">${es.title}</h3>
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl">${es.prompt}</p>
+            <div class="space-y-2.5">
+              <div class="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-1.5">
+                <div class="flex justify-between items-center text-xs font-black text-indigo-700 dark:text-indigo-300"><span>第一段：破題與現象描述</span><button onclick="speakText('${es.p1.replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px]">🔊 跟讀</button></div>
+                <p class="text-xs leading-relaxed font-medium">${renderClickableText(es.p1)}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 space-y-1.5">
+                <div class="flex justify-between items-center text-xs font-black text-sky-700 dark:text-sky-300"><span>第二段：原因分析與個人觀點</span><button onclick="speakText('${es.p2.replace(/'/g,"\\'")}')" class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px]">🔊 跟讀</button></div>
+                <p class="text-xs leading-relaxed font-medium">${renderClickableText(es.p2)}</p>
+              </div>
+            </div>
+            <div class="space-y-2"><div class="text-xs font-black">🚀 15 級分亮點替換字：</div><div class="grid grid-cols-1 gap-2">${upHTML}</div></div>
+          </section>`;
+      }
+    }
+
+    function checkTranslation() {
+      const tr = APP_DATA.translations[state.trIdx];
+      if (state.trPlaced.length < tr.blocks.length) return showToast('還有積木還沒放上去喔！', '🧩');
+      const attempt = state.trPlaced.map(i => tr.scrambled[i]).join(' ');
+      const target = tr.blocks.join(' ');
+      if (attempt === target) { state.trStatus = 'correct'; speakText(target); }
+      else state.trStatus = 'wrong';
+      renderCurrentTab();
+    }
+
+    // =========================================================================
+    // MODALS, VOCAB SHEET, THEME & DOWNLOAD
+    // =========================================================================
+    function openVocabSheet(vk) {
+      const v = APP_DATA.vocabBank[vk];
+      if (!v) return;
+      const isL = state.learnedVocab.includes(vk);
+      const isS = state.savedVocab.includes(vk);
+      document.getElementById('vocab-sheet-content').innerHTML = `
+        <div class="flex justify-between items-start gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-2xl font-black">${v.word}</h3>
+              <button onclick="speakText('${v.word}')" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">🔊 發音</button>
+              <button onclick="toggleLearnedVocab('${vk}', true)" class="px-3 py-1 rounded-full text-xs font-bold ${isL ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${isL ? '✓ 已熟記' : '○ 標記熟記'}</button>
+              <button onclick="if(state.savedVocab.includes('${vk}')){state.savedVocab=state.savedVocab.filter(x=>x!=='${vk}');}else{state.savedVocab.unshift('${vk}');} saveStorage(); openVocabSheet('${vk}');" class="px-3 py-1 rounded-full text-xs font-bold ${isS ? 'bg-amber-400 text-white' : 'bg-slate-100 dark:bg-slate-800'}">${isS ? '⭐ 已收藏' : '☆ 收藏'}</button>
+            </div>
+            <p class="text-xs font-mono text-slate-400 mt-1">${v.phonetic}</p>
+          </div>
+          <button onclick="closeVocabSheet()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-sm">✕</button>
+        </div>
+        <div class="mt-4 space-y-2.5">
+          <div class="text-base font-bold"><span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-xs mr-2">${v.pos}</span>${v.zh}</div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+            <div><strong>📌 高頻搭配：</strong>${v.colloc}</div>
+            <div><strong>🔄 同義參考：</strong>${v.syn}</div>
+          </div>
+        </div>`;
+      const c = document.getElementById('vocab-sheet-container');
+      c.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('vocab-backdrop').classList.remove('opacity-0');
+        document.getElementById('vocab-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeVocabSheet() {
+      document.getElementById('vocab-backdrop').classList.add('opacity-0');
+      document.getElementById('vocab-panel').classList.add('translate-y-full');
+      setTimeout(() => document.getElementById('vocab-sheet-container').classList.add('hidden', 'pointer-events-none'), 280);
+    }
+
+    function openCenterModal(html) {
+      document.getElementById('center-modal-content').innerHTML = html;
+      const c = document.getElementById('center-modal-container');
+      c.classList.remove('hidden', 'pointer-events-none');
+      requestAnimationFrame(() => {
+        document.getElementById('center-backdrop').classList.remove('opacity-0');
+        document.getElementById('center-panel').classList.remove('opacity-0', 'scale-95');
+      });
+    }
+
+    function closeCenterModal() {
+      document.getElementById('center-backdrop').classList.add('opacity-0');
+      document.getElementById('center-panel').classList.add('opacity-0', 'scale-95');
+      setTimeout(() => document.getElementById('center-modal-container').classList.add('hidden', 'pointer-events-none'), 200);
+    }
+
+    function openInstallModal() {
+      openCenterModal(`
+        <div class="flex justify-between items-center mb-3"><h3 class="font-black text-base">📲 裝進 iPhone 主畫面</h3><button onclick="closeCenterModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-sm font-bold">✕</button></div>
+        <div class="space-y-3 text-xs leading-relaxed">
+          <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60">1️⃣ 將 <code>index.html</code> 與 <code>english.html</code> 上傳至 GitHub Pages 專案根目錄。</div>
+          <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/60">2️⃣ 用 iPhone <strong>Safari</strong> 開啟網址 → 點底部「分享 ⬆️」→「加入主畫面」即可全螢幕離線記憶衝刺！</div>
+          <button onclick="downloadAppHTML()" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-black">⬇️ 下載乾淨版 english.html</button>
+        </div>
+      `);
+    }
+
+    function downloadAppHTML() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        clone.className = 'light';
+        const mainEl = clone.querySelector('#main-content'); if (mainEl) mainEl.innerHTML = '';
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'english.html';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast('✅ 已下載 english.html', '⬇️');
+      } catch (e) { showToast('下載失敗', '⚠️'); }
+    }
+
+    function showToast(msg, icon = '🔊') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 1800);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').textContent = '☀️';
+      }
+      updateCountdown();
+      switchTab('quiz');
+    };
+  </script>
+</body>
+</html>
